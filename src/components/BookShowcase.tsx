@@ -31,7 +31,14 @@ export function BookShowcase() {
           <ShieldCheck size={14} />
           Official Amazon Published Books
         </div>
-        <span className="text-[11px] font-medium text-slate-300">By Amine Saadi</span>
+        <a
+          href="https://www.amazon.com/author/aminesaadi"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[11px] font-medium text-slate-300 underline decoration-slate-500 underline-offset-2 hover:text-amber-300"
+        >
+          By Amine Saadi
+        </a>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

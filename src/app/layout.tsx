@@ -94,6 +94,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "sameAs": ["https://www.facebook.com/amine.saadi.773/"],
       },
       {
+        "@type": "Person",
+        "@id": "https://www.socialsecurityguidecalc.com/#amine-saadi",
+        "name": "Amine Saadi",
+        "url": "https://www.amazon.com/author/aminesaadi",
+        "sameAs": [
+          "https://www.amazon.com/author/aminesaadi",
+          "https://www.facebook.com/amine.saadi.773/"
+        ],
+      },
+      {
         "@type": "WebSite",
         "@id": "https://www.socialsecurityguidecalc.com/#website",
         "name": "Social Security Guide Calc",

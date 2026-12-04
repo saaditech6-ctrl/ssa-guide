@@ -187,7 +187,19 @@ export default function ArticleContent({ article }: { article: Article }) {
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-600 pt-4 border-t border-slate-200/80">
           <span className="flex items-center gap-1.5 font-semibold text-slate-800">
-            <User size={14} className="text-[#a6760d]" /> {article.author}
+            <User size={14} className="text-[#a6760d]" />
+            {article.author === "Amine Saadi" ? (
+              <a
+                href="https://www.amazon.com/author/aminesaadi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-slate-400 underline-offset-2 hover:text-[#071530]"
+              >
+                {article.author}
+              </a>
+            ) : (
+              article.author
+            )}
           </span>
           <span className="text-slate-300">·</span>
           <span className="flex items-center gap-1.5">

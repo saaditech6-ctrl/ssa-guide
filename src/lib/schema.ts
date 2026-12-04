@@ -60,8 +60,13 @@ export function generateArticleSchema(article: Article, url: string) {
     image: [imageUrl],
     author: {
       "@type": "Person",
+      "@id": `${BASE_URL}/#amine-saadi`,
       name: "Amine Saadi",
-      url: `${BASE_URL}/about`,
+      url: "https://www.amazon.com/author/aminesaadi",
+      sameAs: [
+        "https://www.amazon.com/author/aminesaadi",
+        "https://www.facebook.com/amine.saadi.773/",
+      ],
     },
     publisher: {
       "@type": "Organization",

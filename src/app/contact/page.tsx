@@ -50,7 +50,16 @@ export default function ContactPage() {
               <User size={18} className="mt-0.5 shrink-0 text-[#5f6368]" aria-hidden="true" />
               <div>
                 <dt className="text-xs text-[#5f6368]">Founder</dt>
-                <dd className="mt-0.5 text-sm font-medium text-[#202124]">Amine Saadi</dd>
+                <dd className="mt-0.5 text-sm font-medium text-[#202124]">
+                  <a
+                    href="https://www.amazon.com/author/aminesaadi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    Amine Saadi
+                  </a>
+                </dd>
                 <dd className="text-sm text-[#5f6368]">Financial Content Creator</dd>
               </div>
             </div>

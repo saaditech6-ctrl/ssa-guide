@@ -21,7 +21,10 @@ const jsonLd = {
     "name": "Social Security Guide Calc",
     "url": "https://www.socialsecurityguidecalc.com",
     "description": "An independent educational website about Social Security, Medicare and related benefits.",
-    "sameAs": ["https://www.facebook.com/amine.saadi.773/"]
+    "sameAs": [
+      "https://www.facebook.com/amine.saadi.773/",
+      "https://www.amazon.com/author/aminesaadi"
+    ]
   }
 }
 
@@ -48,6 +51,19 @@ export default function AboutPage() {
         related benefits. We publish plain-language guides, current program
         figures and free calculators, so you can make better-informed decisions
         about when to claim, what to expect and where to get official help.
+      </p>
+
+      <p className="mt-4 text-sm leading-6 text-gray-600">
+        Founded and authored by{" "}
+        <a
+          href="https://www.amazon.com/author/aminesaadi"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={a}
+        >
+          Amine Saadi
+        </a>
+        , financial content creator and Amazon-published author.
       </p>
 
       <section className="mt-12">

@@ -28,8 +28,11 @@ const jsonLd = {
     author: {
       "@type": "Person",
       name: "Amine Saadi",
-      url: "https://www.socialsecurityguidecalc.com/about",
-      sameAs: "https://www.facebook.com/amine.saadi.773/",
+      url: "https://www.amazon.com/author/aminesaadi",
+      sameAs: [
+        "https://www.amazon.com/author/aminesaadi",
+        "https://www.facebook.com/amine.saadi.773/",
+      ],
     },
   },
 }
