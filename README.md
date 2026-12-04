@@ -32,6 +32,39 @@ NEXT_PUBLIC_ADS_ENABLED=true
 - `NEXT_PUBLIC_ADSENSE_CLIENT` sets the AdSense publisher client ID. AdSense scripts load only after a visitor accepts the consent banner and this variable is configured.
 - `NEXT_PUBLIC_ADS_ENABLED` controls the advertising disclosure in the footer. Set it to `true` to display the disclosure.
 
+## IndexNow
+
+Generate a 32-character or longer alphanumeric key. Store it in `INDEXNOW_KEY` in
+your hosting environment and local `.env.local` file:
+
+```env
+INDEXNOW_KEY=replace-with-your-generated-key
+```
+
+Create `public/<INDEXNOW_KEY>.txt` containing only the key itself. Do not commit
+the key or verification file. The repository `.gitignore` ignores locally
+generated verification files.
+
+Submit URLs from the sitemap:
+
+```bash
+node scripts/indexnow.mjs --sitemap
+node scripts/indexnow.mjs --sitemap --dry-run
+```
+
+Submit explicit URLs:
+
+```bash
+node scripts/indexnow.mjs https://www.socialsecurityguidecalc.com/social-security-2027-numbers
+```
+
+Submit pages with updates in the last seven days:
+
+```bash
+npm run indexnow:changed
+node scripts/indexnow.mjs --changed --days 7 --dry-run
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

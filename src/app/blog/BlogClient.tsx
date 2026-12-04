@@ -160,7 +160,7 @@ function BlogContent({ articles, categories }: BlogData) {
 
     "@id": "https://www.socialsecurityguidecalc.com/blog/#webpage",
 
-    "name": "Social Security Guide Blog — Expert Insights",
+    "name": "Social Security Guide Calc Blog — Expert Insights",
 
     "url": "https://www.socialsecurityguidecalc.com/blog",
 
@@ -184,7 +184,7 @@ function BlogContent({ articles, categories }: BlogData) {
 
       "@type": "Organization",
 
-      "name": "Social Security Guide",
+      "name": "Social Security Guide Calc",
 
       "url": "https://www.socialsecurityguidecalc.com/"
 
@@ -301,11 +301,8 @@ function BlogContent({ articles, categories }: BlogData) {
                       src={featured.image}
 
                       alt={featured.imageAlt || featured.title}
-
                       fill
-
-                      priority
-
+                      preload
                       sizes="(max-width: 768px) 100vw, 40vw"
 
                       className="object-cover group-hover:scale-102 transition-transform duration-300"
@@ -461,9 +458,8 @@ function BlogContent({ articles, categories }: BlogData) {
                         src={article.image}
 
                         alt={article.imageAlt || article.title}
-
                         fill
-
+                        loading="lazy"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
 
                         className="object-cover group-hover:scale-103 transition-transform duration-300"

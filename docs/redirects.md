@@ -20,9 +20,12 @@ This file records the redirects in place for legacy or malformed URLs. Next.js u
 | /blog/social-security-disability-ssdi-qualification-guide | /guides/disability | 301 |
 | /blog/social-security-office-locator | /calculators/office-locator | 301 |
 | /blog/social-security-retirement-age-strategies | /blog/social-security-age-62-vs-67-vs-70 | 301 |
+| /blog/ssa-news-updates-policy-changes | /blog/cola-updates | 301 |
 | /blog/ssi-eligibility-payment-amounts-2026 | /blog/supplemental-security-income | 301 |
-| /blog/stocks-that-benefit-from-social-security-cola-2027 | /blog/social-security-cola | 301 |
+| /blog/stocks-that-benefit-from-social-security-cola | /blog/cola-updates | 301 |
+| /blog/stocks-that-benefit-from-social-security-cola-2027 | /blog/cola-updates | 301 |
 | /blog/wep-gpo-calculator-for-teachers-pension | /blog/social-security-fairness-act-wep-gpo-repeal-explained | 301 |
+| /blog/working-while-receiving-social-security-earnings-limit-rules | /blog/social-security-earnings-test-limit | 301 |
 | /disability | /guides/disability | 301 |
 | /disability-benefits | /guides/disability | 301 |
 | /guides/medicareMedicare | /guides/medicare | 308 |

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Estimate 2026 Medicare Part B premiums and IRMAA surcharges using official CMS income thresholds.",
     url: "https://www.socialsecurityguidecalc.com/calculators/medicare-cost",
-    siteName: "Social Security Guide",
+    siteName: "Social Security Guide Calc",
     locale: "en_US",
     type: "website",
   },
@@ -77,7 +77,7 @@ export default function MedicareCostLayout({
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Social Security Guide",
+      "name": "Social Security Guide Calc",
       "url": "https://www.socialsecurityguidecalc.com/"
     }
   };

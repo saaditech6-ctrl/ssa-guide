@@ -9,13 +9,12 @@ import { SSA_2026 } from "@/lib/data/2026"
 import { benefitAtAge, calcPia } from "@/lib/benefit-math"
 
 const LAST_REVIEWED = "2026-11-03"
-// TODO(verify): Confirm the initial tracked date against the public launch date.
 const DATE_PUBLISHED = "2026-11-02"
 
 export const metadata: Metadata = buildMetadata({
   title: "Retirement Income Planning Guide 2026",
   description:
-    "Plan Social Security retirement income with confidence. Learn how claiming age, Medicare timing, taxes, and household strategy can shape your retirement budget.",
+    "Plan retirement income with Social Security, Medicare timing, taxes, and household budgeting in view.",
   path: "/retirement-income-planning",
   absoluteTitle: true,
 })
@@ -182,7 +181,7 @@ const jsonLd = {
   mainEntityOfPage: "https://www.socialsecurityguidecalc.com/retirement-income-planning",
   publisher: {
     "@type": "Organization",
-    name: "Social Security Guide & Calculator",
+    name: "Social Security Guide Calc & Calculator",
     url: "https://www.socialsecurityguidecalc.com",
   },
 }

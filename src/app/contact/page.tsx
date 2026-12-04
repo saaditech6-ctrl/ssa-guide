@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { Clock, HelpCircle, Mail, Phone, User } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Contact Social Security Guide",
-  description: "Contact Social Security Guide or find official Social Security Administration contact information.",
+  title: "Contact Social Security Guide Calc",
+  description: "Contact Social Security Guide Calc or find official Social Security Administration contact information.",
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/contact",
   },
@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  name: "Contact Social Security Guide",
+  name: "Contact Social Security Guide Calc",
   url: "https://www.socialsecurityguidecalc.com/contact",
   mainEntity: {
     "@type": "Organization",
-    name: "Social Security Guide",
+    name: "Social Security Guide Calc",
     email: "contact@socialsecurityguidecalc.com",
   },
 }

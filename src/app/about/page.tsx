@@ -1,260 +1,210 @@
-import Link from "next/link";
-import type { Metadata } from "next";
+import Link from "next/link"
+import type { Metadata } from "next"
+import { buildMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "About Social Security Guide Calc",
   description:
-    "Learn about Social Security Guide Calc, an independent educational platform providing Social Security, Medicare, and retirement calculators and resources.",
-  alternates: {
-    canonical: "https://www.socialsecurityguidecalc.com/about",
-  },
-};
+    "Social Security Guide Calc is an independent educational site with sourced guides and free calculators for Social Security, Medicare and SSI.",
+  path: "/about",
+  absoluteTitle: true,
+})
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  name: "About Social Security Guide Calc",
-  url: "https://www.socialsecurityguidecalc.com/about",
-  description:
-    "Learn about Social Security Guide Calc, its founder, educational mission, data sources, privacy practices, and independent status.",
-  mainEntity: {
+  "name": "About Social Security Guide Calc",
+  "url": "https://www.socialsecurityguidecalc.com/about",
+  "description": "Social Security Guide Calc is an independent educational site with sourced guides and free calculators for Social Security, Medicare and SSI.",
+  "mainEntity": {
     "@type": "Organization",
-    name: "Social Security Guide Calc",
-    url: "https://www.socialsecurityguidecalc.com",
-    founder: {
-      "@type": "Person",
-      name: "Amine Saadi",
-      jobTitle: "Software Developer and Author",
-    },
-  },
-};
+    "name": "Social Security Guide Calc",
+    "url": "https://www.socialsecurityguidecalc.com",
+    "description": "An independent educational website about Social Security, Medicare and related benefits.",
+    "sameAs": ["https://www.facebook.com/amine.saadi.773/"]
+  }
+}
+
+const h2 = "text-2xl font-bold text-gray-900"
+const p = "mt-4 leading-7 text-gray-700"
+const ul = "mt-5 list-disc space-y-3 pl-6 leading-7 text-gray-700"
+const a = "font-medium text-blue-700 underline hover:text-blue-900"
 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
-      {/* JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Page Title */}
       <h1 className="text-4xl font-bold tracking-tight text-gray-900">
         About Social Security Guide Calc
       </h1>
 
-      {/* Introduction */}
-      <section className="mt-8">
-        <p className="text-lg leading-8 text-gray-700">
-          I&apos;m <strong>Amine Saadi</strong>, a software developer and
-          author passionate about making complex financial information easier
-          to understand.
-        </p>
+      <p className="mt-6 text-lg leading-8 text-gray-700">
+        Social Security Guide Calc is an independent educational website that helps
+        people in the United States understand Social Security, Medicare and
+        related benefits. We publish plain-language guides, current program
+        figures and free calculators, so you can make better-informed decisions
+        about when to claim, what to expect and where to get official help.
+      </p>
 
-        <p className="mt-5 leading-8 text-gray-700">
-          I created <strong>Social Security Guide Calc</strong> as an
-          independent educational platform to help people better understand
-          U.S. Social Security, Medicare, and retirement planning through
-          transparent calculations, practical explanations, and reliable
-          sources.
-        </p>
-      </section>
-
-      {/* What We Offer */}
       <section className="mt-12">
-        <h2 className="text-2xl font-bold text-gray-900">
-          What We Offer
-        </h2>
-
-        <p className="mt-4 leading-7 text-gray-700">
-          Our calculators and educational resources help users explore:
-        </p>
-
-        <ul className="mt-5 list-disc space-y-3 pl-6 leading-7 text-gray-700">
-          <li>Social Security retirement benefit estimates</li>
-          <li>Retirement and claiming-age scenarios</li>
-          <li>Social Security survivor benefits</li>
-          <li>Medicare costs and related considerations</li>
-          <li>Social Security taxation and retirement planning</li>
-          <li>Other Social Security and retirement-related topics</li>
-        </ul>
-
-        <p className="mt-5 leading-7 text-gray-700">
-          Our goal is not only to provide an estimated result, but also to
-          help users understand the factors and assumptions behind the
-          calculation.
-        </p>
-      </section>
-
-      {/* Sources */}
-      <section className="mt-12">
-        <h2 className="text-2xl font-bold text-gray-900">
-          Our Sources
-        </h2>
-
-        <p className="mt-4 leading-7 text-gray-700">
-          We rely primarily on authoritative U.S. government sources,
-          including:
-        </p>
-
-        <ul className="mt-5 space-y-4">
+        <h2 className={h2}>What you will find here</h2>
+        <ul className={ul}>
           <li>
-            <a
-              href="https://www.ssa.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-700 underline hover:text-blue-900"
-            >
-              Social Security Administration (SSA)
-            </a>
+            Guides on retirement benefits, spousal and survivor benefits,
+            disability (SSDI), Supplemental Security Income (SSI), Medicare and
+            the taxes that can apply to benefits.
           </li>
-
           <li>
-            <a
-              href="https://www.ecfr.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-700 underline hover:text-blue-900"
-            >
-              Code of Federal Regulations (CFR)
-            </a>
+            Calculators for estimating a retirement benefit, comparing claiming
+            ages, checking the earnings test, estimating taxes on benefits,
+            estimating Medicare costs and finding a Social Security office.
           </li>
-
           <li>
-            <a
-              href="https://www.cms.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-700 underline hover:text-blue-900"
-            >
-              Centers for Medicare &amp; Medicaid Services (CMS)
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://www.medicare.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-700 underline hover:text-blue-900"
-            >
-              Medicare.gov
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://www.irs.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-700 underline hover:text-blue-900"
-            >
-              Internal Revenue Service (IRS)
-            </a>
+            Annual updates each time the government publishes new figures, such
+            as the cost-of-living adjustment (COLA), the taxable maximum,
+            earnings limits and SSI payment amounts.
           </li>
         </ul>
       </section>
 
-      {/* Privacy */}
       <section className="mt-12">
-        <h2 className="text-2xl font-bold text-gray-900">
-          Privacy
-        </h2>
-
-        <p className="mt-4 leading-7 text-gray-700">
-          Where our calculators are designed for client-side processing,
-          calculations are performed locally in your browser. Features that
-          require servers or third-party services may process technical or
-          usage information.
-        </p>
-
-        <p className="mt-4 leading-7 text-gray-700">
-          We aim to minimize the collection of personal information and
-          provide transparent information about how website data is handled.
-        </p>
-
-        <p className="mt-5">
-          <Link
-            href="/privacy-policy"
-            className="font-semibold text-blue-700 underline hover:text-blue-900"
-          >
-            Read our Privacy Policy →
-          </Link>
+        <h2 className={h2}>Why this site exists</h2>
+        <p className={p}>
+          Official information about Social Security is accurate, but it is
+          spread across several agencies and written in formal language. We bring
+          the key facts together, explain them with worked examples, and link you
+          back to the official source so you can confirm every detail.
         </p>
       </section>
 
-      {/* Independence */}
       <section className="mt-12">
-        <h2 className="text-2xl font-bold text-gray-900">
-          Independent Educational Platform
-        </h2>
+        <h2 className={h2}>How we create and check our content</h2>
+        <ul className={ul}>
+          <li>
+            Official sources come first. Our figures and rules come from the
+            Social Security Administration (SSA), the Centers for Medicare &amp;
+            Medicaid Services (CMS), the Internal Revenue Service (IRS), the
+            Bureau of Labor Statistics and the text of the law. We link our
+            sources in our articles.
+          </li>
+          <li>
+            Numbers are tied to a year. We state which year a figure applies to,
+            and our guides show when they were last reviewed.
+          </li>
+          <li>
+            Examples are labeled as examples. Where we calculate an illustration,
+            we show the inputs and assumptions so you can follow the math.
+          </li>
+          <li>
+            We update when the rules change. When SSA, CMS or the IRS publish new
+            figures, we review the pages they affect.
+          </li>
+          <li>
+            We correct mistakes. See &quot;Corrections and feedback&quot; below,
+            and our{" "}
+            <Link href="/editorial-standards" className={a}>
+              editorial standards
+            </Link>
+            .
+          </li>
+        </ul>
+      </section>
 
-        <p className="mt-4 leading-7 text-gray-700">
-          Social Security Guide Calc is an independent educational platform.
-          It is not affiliated with, endorsed by, or operated by the U.S.
-          Social Security Administration, Medicare, CMS, IRS, or any other
-          U.S. government agency.
-        </p>
-
-        <p className="mt-4 leading-7 text-gray-700">
-          Advertising may be shown on this site to support its operation. Advertising does not influence
-          our editorial content or recommendations. We do not accept payment for a positive recommendation
-          about a product, filing strategy, or benefit outcome.
+      <section className="mt-12">
+        <h2 className={h2}>About our calculators</h2>
+        <p className={p}>
+          Our calculators are educational tools. They apply published SSA
+          formulas to the information you enter, and the results are estimates,
+          not official determinations. For your own earnings record and
+          personalized estimates, use your my Social Security account at{" "}
+          <a href="https://www.ssa.gov" className={a}>
+            ssa.gov
+          </a>
+          . Our tools do not file claims, and they are not connected to your
+          Social Security record. They run in your browser and do not require an
+          account.
         </p>
       </section>
 
-      {/* Disclaimer */}
-      <section className="mt-12 border-t pt-10">
-        <h2 className="text-2xl font-bold text-gray-900">
-          Disclaimer
-        </h2>
-
-        <p className="mt-4 leading-7 text-gray-700">
-          The information and calculator results provided by Social Security
-          Guide Calc are for educational and informational purposes only.
-          They should not be considered financial, tax, legal, investment, or
-          retirement-planning advice.
+      <section className="mt-12">
+        <h2 className={h2}>Independence and disclosures</h2>
+        <p className={p}>
+          We are not a government website. Social Security Guide Calc is not affiliated
+          with, endorsed by or operated by the Social Security Administration,
+          Medicare, the IRS or any other government agency.
         </p>
-
-        <p className="mt-4 leading-7 text-gray-700">
-          Social Security and Medicare rules, benefit amounts, thresholds,
-          and other requirements may change. Users should verify important
-          information with official government sources before making
-          financial decisions.
+        <p className={p}>
+          We do not give personal advice. Our content is for general education
+          and is not financial, legal or tax advice. For decisions about your
+          situation, speak with a qualified professional or contact the agency
+          directly.
+        </p>
+        <p className={p}>
+          We do not handle applications. We do not file benefit claims, and we
+          never charge a fee for an official government service. SSA services,
+          such as replacing a Social Security card, are free.
+        </p>
+        <p className={p}>
+          Advertising. The site may display advertisements to help cover the cost
+          of running it. Advertising does not influence what we publish or how we
+          describe a product or program. See our{" "}
+          <Link href="/ads-disclosure" className={a}>
+            advertising disclosure
+          </Link>
+          .
         </p>
       </section>
 
-      {/* Learn More */}
-      <section className="mt-12 border-t pt-10">
-        <h2 className="text-2xl font-bold text-gray-900">
-          Learn More
-        </h2>
-
-        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-          <Link
-            href="/privacy-policy"
-            className="font-medium text-blue-700 underline hover:text-blue-900"
-          >
-            Privacy Policy
-          </Link>
-
-          <Link
-            href="/disclaimer"
-            className="font-medium text-blue-700 underline hover:text-blue-900"
-          >
-            Disclaimer
-          </Link>
-
-          <Link
-            href="/terms"
-            className="font-medium text-blue-700 underline hover:text-blue-900"
-          >
-            Terms of Use
-          </Link>
-        </div>
+      <section className="mt-12">
+        <h2 className={h2}>Corrections and feedback</h2>
+        <p className={p}>
+          Found an error, an outdated figure or something unclear? Please tell us
+          through our{" "}
+          <Link href="/contact" className={a}>
+            contact page
+          </Link>{" "}
+          and include the page address and, if you can, a link to the official
+          source. We review every report, and we correct confirmed errors and
+          update the page&apos;s review date.
+        </p>
       </section>
+
+      <section className="mt-12">
+        <h2 className={h2}>Where to get official help</h2>
+        <p className={p}>
+          Social Security Administration:{" "}
+          <a href="https://www.ssa.gov" className={a}>
+            ssa.gov
+          </a>{" "}
+          or 1-800-772-1213 (TTY 1-800-325-0778)
+        </p>
+        <p className={p}>
+          Your personal record and estimates: the my Social Security account at{" "}
+          <a href="https://www.ssa.gov" className={a}>
+            ssa.gov
+          </a>
+        </p>
+        <p className={p}>
+          Medicare:{" "}
+          <a href="https://www.medicare.gov" className={a}>
+            medicare.gov
+          </a>
+        </p>
+        <p className={p}>
+          Federal taxes:{" "}
+          <a href="https://www.irs.gov" className={a}>
+            irs.gov
+          </a>
+        </p>
+      </section>
+
+      <p className="mt-12 text-sm leading-6 text-gray-600">
+        Last reviewed: December 2026.
+      </p>
     </div>
-  );
+  )
 }

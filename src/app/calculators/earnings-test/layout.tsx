@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Estimate potential benefit withholding under the 2026 Social Security earnings test using official SSA limits.",
     url: "https://www.socialsecurityguidecalc.com/calculators/earnings-test",
-    siteName: "Social Security Guide",
+    siteName: "Social Security Guide Calc",
     locale: "en_US",
     type: "website",
   },
@@ -56,36 +56,52 @@ export default function EarningsTestLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const baseUrl = "https://www.socialsecurityguidecalc.com"
+  const pageUrl = `${baseUrl}/calculators/earnings-test`
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://www.socialsecurityguidecalc.com/calculators/earnings-test/#app",
-    "name": "Social Security Earnings Test Calculator",
-    "url": "https://www.socialsecurityguidecalc.com/calculators/earnings-test",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "@id": "https://www.socialsecurityguidecalc.com/#amine-saadi",
-      "name": "Amine Saadi"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Social Security Guide",
-      "url": "https://www.socialsecurityguidecalc.com/"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${pageUrl}/#app`,
+        "name": "Social Security Earnings Test Calculator",
+        "description": "Estimate how annual wages or self-employment income may affect Social Security retirement benefits before full retirement age.",
+        "url": pageUrl,
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": `${baseUrl}/#amine-saadi`,
+          "name": "Amine Saadi"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Social Security Guide Calc",
+          "url": `${baseUrl}/`
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}/#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl },
+          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": `${baseUrl}/calculators` },
+          { "@type": "ListItem", "position": 3, "name": "Earnings Test", "item": pageUrl }
+        ]
+      }
+    ]
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       {children}
     </>

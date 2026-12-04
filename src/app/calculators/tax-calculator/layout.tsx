@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   // العنوان المطور: يركز على "حساب المبلغ" وعام 2026 لجذب النقرات
   title: { absolute: "2026 Social Security Tax Calculator" },
   description:
-    "Find out exactly how much of your 2026 Social Security is taxable. Use official IRS income thresholds to estimate your tax exposure instantly. 100% Free & Private.",
+    "Estimate how much of your Social Security benefits may be taxable using the IRS combined-income method.",
   
   // تحديث الرابط ليكون مطلقاً (Absolute) ومتوافقاً مع بنية الموقع الرسمية
   alternates: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Stop guessing! Calculate your federal tax exposure on Social Security benefits instantly using official 2026 IRS rules. No registration required.",
     url: "https://www.socialsecurityguidecalc.com/calculators/tax-calculator",
-    siteName: "Social Security Guide",
+    siteName: "Social Security Guide Calc",
     locale: "en_US",
     type: "website",
   },
@@ -57,36 +57,52 @@ export default function TaxCalculatorLayout({
 }: {
   children: React.ReactNode
 }) {
+  const baseUrl = "https://www.socialsecurityguidecalc.com"
+  const pageUrl = `${baseUrl}/calculators/tax-calculator`
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://www.socialsecurityguidecalc.com/calculators/tax-calculator/#app",
-    "name": "Social Security Tax Calculator",
-    "url": "https://www.socialsecurityguidecalc.com/calculators/tax-calculator",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "@id": "https://www.socialsecurityguidecalc.com/#amine-saadi",
-      "name": "Amine Saadi"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Social Security Guide",
-      "url": "https://www.socialsecurityguidecalc.com/"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${pageUrl}/#app`,
+        "name": "Social Security Tax Calculator",
+        "description": "Estimate the taxable portion of Social Security benefits using the IRS combined-income method and your filing status.",
+        "url": pageUrl,
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": `${baseUrl}/#amine-saadi`,
+          "name": "Amine Saadi"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Social Security Guide Calc",
+          "url": `${baseUrl}/`
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}/#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl },
+          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": `${baseUrl}/calculators` },
+          { "@type": "ListItem", "position": 3, "name": "Tax Calculator", "item": pageUrl }
+        ]
+      }
+    ]
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       {children}
     </>

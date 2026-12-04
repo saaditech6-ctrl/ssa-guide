@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildMetadata({
   title: "Advertising Disclosure",
   description:
-    "Disclosure of advertising, sponsorship, and editorial independence practices for Social Security Guide.",
+    "Disclosure of advertising, sponsorship, and editorial independence practices for Social Security Guide Calc.",
   path: "/ads-disclosure",
 })
 

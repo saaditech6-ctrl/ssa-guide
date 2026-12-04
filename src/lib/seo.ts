@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 
 export const SITE_URL = "https://www.socialsecurityguidecalc.com"
-export const SITE_NAME = "Social Security Guide"
+export const SITE_NAME = "Social Security Guide Calc"
 
 type BuildMetadataInput = {
   title: string
   description: string
   /** Path starting with "/", e.g. "/calculators". Used for the canonical and og:url. */
   path: string
-  /** Absolute title (skips the root "| Social Security Guide" template). */
+  /** Absolute title (skips the root "| Social Security Guide Calc" template). */
   absoluteTitle?: boolean
   image?: string
   noindex?: boolean

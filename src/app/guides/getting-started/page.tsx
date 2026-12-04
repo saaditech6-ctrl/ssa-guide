@@ -1,4 +1,4 @@
-﻿import { ArrowLeft, BookOpen, Calculator, ChevronRight, GraduationCap, Calendar, Clock, UserCheck } from "lucide-react"
+import { ArrowLeft, BookOpen, Calculator, ChevronRight, GraduationCap, Calendar, Clock, UserCheck } from "lucide-react"
 import Link from "next/link"
 import type { Metadata } from "next"
 
@@ -75,7 +75,7 @@ export default function GettingStartedPage() {
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Social Security Guide & Calculator",
+          "name": "Social Security Guide Calc & Calculator",
           "url": baseUrl
         },
         "datePublished": "2026-01-10",

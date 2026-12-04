@@ -40,7 +40,7 @@ export default function StatesPage() {
         itemListElement: states.map((state, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          name: `${state.name} Social Security Guide`,
+          name: `${state.name} Social Security Guide Calc`,
           url: `${baseUrl}/states/${state.slug}`,
         })),
       },

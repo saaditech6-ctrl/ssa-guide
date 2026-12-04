@@ -5,7 +5,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy",
-  description: "How Social Security Guide collects, uses, and protects your personal information.",
+  description: "How Social Security Guide Calc collects, uses, and protects your personal information.",
   path: "/privacy-policy",
 })
 
@@ -14,8 +14,8 @@ const jsonLd = {
   "@type": "WebPage",
   name: "Privacy Policy",
   url: "https://www.socialsecurityguidecalc.com/privacy-policy",
-  description: "Privacy policy for Social Security Guide.",
-  publisher: { "@type": "Organization", name: "Social Security Guide", url: "https://www.socialsecurityguidecalc.com" },
+  description: "Privacy policy for Social Security Guide Calc.",
+  publisher: { "@type": "Organization", name: "Social Security Guide Calc", url: "https://www.socialsecurityguidecalc.com" },
 }
 
 export default function PrivacyPolicyPage() {

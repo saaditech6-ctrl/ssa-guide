@@ -6,6 +6,7 @@ import { ArrowLeft, DollarSign, ShieldAlert, HeartPulse, ShieldCheck, Info, File
 import { WhyTrustCalculator } from "@/components/ui/WhyTrustCalculator"
 import { MEDICARE_2026 } from "@/lib/data/2026"
 import { MEDICARE_2027 } from "@/lib/data/2027"
+import { RelatedGuides } from "@/components/RelatedTools"
 
 // 2026 CMS Part B / IRMAA data. Individual filing status is used by this tool.
 const MEDICARE_2026_BRACKETS = MEDICARE_2026.irmmaaBrackets.map((b, index) => ({
@@ -175,8 +176,8 @@ export default function MedicareCostPage() {
                         </p>
                       </div>
                     </div>
-                    <Link href="/blog/ssa-news-updates-policy-changes" className="text-xs font-bold text-[#071530] underline hover:text-amber-700 transition-colors self-start mt-1">
-                      How to Reduce or Appeal Your Medicare IRMAA Surcharge →
+                    <Link href="/blog/cola-updates" className="text-xs font-bold text-[#071530] underline hover:text-amber-700 transition-colors self-start mt-1">
+                      Latest Social Security COLA updates →
                     </Link>
                   </div>
                 ) : (
@@ -190,8 +191,8 @@ export default function MedicareCostPage() {
                         </p>
                       </div>
                     </div>
-                    <Link href="/blog/ssa-news-updates-policy-changes" className="text-xs font-bold text-[#071530] underline hover:text-emerald-700 transition-colors self-start mt-1">
-                      Read the Latest SSA Operational Policy Shifts & Updates →
+                    <Link href="/blog/cola-updates" className="text-xs font-bold text-[#071530] underline hover:text-emerald-700 transition-colors self-start mt-1">
+                      Latest Social Security COLA updates →
                     </Link>
                   </div>
                 )}
@@ -291,7 +292,7 @@ export default function MedicareCostPage() {
 
           <h3 className="text-xl font-bold text-[#071530] mb-3">How to Ensure Medicare Financial Security</h3>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            Staying updated with federal healthcare and social security changes is critical. Legislative changes and annual adjustments can shift these brackets unexpectedly. To understand the broader context of how these premiums impact your overall retirement strategy, read our comprehensive analysis on the <Link href="/blog/ssa-news-updates-policy-changes" className="text-amber-600 font-semibold underline hover:text-amber-800">Latest SSA Operational Policy Shifts & Updates</Link>.
+            Staying updated with federal healthcare and social security changes is critical. Legislative changes and annual adjustments can shift these brackets unexpectedly. For Social Security cost-of-living adjustments, see our <Link href="/blog/cola-updates" className="text-amber-600 font-semibold underline hover:text-amber-800">COLA updates</Link>.
           </p>
 
           <p className="text-[11px] text-slate-400 mt-6 pt-4 border-t border-slate-100 flex items-center gap-1">
@@ -299,6 +300,18 @@ export default function MedicareCostPage() {
           </p>
         </article>
 
+        <RelatedGuides
+          guides={[
+            {
+              href: "/blog/medicare-2027-costs-premiums-guide",
+              label: "Medicare premiums, IRMAA, and deductibles",
+            },
+            {
+              href: "/blog/is-medicare-only-over-65",
+              label: "Who can qualify for Medicare before age 65",
+            },
+          ]}
+        />
       </div>
     </div>
   )

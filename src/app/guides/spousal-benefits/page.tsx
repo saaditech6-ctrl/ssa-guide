@@ -1,4 +1,4 @@
-﻿import { ArrowLeft, BookOpen, Calculator, ChevronRight, HelpCircle, Heart, Phone, ExternalLink, Calendar, Clock, UserCheck } from "lucide-react"
+import { ArrowLeft, BookOpen, Calculator, ChevronRight, HelpCircle, Heart, Phone, ExternalLink, Calendar, Clock, UserCheck } from "lucide-react"
 import Link from "next/link"
 import type { Metadata } from "next"
 import GuideResearchPanels from "@/components/content/GuideResearchPanels"
@@ -10,7 +10,7 @@ const LAST_REVIEWED = "2026-11-03"
 
 export const metadata: Metadata = {
   title: { absolute: "Social Security Spousal Benefits Guide 2026" },
-  description: "Complete guide to Social Security spousal benefits — who qualifies, how much you receive, divorced spouse rules, and the best claiming strategies for couples.",
+  description: "Learn who may qualify for spousal or divorced-spouse benefits, how amounts are calculated, and how claiming age matters.",
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/guides/spousal-benefits",
   },
@@ -174,7 +174,7 @@ export default function SpousalBenefitsGuidePage() {
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Social Security Guide & Calculator",
+          "name": "Social Security Guide Calc & Calculator",
           "url": baseUrl
         },
         "datePublished": "2026-01-20",

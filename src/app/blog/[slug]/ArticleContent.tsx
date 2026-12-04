@@ -207,7 +207,7 @@ export default function ArticleContent({ article }: { article: Article }) {
             src={article.image}
             alt={article.imageAlt || article.title}
             fill
-            priority
+            preload
             sizes="(max-width: 768px) 100vw, 768px"
             className="object-cover"
           />

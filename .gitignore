@@ -75,3 +75,7 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+# Locally generated IndexNow verification keys
+/public/*.txt
+!/public/ads.txt
+

@@ -3,6 +3,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, Scale, RefreshCw, HelpCircle, ArrowRight, BookOpen, ShieldCheck, TrendingUp } from "lucide-react"
 import { WhyTrustCalculator } from "@/components/ui/WhyTrustCalculator"
+import { RelatedGuides } from "@/components/RelatedTools"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine } from "recharts"
 
 interface ChartDataPoint {
@@ -314,6 +315,22 @@ export default function BreakEvenCalculator() {
           </div>
         </article>
 
+        <RelatedGuides
+          guides={[
+            {
+              href: "/blog/social-security-early-retirement-penalty-62",
+              label: "The impact of claiming Social Security at 62",
+            },
+            {
+              href: "/blog/social-security-delayed-retirement-credits",
+              label: "How delayed retirement credits affect benefits",
+            },
+            {
+              href: "/blog/social-security-earnings-test-limit",
+              label: "Working while receiving Social Security benefits",
+            },
+          ]}
+        />
       </div>
     </div>
   )

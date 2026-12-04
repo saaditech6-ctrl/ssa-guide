@@ -1,4 +1,4 @@
-# SEO audit: Social Security Guide
+# SEO audit: Social Security Guide Calc
 
 ## Phase 0 audit report (before fixes)
 
@@ -19,8 +19,8 @@
 
 | URL | title | meta description | H1 | word count | canonical | schema types | indexable? | internal links in/out |
 |---|---|---|---|---:|---|---|---|---|
-| / | Social Security Guide | Estimate your Social Security retirement benefit... | Stocks That Benefit From Social Security COLA in 2027 | 683 | https://www.socialsecurityguidecalc.com | WebSite | Yes | 68 |
-| /blog | Social Security Guide | Free Social Security calculators... | Social Security Blog | 2423 | https://www.socialsecurityguidecalc.com | WebSite | Yes | 124 |
+| / | Social Security Guide Calc | Estimate your Social Security retirement benefit... | Stocks That Benefit From Social Security COLA in 2027 | 683 | https://www.socialsecurityguidecalc.com | WebSite | Yes | 68 |
+| /blog | Social Security Guide Calc | Free Social Security calculators... | Social Security Blog | 2423 | https://www.socialsecurityguidecalc.com | WebSite | Yes | 124 |
 | /calculators | Free Social Security Calculators 2026 | Free educational tools... | Social Security Calculators & Decision Tools | 451 | https://www.socialsecurityguidecalc.com | WebSite | Yes | 46 |
 | /calculators/office-locator | Social Security Office Near Me | Find your local Social Security office ... | Social Security Office Near Me | 1050 | https://www.socialsecurityguidecalc.com/calculators/office-locator | WebSite | Yes | 51 |
 | /calculators/benefits-estimator | 2026 Social Security Benefits Estimator | Estimate a Social Security retirement benefit... | 2026 Social Security PIA & Claiming Age Estimator | 1010 | https://www.socialsecurityguidecalc.com/calculators/benefits-estimator | WebSite | Yes | 43 |

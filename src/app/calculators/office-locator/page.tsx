@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ExternalLink, Phone, ShieldAlert } from "lucide-react"
 import { VisitChecklist } from "./Visitchecklist"
 import { faqs } from "./faq"
+import { RelatedGuides } from "@/components/RelatedTools"
 
 // Update only after re-checking the SSA pages linked at the bottom.
 const LAST_REVIEWED = "October 2026"
@@ -44,15 +45,6 @@ const services: [string, string, string][] = [
   ],
 ]
 
-const tools = [
-  { href: "/calculators/benefits-estimator", label: "Benefits Estimator" },
-  { href: "/calculators/retirement-age", label: "Full Retirement Age" },
-  { href: "/calculators/break-even", label: "Break-Even Analysis" },
-  { href: "/calculators/earnings-test", label: "Earnings Test" },
-  { href: "/calculators/medicare-cost", label: "Medicare Cost" },
-  { href: "/calculators/tax-calculator", label: "Social Security Tax" },
-]
-
 const linkClass = "font-semibold text-[#0b7357] underline"
 
 export default function OfficeVisitGuidePage() {
@@ -79,6 +71,17 @@ export default function OfficeVisitGuidePage() {
             Open SSA&apos;s official office locator
             <ExternalLink size={16} aria-hidden="true" />
           </a>
+          <Link
+            href="/calculators/benefits-estimator"
+            className="mt-4 block max-w-lg rounded-xl border border-white/15 bg-white/10 p-4 transition hover:bg-white/15"
+          >
+            <span className="block font-bold text-white">
+              Planning to ask about your benefit? Estimate it first
+            </span>
+            <span className="mt-1 block text-sm leading-6 text-slate-300">
+              Use your earnings history to prepare questions for your SSA visit.
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -220,28 +223,18 @@ export default function OfficeVisitGuidePage() {
           </div>
         </section>
 
-        {/* Related tools */}
-        <section>
-          <h2 className="font-playfair text-2xl font-bold text-[#071530]">
-            Before you go: know your numbers
-          </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate-700">
-            If you are visiting about retirement benefits, these free tools can
-            help you prepare questions.
-          </p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {tools.map((tool) => (
-              <li key={tool.href}>
-                <Link
-                  href={tool.href}
-                  className="block rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:border-[#0b7357] hover:text-[#0b7357]"
-                >
-                  {tool.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <RelatedGuides
+          guides={[
+            {
+              href: "/blog/how-to-apply-for-supplemental-security-income",
+              label: "How to apply for Supplemental Security Income",
+            },
+            {
+              href: "/blog/supplemental-security-income",
+              label: "Supplemental Security Income eligibility and resources",
+            },
+          ]}
+        />
 
         <footer className="border-t border-slate-200 pt-5 text-sm text-slate-500">
           <p>

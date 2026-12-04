@@ -5,14 +5,14 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = buildMetadata({
   title: "Terms of Use",
-  description: "Terms and conditions for using Social Security Guide calculators, guides, and educational resources.",
+  description: "Terms and conditions for using Social Security Guide Calc calculators, guides, and educational resources.",
   path: "/terms",
 })
 
 const termsSections = [
   {
     title: "1. Acceptance of Terms",
-    content: "By accessing or using Social Security Guide (www.socialsecurityguidecalc.com), you agree to be bound by these Terms of Use. If you do not agree, please do not use this site. These terms apply to all visitors and users of the website."
+    content: "By accessing or using Social Security Guide Calc (www.socialsecurityguidecalc.com), you agree to be bound by these Terms of Use. If you do not agree, please do not use this site. These terms apply to all visitors and users of the website."
   },
   {
     title: "2. Use of Content",
@@ -20,7 +20,7 @@ const termsSections = [
   },
   {
     title: "3. No Professional Advice",
-    content: "Nothing on this website constitutes legal, financial, tax, or professional advice. Social Security Guide provides general educational information only. Always consult a qualified professional before making decisions about your Social Security benefits, Medicare, or retirement planning."
+    content: "Nothing on this website constitutes legal, financial, tax, or professional advice. Social Security Guide Calc provides general educational information only. Always consult a qualified professional before making decisions about your Social Security benefits, Medicare, or retirement planning."
   },
   {
     title: "4. Calculator Disclaimer",
@@ -28,7 +28,7 @@ const termsSections = [
   },
   {
     title: "5. Intellectual Property",
-    content: "All original content, design, logos, and materials on this site are the intellectual property of Amine Saadi and Social Security Guide. Unauthorized use is prohibited. Third-party content is used under applicable licenses or fair use."
+    content: "All original content, design, logos, and materials on this site are the intellectual property of Amine Saadi and Social Security Guide Calc. Unauthorized use is prohibited. Third-party content is used under applicable licenses or fair use."
   },
   {
     title: "6. Third-Party Links",
@@ -36,7 +36,7 @@ const termsSections = [
   },
   {
     title: "7. Limitation of Liability",
-    content: "Amine Saadi and Social Security Guide shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of this website or reliance on its content. Use this site at your own risk."
+    content: "Amine Saadi and Social Security Guide Calc shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of this website or reliance on its content. Use this site at your own risk."
   },
   {
     title: "8. Changes to Terms",
@@ -59,10 +59,10 @@ export default function TermsPage() {
     "@type": "WebPage",
     "name": "Terms of Use",
     "url": "https://www.socialsecurityguidecalc.com/terms",
-    "description": "Terms and conditions governing the use of Social Security Guide.",
+    "description": "Terms and conditions governing the use of Social Security Guide Calc.",
     "publisher": {
       "@type": "Organization",
-      "name": "Social Security Guide",
+      "name": "Social Security Guide Calc",
       "url": "https://www.socialsecurityguidecalc.com"
     }
   }

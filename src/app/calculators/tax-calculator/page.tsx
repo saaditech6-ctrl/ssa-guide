@@ -8,16 +8,22 @@ import {
   ShieldAlert,
   CheckCircle2,
   RotateCcw,
-  Info,
   Landmark,
   HelpCircle,
   FileText,
 } from "lucide-react"
 import { WhyTrustCalculator } from "@/components/ui/WhyTrustCalculator"
+import { RelatedGuides } from "@/components/RelatedTools"
+import { IRS_SOCIAL_SECURITY_TAX_THRESHOLDS, SOCIAL_SECURITY_TAX_EXAMPLES } from "@/lib/data/social-security-tax"
+import { calculateTaxableSocialSecurity, type TaxFilingStatus } from "@/lib/social-security-tax"
+
+const COMBINED_INCOME_BENEFIT_PERCENT = Math.round(
+  IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.combinedIncomeBenefitRate * 100,
+)
 
 export default function TaxCalculatorPage() {
   // Input States
-  const [filingStatus, setFilingStatus] = useState("single")
+  const [filingStatus, setFilingStatus] = useState<TaxFilingStatus>("single")
   const [ssBenefits, setSsBenefits] = useState("")
   const [otherIncome, setOtherIncome] = useState("") // Includes AGI (without SS) + Tax-Exempt Interest
 
@@ -27,53 +33,24 @@ export default function TaxCalculatorPage() {
   const [taxableAmount, setTaxableAmount] = useState(0)
   const [taxablePercentage, setTaxablePercentage] = useState(0)
 
+  const taxExamples = SOCIAL_SECURITY_TAX_EXAMPLES.map((example) => ({
+    ...example,
+    result: calculateTaxableSocialSecurity(
+      example.annualBenefits,
+      example.adjustedGrossIncomeAndTaxExemptInterest,
+      example.filingStatus,
+    ),
+  }))
+
   const calculateTaxes = (e: React.FormEvent) => {
     e.preventDefault()
 
     const benefits = parseFloat(ssBenefits) || 0
     const other = parseFloat(otherIncome) || 0
-
-    // 1. Calculate Combined Income (AGI + Tax-exempt Interest + 50% of SS Benefits)
-    const computedCombined = other + benefits * 0.5
-    setCombinedIncome(computedCombined)
-
-    let taxable = 0
-
-    // 2. Apply Official IRS Statutory Thresholds
-    if (filingStatus === "single") {
-      if (computedCombined > 34000) {
-        // Tier 2: Up to 85% taxable
-        taxable = Math.min(
-          benefits * 0.85,
-          (computedCombined - 34000) * 0.85 + 4500
-        )
-      } else if (computedCombined > 25000) {
-        // Tier 1: Up to 50% taxable
-        taxable = Math.min(benefits * 0.5, (computedCombined - 25000) * 0.5)
-      } else {
-        taxable = 0
-      }
-    } else {
-      // Married Filing Jointly
-      if (computedCombined > 44000) {
-        // Tier 2: Up to 85% taxable
-        taxable = Math.min(
-          benefits * 0.85,
-          (computedCombined - 44000) * 0.85 + 6000
-        )
-      } else if (computedCombined > 32000) {
-        // Tier 1: Up to 50% taxable
-        taxable = Math.min(benefits * 0.5, (computedCombined - 32000) * 0.5)
-      } else {
-        taxable = 0
-      }
-    }
-
-    // Ensure non-negative taxable amount
-    taxable = Math.max(0, taxable)
-
-    setTaxableAmount(taxable)
-    setTaxablePercentage(benefits > 0 ? (taxable / benefits) * 100 : 0)
+    const result = calculateTaxableSocialSecurity(benefits, other, filingStatus)
+    setCombinedIncome(result.combinedIncome)
+    setTaxableAmount(result.taxableBenefits)
+    setTaxablePercentage(result.taxablePercentage)
     setIsCalculated(true)
   }
 
@@ -108,6 +85,16 @@ export default function TaxCalculatorPage() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="mb-5 text-xs text-slate-500">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li><Link href="/" className="underline underline-offset-2 hover:text-amber-700">Home</Link></li>
+            <li aria-hidden="true">&gt;</li>
+            <li><Link href="/calculators" className="underline underline-offset-2 hover:text-amber-700">Calculators</Link></li>
+            <li aria-hidden="true">&gt;</li>
+            <li aria-current="page" className="font-semibold text-[#071530]">Tax Calculator</li>
+          </ol>
+        </nav>
+
         {/* Trust Signals Block */}
         <WhyTrustCalculator />
 
@@ -125,12 +112,16 @@ export default function TaxCalculatorPage() {
                 </label>
                 <select
                   value={filingStatus}
-                  onChange={(e) => setFilingStatus(e.target.value)}
+                  onChange={(e) =>
+                    setFilingStatus(
+                      e.target.value === "marriedJoint" ? "marriedJoint" : "single",
+                    )
+                  }
                   style={dropdownArrowStyle}
                   className="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 outline-none focus:border-amber-500 focus:bg-white transition-all appearance-none cursor-pointer"
                 >
                   <option value="single">Single / Head of Household</option>
-                  <option value="married">Married Filing Jointly</option>
+                  <option value="marriedJoint">Married Filing Jointly</option>
                 </select>
               </div>
 
@@ -149,7 +140,7 @@ export default function TaxCalculatorPage() {
                     type="number"
                     required
                     min="0"
-                    placeholder="24,000"
+                    placeholder={SOCIAL_SECURITY_TAX_EXAMPLES[0].annualBenefits.toLocaleString("en-US")}
                     value={ssBenefits}
                     onChange={(e) => setSsBenefits(e.target.value)}
                     className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 outline-none focus:border-amber-500 focus:bg-white transition-all font-medium"
@@ -159,10 +150,10 @@ export default function TaxCalculatorPage() {
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Other Taxable Income ($)
+                  AGI Excluding Benefits + Tax-Exempt Interest ($)
                 </label>
                 <p className="text-[11px] text-slate-400 mb-2 leading-tight">
-                  Wages, pensions, traditional IRA distributions, & interest.
+                  Enter AGI without Social Security plus any tax-exempt interest.
                 </p>
                 <div className="relative">
                   <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-semibold">
@@ -172,7 +163,7 @@ export default function TaxCalculatorPage() {
                     type="number"
                     required
                     min="0"
-                    placeholder="35,000"
+                    placeholder={SOCIAL_SECURITY_TAX_EXAMPLES[0].adjustedGrossIncomeAndTaxExemptInterest.toLocaleString("en-US")}
                     value={otherIncome}
                     onChange={(e) => setOtherIncome(e.target.value)}
                     className="w-full pl-8 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 outline-none focus:border-amber-500 focus:bg-white transition-all font-medium"
@@ -208,7 +199,7 @@ export default function TaxCalculatorPage() {
                         Your Combined Income
                       </span>
                       <span className="text-[11px] text-slate-400 italic">
-                        (AGI + Tax-Exempt Interest + 50% of SS)
+                        (AGI + Tax-Exempt Interest + {COMBINED_INCOME_BENEFIT_PERCENT}% of SS)
                       </span>
                     </div>
                     <span className="text-xl font-extrabold text-slate-800">
@@ -234,7 +225,7 @@ export default function TaxCalculatorPage() {
                       <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
                       <div>
                         <strong className="block font-bold mb-0.5 text-emerald-950">
-                          Good news! Your benefits are 100% tax-free.
+                          Good news! Your benefits are {Math.max(0, 100 - Math.round(taxablePercentage))}% tax-free.
                         </strong>
                         Your combined income falls below the IRS minimum threshold for federal tax exposure.
                       </div>
@@ -289,122 +280,93 @@ export default function TaxCalculatorPage() {
           </div>
         </div>
 
-        {/* SEO Article Section */}
-        <div className="mt-16 bg-white border border-slate-200/60 rounded-3xl p-6 sm:p-10 shadow-sm">
-          <article className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm sm:text-[15px]">
-            <header>
-              <h2 className="text-2xl sm:text-3xl font-bold font-playfair text-[#071530] mb-4">
-                Are My Social Security Benefits Taxable? The IRS Formula Explained
-              </h2>
-              <p className="text-slate-500 text-base sm:text-lg mb-6 leading-relaxed">
-                Many retirees are surprised to learn that a portion of their Social Security checks can be subjected to federal income taxes. Determining whether you owe tax relies on a unique IRS financial metric known as <strong>Combined Income</strong> (or Provisional Income).
-              </p>
-            </header>
-
-            <hr className="border-slate-100 my-6" />
-
-            <section className="mb-8">
-              <h3 className="text-xl font-bold font-playfair text-[#071530] mb-3 flex items-center gap-2">
-                <FileText size={18} className="text-amber-500" /> How Combined Income is Calculated
-              </h3>
-              <p className="mb-4 text-slate-600">
-                The IRS does not look solely at your raw Social Security benefits or your standard employment wages. Instead, they use a specific mathematical formula to determine your taxable exposure:
-              </p>
-
-              <div className="bg-slate-50 border-l-4 border-[#071530] p-4 my-5 rounded-r-xl font-mono text-xs sm:text-sm overflow-x-auto text-slate-800 font-bold leading-relaxed shadow-inner">
-                Combined Income = Adjusted Gross Income (AGI) + Tax-Exempt Interest + 50% of Social Security Benefits
-              </div>
-
-              <p className="mb-4 text-slate-600">
-                This means every dollar of municipal bond interest (which is normally tax-free at the federal level) and exactly half of your annual Social Security checks are added back into the equation to establish your statutory tax threshold.
-              </p>
-            </section>
-
-            <section className="mb-8">
-              <h3 className="text-xl font-bold font-playfair text-[#071530] mb-3 flex items-center gap-2">
-                <Landmark size={18} className="text-amber-500" /> Federal Income Tax Thresholds (IRS Rules)
-              </h3>
-              <p className="mb-4 text-slate-600">
-                Depending on your filing status and calculated combined income, you will fall into one of three distinct federal tax statutory brackets:
-              </p>
-
-              <div className="overflow-x-auto my-6 border border-slate-100 rounded-2xl shadow-sm">
-                <table className="w-full text-left border-collapse text-sm">
-                  <thead>
-                    <tr className="bg-[#071530] text-white">
-                      <th className="p-3.5 font-bold">Filing Status</th>
-                      <th className="p-3.5 font-bold">Combined Income Range</th>
-                      <th className="p-3.5 font-bold">Taxable Amount Up To</th>
+        <article className="mt-16 rounded-3xl border border-slate-200/60 bg-white p-6 shadow-sm sm:p-10">
+          <header className="mb-6">
+            <h2 className="mb-4 font-playfair text-2xl font-bold text-[#071530] sm:text-3xl">Provisional income calculator for Social Security benefits</h2>
+            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+              Use this Social Security tax calculator—also a taxable Social Security benefits calculator—to estimate what portion of annual retirement benefits may be included in federal taxable income. Enter gross benefits from your SSA-1099, choose a filing status, and enter adjusted gross income excluding Social Security plus tax-exempt interest. The result is a taxable-benefit estimate, not the amount of tax you will owe.
+            </p>
+          </header>
+          <section className="mb-7">
+            <h3 className="mb-3 flex items-center gap-2 font-playfair text-xl font-bold text-[#071530]"><FileText size={18} className="text-amber-500" />How the IRS combined-income method works</h3>
+            <p className="mb-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              The IRS also calls combined income provisional income. The calculator uses this formula: adjusted gross income (AGI) + tax-exempt interest + {COMBINED_INCOME_BENEFIT_PERCENT}% of Social Security benefits. It compares that total with the thresholds for your filing status. Below the first threshold, none of the benefits are taxable under this formula; above it, a portion may be taxable, and above the second threshold, a larger share may be included.
+            </p>
+            <div className="rounded-xl border-l-4 border-[#071530] bg-slate-50 p-4 font-mono text-xs font-bold leading-relaxed text-slate-800 sm:text-sm">
+              Combined income = AGI + tax-exempt interest + {COMBINED_INCOME_BENEFIT_PERCENT}% of Social Security benefits
+            </div>
+          </section>
+          <section className="mb-7">
+            <h3 className="mb-3 flex items-center gap-2 font-playfair text-xl font-bold text-[#071530]"><Landmark size={18} className="text-amber-500" />IRS combined-income thresholds</h3>
+            <div className="overflow-x-auto rounded-xl border border-slate-100">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead><tr className="bg-[#071530] text-white"><th className="p-3">Filing status</th><th className="p-3">Combined income</th><th className="p-3">Benefit portion that may be taxable</th></tr></thead>
+                <tbody className="divide-y divide-slate-100">
+                  {[
+                    { label: "Single", thresholds: IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.single },
+                    { label: "Married filing jointly", thresholds: IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.marriedJoint },
+                  ].flatMap(({ label, thresholds }) => [
+                    { label, range: `Below $${thresholds.lower.toLocaleString()}`, portion: `${Math.round(thresholds.belowThresholdRate * 100)}% of benefits` },
+                    { label, range: `$${thresholds.lower.toLocaleString()} to $${thresholds.upper.toLocaleString()}`, portion: `Up to ${Math.round(thresholds.firstTierRate * 100)}% of benefits` },
+                    { label, range: `Above $${thresholds.upper.toLocaleString()}`, portion: `Up to ${Math.round(thresholds.maximumTaxableRate * 100)}% of benefits` },
+                  ]).map((row, index) => (
+                    <tr key={`${row.label}-${index}`} className={index % 2 === 1 ? "bg-slate-50/50" : ""}>
+                      <td className="p-3 font-semibold text-slate-800">{row.label}</td>
+                      <td className="p-3 text-slate-600">{row.range}</td>
+                      <td className="p-3 text-slate-600">{row.portion}</td>
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    <tr>
-                      <td className="p-3.5 font-bold text-slate-900 bg-slate-50/50" rowSpan={3}>
-                        Individual / Single
-                      </td>
-                      <td className="p-3.5 text-slate-600">Under $25,000</td>
-                      <td className="p-3.5 text-emerald-600 font-bold bg-emerald-50/20">0% (Tax-Free)</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3.5 text-slate-600">$25,000 – $34,000</td>
-                      <td className="p-3.5 text-slate-700 font-semibold">50% of benefits</td>
-                    </tr>
-                    <tr>
-                      <td className="p-3.5 text-slate-600">Over $34,000</td>
-                      <td className="p-3.5 text-slate-700 font-semibold">85% of benefits</td>
-                    </tr>
-
-                    <tr className="bg-slate-50/30">
-                      <td className="p-3.5 font-bold text-slate-900 bg-slate-50/50" rowSpan={3}>
-                        Married (Filing Jointly)
-                      </td>
-                      <td className="p-3.5 text-slate-600">Under $32,000</td>
-                      <td className="p-3.5 text-emerald-600 font-bold bg-emerald-50/20">0% (Tax-Free)</td>
-                    </tr>
-                    <tr className="bg-slate-50/30">
-                      <td className="p-3.5 text-slate-600">$32,000 – $44,000</td>
-                      <td className="p-3.5 text-slate-700 font-semibold">50% of benefits</td>
-                    </tr>
-                    <tr className="bg-slate-50/30">
-                      <td className="p-3.5 text-slate-600">Over $44,000</td>
-                      <td className="p-3.5 text-slate-700 font-semibold">85% of benefits</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="bg-rose-50 border border-rose-200 p-4 rounded-xl text-rose-950 font-medium my-4 text-xs sm:text-sm leading-relaxed flex gap-2.5 items-start">
-                <Info size={16} className="text-rose-600 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Crucial Distinction:</strong> If 85% of your benefits are deemed &quot;taxable,&quot; it does not mean your tax rate is 85%. It simply means that 85% of your total benefits are pulled into your regular taxable income block, which is then taxed at your ordinary marginal tax bracket (e.g., 10%, 12%, 22%, etc.).
-                </span>
-              </div>
-            </section>
-
-            <section className="mb-8">
-              <h3 className="text-xl font-bold font-playfair text-[#071530] mb-3 flex items-center gap-2">
-                <Info size={18} className="text-amber-500" /> How Filing Age Affects Your Overall Strategy
-              </h3>
-              <p className="mb-4 text-slate-600">
-                The age at which you choose to start collecting your benefits dictates your baseline monthly payout. Claiming before your Full Retirement Age (FRA) permanently reduces your checks, while delaying until age 70 increases them.
-              </p>
-              <p className="mb-4 text-slate-600">
-                Because larger monthly checks can push your combined income over the IRS thresholds, coordinating tax planning with your planned retirement age is essential. To find your exact filing milestone, utilize our{" "}
-                <Link
-                  href="/calculators/retirement-age"
-                  className="font-bold underline text-[#071530] hover:text-amber-600 transition-colors"
-                >
-                  Full Retirement Age (FRA) Calculator
-                </Link>
-                .
-              </p>
-            </section>
-
-            <footer className="mt-8 pt-6 border-t border-slate-100 text-xs text-slate-400 italic">
-              Disclaimer: This tax calculator is designed for educational purposes and provides estimates based on current IRS guidelines. Tax rules are highly individual; we strongly recommend consulting a Certified Public Accountant (CPA) or a qualified financial advisor before making any withdrawal or filing decisions.
-            </footer>
-          </article>
-        </div>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section className="mb-7">
+            <h3 className="mb-3 font-playfair text-xl font-bold text-[#071530]">Two illustrative examples computed by the calculator</h3>
+            <p className="mb-4 text-sm leading-relaxed text-slate-600">
+              These sample inputs are illustrative, not typical household records. Each result below is produced by the same calculation function that runs when you submit the form. The combined-income figure is used to estimate taxable benefits; it is not itself a tax bill.
+            </p>
+            <ul className="space-y-3">
+              {taxExamples.map((example) => (
+                <li key={example.filingStatus} className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+                  <strong className="text-[#071530]">{example.filingStatus === "single" ? "Single filer" : "Married filing jointly"}:</strong>{" "}
+                  ${example.annualBenefits.toLocaleString()} in annual benefits and ${example.adjustedGrossIncomeAndTaxExemptInterest.toLocaleString()} of AGI plus tax-exempt interest produce combined income of ${example.result.combinedIncome.toLocaleString()}. The calculator estimates ${Math.round(example.result.taxableBenefits).toLocaleString()} of benefits included in taxable income ({example.result.taxablePercentage.toFixed(1)}%).
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="mb-7">
+            <h3 className="mb-3 font-playfair text-xl font-bold text-[#071530]">Assumptions and limits</h3>
+            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+              This tool estimates the taxable portion of benefits only. It does not calculate your full federal tax, marginal tax rate, state tax, deductions, credits, or the tax consequences of other household circumstances. The form supports single or head-of-household and married-filing-jointly statuses; it does not model married-filing-separately cases or every special IRS rule. The upper tier means a portion of benefits can be included in taxable income; it does not mean that portion is taxed at the same percentage. Use accurate annual figures, compare the result with IRS instructions, and seek qualified advice for a filing decision. This page is the interactive tool; the <Link href="/guides/benefit-taxes" className="font-semibold text-[#0b7357] underline underline-offset-2">Social Security benefit taxes guide</Link> is the separate explainer with broader planning context.
+            </p>
+          </section>
+          <section className="mb-7">
+            <h3 className="mb-3 font-playfair text-xl font-bold text-[#071530]">Frequently asked questions</h3>
+            <div className="space-y-4 text-sm leading-relaxed text-slate-600">
+              <div><h4 className="font-bold text-slate-900">Is this a provisional income calculator?</h4><p>Yes. It calculates combined income, also called provisional income, and estimates the taxable share of Social Security benefits under the IRS method.</p></div>
+              <div><h4 className="font-bold text-slate-900">What amounts should I enter?</h4><p>Use annual gross benefits and AGI excluding those benefits, then add tax-exempt interest to the second input. Do not enter only your wages if your AGI includes other taxable income.</p></div>
+              <div><h4 className="font-bold text-slate-900">Does an “up to” percentage mean that is my tax rate?</h4><p>No. It describes the maximum share of benefits that may be included in taxable income. Your tax bill depends on your full return and applicable tax rates.</p></div>
+              <div><h4 className="font-bold text-slate-900">Does this calculate how much tax I owe?</h4><p>No. It estimates the taxable amount of benefits, not your final federal or state tax. Use the IRS instructions and your full tax information when preparing a return.</p></div>
+            </div>
+          </section>
+          <p className="text-xs font-semibold text-slate-500">Last reviewed: December 2026</p>
+          <h3 className="mt-3 text-sm font-bold text-[#071530]">Sources</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+            <li><a href={IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-600">IRS Publication 915: Social Security and Equivalent Railroad Retirement Benefits</a></li>
+          </ul>
+        </article>
+        <RelatedGuides
+          guides={[
+            {
+              href: "/blog/how-to-calculate-taxable-social-security-provisional-income",
+              label: "How taxable Social Security benefits are calculated",
+            },
+            {
+              href: "/blog/social-security-self-employment-tax-guide-2026",
+              label: "Social Security taxes for self-employed workers",
+            },
+          ]}
+        />
       </div>
     </div>
   )

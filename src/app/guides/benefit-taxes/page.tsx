@@ -108,7 +108,7 @@ export default function BenefitTaxesPage() {
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Social Security Guide & Calculator",
+          "name": "Social Security Guide Calc & Calculator",
           "url": baseUrl
         },
         "datePublished": "2026-01-15",
@@ -261,6 +261,7 @@ export default function BenefitTaxesPage() {
               <div className="flex flex-col">
                 {[
                   { label: "Benefits Estimator", href: "/calculators/benefits-estimator" },
+                  { label: "Taxable Benefits Calculator", href: "/calculators/tax-calculator" },
                   { label: "Retirement Age", href: "/calculators/retirement-age" },
                   { label: "Earnings Test Impact", href: "/calculators/earnings-test" },
                   { label: "Break-Even Calculator", href: "/calculators/break-even" },

@@ -4,6 +4,7 @@ import { useState, useMemo } from "react"
 import Link from "next/link"
 import { ArrowLeft, Calendar, Info, Milestone, ShieldCheck, HelpCircle } from "lucide-react"
 import { WhyTrustCalculator } from "@/components/ui/WhyTrustCalculator"
+import { RelatedGuides } from "@/components/RelatedTools"
 
 interface FRAResult {
   ageYears: number
@@ -271,6 +272,22 @@ export default function FullRetirementAge() {
           </article>
         </div>
 
+        <RelatedGuides
+          guides={[
+            {
+              href: "/blog/social-security-full-retirement-age-2027",
+              label: "Full retirement age by birth year",
+            },
+            {
+              href: "/blog/how-social-security-benefits-are-calculated",
+              label: "How Social Security benefits are calculated",
+            },
+            {
+              href: "/blog/social-security-early-retirement-penalty-62",
+              label: "The impact of claiming Social Security at 62",
+            },
+          ]}
+        />
       </div>
     </div>
   )

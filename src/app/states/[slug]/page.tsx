@@ -17,20 +17,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!state) {
     return {
-      title: "State Not Found | Social Security Guide",
+      title: "State Not Found | Social Security Guide Calc",
     };
   }
 
   const url = `https://www.socialsecurityguidecalc.com/states/${state.slug}`;
+  const description = `Social Security, Medicare, SSDI, SSI, and survivor benefit resources for ${state.name} residents.`;
 
   return {
     title: `Social Security in ${state.name} | Benefits, Medicare & SSDI Guide`,
-    description: `${state.description} Learn about retirement age, Medicare, SSDI, SSI, survivor benefits, and office locator resources in ${state.name}.`,
+    description,
     robots: { index: false, follow: true },
     alternates: { canonical: url },
     openGraph: {
       title: `Social Security in ${state.name}`,
-      description: `${state.description} Explore local benefit guidance and claim planning steps for ${state.name}.`,
+      description,
       url,
       type: "website",
     },

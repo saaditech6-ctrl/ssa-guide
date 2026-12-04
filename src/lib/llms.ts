@@ -50,9 +50,9 @@ export function buildLlmsContent(): string {
   ]
 
   const output = [
-    "# Social Security Guide",
+    "# Social Security Guide Calc",
     "",
-    "> Social Security Guide is an independent educational resource with calculators, guides, and articles about Social Security, Medicare, retirement, disability, and benefit taxation.",
+    "> Social Security Guide Calc is an independent educational resource with calculators, guides, and articles about Social Security, Medicare, retirement, disability, and benefit taxation.",
     "",
     ...sections.flatMap(({ title, entries }) => [
       `## ${title}`,

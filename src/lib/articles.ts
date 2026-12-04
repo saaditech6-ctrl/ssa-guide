@@ -1,3 +1,30 @@
+import { COLA_SERIES, firstPaidYear } from "./data/cola-history"
+import { IRS_SOCIAL_SECURITY_TAX_THRESHOLDS } from "./data/social-security-tax"
+
+const colaHistoryRows = COLA_SERIES.map((row) => {
+  const benefitsFirstPaid =
+    row.year <= 1982
+      ? "June benefits (paid in July)"
+      : `December benefits (paid January ${firstPaidYear(row)})`
+
+  return `<tr><td>${row.year}</td><td>${row.percent.toFixed(1)}%</td><td>${benefitsFirstPaid}</td></tr>`
+}).join("\n")
+
+const recentColaRows = COLA_SERIES
+  .filter((row) => firstPaidYear(row) >= 2018 && firstPaidYear(row) <= 2027)
+  .map((row) => {
+    const paidYear = firstPaidYear(row)
+    const monthlyImpact =
+      paidYear === 2026
+        ? "+$56 / month (SSA average)"
+        : paidYear === 2027
+          ? "+$75 / month (SSA average)"
+          : "—"
+
+    return `<tr><td>${paidYear}</td><td>${row.percent.toFixed(1)}%</td><td>${monthlyImpact}</td></tr>`
+  })
+  .join("\n")
+
 export interface Article {
   slug: string;
   title: string;
@@ -18,6 +45,7 @@ export interface Article {
   primaryKeyword?: string;
   secondaryKeywords?: string[];
   searchIntent?: string;
+  relatedTools?: { href: string; label: string; description: string }[];
 
   // 🎧 🎬 حقول الميديا الاختيارية لتبسيط التضمين ومنع الأخطاء:
   videoUrl?: string;         // رابط الفيديو (YouTube embed أو غيره)
@@ -30,6 +58,13 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: "cola-updates",
+    relatedTools: [
+      {
+        href: "/calculators/benefits-estimator",
+        label: "Social Security Benefits Estimator",
+        description: "See how a 3.6% COLA changes your benefit estimate.",
+      },
+    ],
   title: "2027 Social Security COLA Is 3.6%: What It Means for Your Check",
   metaTitle: "2027 Social Security COLA: 3.6% Increase Announced",
   metaDescription: "SSA announced a 3.6% COLA for 2027. See when it starts, how to work out your own increase, and the new taxable maximum and earnings limits.",
@@ -38,14 +73,20 @@ export const articles: Article[] = [
   searchIntent: "Find the official 2027 COLA, learn when it starts, and work out how it changes a Social Security check.",
   excerpt: "SSA announced a 3.6% cost-of-living adjustment for 2027. Here is when it starts, how to calculate your own increase, and the other 2027 figures SSA published.",
   image: "/images/cola-2027-estimate-cover.webp",
-  imageAlt: "2027 Social Security COLA guide cover image, Social Security Guide",
+  imageAlt: "2027 Social Security COLA guide cover image, Social Security Guide Calc",
   category: "COLA Updates",
   author: "Amine Saadi",
   date: "2026-05-05",
   lastUpdated: "2026-10-14",
   readTime: "4 min read",
   featured: false,
-  content: `<p>The Social Security Administration (SSA) announced on October 14, 2026 that Social Security and Supplemental Security Income (SSI) benefits will rise <strong>3.6%</strong> in 2027. That is larger than the 2.8% cost-of-living adjustment (COLA) for 2026.</p>
+  content: `<div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+<p class="m-0 text-sm leading-6 text-emerald-950"><strong>Quick answer:</strong> COLA means cost-of-living adjustment. Each January, the Social Security Administration (SSA) applies the annual adjustment to benefits using the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W). For benefits payable in January 2027, the official COLA is 3.6%. The adjustment changes the gross benefit before deductions.</p>
+</div>
+<p class="mt-2 text-sm font-semibold text-slate-700">See your own dollar increase and the 2027 earnings limits below.</p>
+<p class="text-sm text-slate-700">For an explanation of how SSA calculates COLA, read <a href="/blog/social-security-cola" class="font-semibold underline">how Social Security COLA works</a>. Compare all official 2027 figures on our <a href="/social-security-2027-numbers" class="font-semibold underline">2027 Social Security numbers table</a>.</p>
+
+<p>The Social Security Administration (SSA) announced on October 14, 2026 that Social Security and Supplemental Security Income (SSI) benefits will rise <strong>3.6%</strong> in 2027. That is larger than the 2.8% cost-of-living adjustment (COLA) for 2026.</p>
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/oact/cola/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — Cost-of-Living Adjustment</a></p>
 
 <h2>What the 3.6% COLA Means</h2>
@@ -95,7 +136,7 @@ export const articles: Article[] = [
   searchIntent: "Find projected 2027 Medicare costs, Part B premiums, and IRMAA surcharges to plan retirement healthcare expenses.",
   excerpt: "Planning for 2027? Get early projections for Medicare Part B premiums and Part A deductibles. We break down the new IRMAA surcharges and how inflation affects your total costs.",
   image: "/images/medicare-2027-costs-cover.webp",
-  imageAlt: "2027 Medicare Part B Premium & IRMAA Projections Forecast - Social Security Guide",
+  imageAlt: "2027 Medicare Part B Premium & IRMAA Projections Forecast - Social Security Guide Calc",
   category: "Medicare",
   author: "Amine Saadi",
   date: "2026-06-02",
@@ -165,7 +206,7 @@ export const articles: Article[] = [
       metaDescription: "Learn who may qualify for Social Security spousal or divorced-spouse benefits, how the 50% PIA maximum works, and when early claiming reduces payments.",
     excerpt: "The 50% PIA rule can boost your household income. Learn the 10-year marriage rule for divorced spouses and how the WEP/GPO repeal affects your final check in 2026.",
     image: "/images/spousal-benefits-cover.webp",
-    imageAlt: "Social Security Spousal Benefits 50 Percent Rule Guide - Social Security Guide",
+    imageAlt: "Social Security Spousal Benefits 50 Percent Rule Guide - Social Security Guide Calc",
     category: "Spousal Benefits",
     author: "Amine Saadi",
     date: "2026-06-16",
@@ -230,59 +271,29 @@ export const articles: Article[] = [
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/benefits/retirement/planner/applying7.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — Filing Rules for Retirement and Spouses Benefits</a></p>`
   },
   {
-      slug: "ssa-news-updates-policy-changes",
-    title: "SSA Updates: How to Check Official Policies and Account Security",
-    metaTitle: "SSA Updates and Social Security Account Security",
-    metaDescription: "Find official Social Security updates, review your earnings record, and learn how to protect your account from scams.",
-    excerpt: "Use official SSA resources to review your earnings record, find current policy information, and recognize common Social Security scams.",
-    image: "/images/ssa-news-updates-cover.webp",
-    imageAlt: "Official Social Security updates and account security - Social Security Guide",
-    category: "SSA News",
-    author: "Amine Saadi",
-    date: "2026-06-30",
-    lastUpdated: "2026-11-19",
-    readTime: "4 min read",
-    featured: false,
-    noindex: true,
-    content: `<p>For accurate Social Security news, use the Social Security Administration's official website and notices. Policy details, benefit amounts, and eligibility rules can change, so confirm current information with SSA before making decisions.</p>
-
-<h2>How to Check Your Social Security Information</h2>
-<p>You can use a <em>my Social Security</em> account to review your earnings record and benefit estimates and access available services. Earnings records may not update in real time, so compare them with your own records and report errors to SSA.</p>
-<p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — my Social Security Account</a></p>
-
-<h2>Where to Confirm Current Benefit Rules</h2>
-<p>Annual figures such as the taxable earnings limit, retirement earnings-test limits, and maximum benefit amounts are updated periodically. Check SSA's current published figures rather than relying on an old article or an estimate.</p>
-<p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/cola/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — Cost-of-Living Adjustments and Benefit Amounts</a></p>
-
-<h2>Protect Yourself From Social Security Scams</h2>
-<p>Be cautious of unexpected calls, texts, or emails claiming to be from SSA and demanding immediate payment or personal information. Do not pay a caller with gift cards, wire transfers, or cryptocurrency. Contact SSA using the phone number or website you locate independently if you are unsure a message is genuine.</p>
-<p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/scam/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — Protect Yourself From Social Security Scams</a></p>
-
-<h2>Frequently Asked Questions (FAQ)</h2>
-
-<h3>How can I check my Social Security earnings record?</h3>
-<p>Sign in to your <em>my Social Security</em> account to review the earnings information SSA has on file and your benefit estimates. If you find an error, follow SSA's instructions to report it.</p>
-<p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — my Social Security Account</a></p>
-
-<h3>How can I tell if a message about my benefits is genuine?</h3>
-<p>Do not rely on caller ID or links in an unexpected message. Contact SSA using contact information from SSA.gov, and never pay a caller with gift cards, wire transfers, or cryptocurrency.</p>
-<p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/scam/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — Protect Yourself From Social Security Scams</a></p>`
-  },
-  {
      slug: "historical-social-security-cola-increases",
-    title: "Social Security COLA History: 10 Years of Record Highs & 2027 Lessons",
-    metaTitle: "Historical Social Security COLA Increases (2017–2027)",
-    metaDescription: "How much has Social Security really grown? See 10 years of COLA data, including the 8.7% record high. Estimate your 2027 raise instantly. 100% Free.",
+    relatedTools: [
+      {
+        href: "/calculators/benefits-estimator",
+        label: "Social Security Benefits Estimator",
+        description: "See how a 3.6% COLA changes your benefit estimate.",
+      },
+    ],
+    title: "Social Security COLA History: Every Year Since 1975",
+    metaTitle: "Social Security COLA History: Every Year Since 1975",
+    metaDescription: "Every Social Security COLA since 1975 in one table, from 14.3% in 1980 to 3.6% for 2027, with the 3.7% long-run average and 3.4% ten-year average.",
     excerpt: "Analyze a decade of COLA volatility, from 0% lows to the 8.7% record high. Discover how past inflation adjustments impact your 2027 planning.",
     image: "/images/historical-cola-increases-cover.webp",
-    imageAlt: "Historical Social Security COLA Increases 10 Year Chart - Social Security Guide",
+    imageAlt: "Historical Social Security COLA Increases 10 Year Chart - Social Security Guide Calc",
     category: "COLA Updates",
     author: "Amine Saadi",
     date: "2026-07-14",
   lastUpdated: "2026-10-14",
     readTime: "4 min read",
     featured: false,
-    content: `<p>Looking closely at <strong>historical COLA rates</strong> provides vital context for anyone attempting to map out their long-term retirement security. Over the past decade, cost-of-living adjustments have shown unprecedented volatility, moving from record lows to generational highs in response to deep macroeconomic shifts.</p>
+    content: `<p><strong>10-year average (2018–2027):</strong> The annual COLAs shown on this page average about 3.4%: (2.0 + 2.8 + 1.6 + 1.3 + 5.9 + 8.7 + 3.2 + 2.5 + 2.8 + 3.6) ÷ 10 = 34.4 ÷ 10 = 3.44%. The table labels each increase by the year it is first paid in January; SSA's series labels adjustments by effective year.</p>
+
+<p>Looking closely at <strong>historical COLA rates</strong> provides vital context for anyone attempting to map out their long-term retirement security. Over the past decade, cost-of-living adjustments have shown unprecedented volatility, moving from record lows to generational highs in response to deep macroeconomic shifts.</p>
 
 <p>Understanding this <strong>Social Security COLA history</strong> helps current and future beneficiaries separate short-term market spikes from long-term purchasing power trends. Relying on average historical performance allows for more stable and conservative household budgeting.</p>
 
@@ -293,85 +304,35 @@ export const articles: Article[] = [
 
 <p>For example, in 2016, beneficiaries saw a flat 0.0% increase due to dropping fuel prices, followed by a microscopic 0.3% bump in 2017. Conversely, by 2023, record-breaking consumer demand and supply chain blockades forced the government to enact a historic 8.7% cost-of-living boost—marking a 40-year peak.</p>
 
-<h2>A Complete Structural Breakdown of the Last 10 Years</h2>
-<p>The following table tracks the certified adjustments approved by the Social Security Administration (SSA) over the past decade, illustrating the direct economic impact on average monthly payments:</p>
+<h2>Complete SSA COLA History (Effective Year)</h2>
+<p>SSA's year labels identify when each COLA took effect. This table includes every adjustment in the SSA series from 1975 through 2026.</p>
 
 <table>
   <thead>
     <tr>
-      <th>COLA Year (First Paid in January)</th>
-      <th>Approved COLA Percentage</th>
-      <th>Economic Catalyst / Context</th>
-      <th>Avg. Monthly Check Impact</th>
+      <th>SSA year (effective)</th>
+      <th>COLA</th>
+      <th>Benefits first paid</th>
     </tr>
   </thead>
   <tbody>
+    ${colaHistoryRows}
+  </tbody>
+</table>
+<p>SSA labels each COLA by the year it took effect. COLAs from 1975 through 1982 took effect with June benefits; from 1983 they take effect with December benefits, received in January of the next year, so SSA's 2026 row (3.6%) is the increase paid from January 2027. SSA lists the December 1999 COLA as 2.5% (originally 2.4%, changed by P.L. 106-554). <a href="https://www.ssa.gov/oact/COLA/colaseries.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Source: SSA COLA series</a>.</p>
+
+<h2>Recent COLAs (First Paid in January, 2018–2027)</h2>
+<p>This summary uses the year benefits were first paid in January, matching the arithmetic above.</p>
+<table>
+  <thead>
     <tr>
-      <td><strong>2027</strong></td>
-      <td>3.6%</td>
-      <td>Rise in third-quarter CPI-W from 2025 to 2026</td>
-      <td>+$75 / month (SSA average)</td>
+      <th>COLA year (first paid in January)</th>
+      <th>COLA</th>
+      <th>Average monthly check impact</th>
     </tr>
-    <tr>
-      <td><strong>2026</strong></td>
-      <td>2.8%</td>
-      <td>Rise in third-quarter CPI-W from 2024 to 2025</td>
-      <td>+$56 / month (SSA average)</td>
-    </tr>
-    <tr>
-      <td><strong>2025</strong></td>
-      <td>2.5%</td>
-      <td>Easing consumer goods pricing parameters</td>
-      <td>+$47.00 / month</td>
-    </tr>
-    <tr>
-      <td><strong>2024</strong></td>
-      <td>3.2%</td>
-      <td>Persistent core services and shelter inflation</td>
-      <td>+$59.00 / month</td>
-    </tr>
-    <tr>
-      <td><strong>2023</strong></td>
-      <td>8.7%</td>
-      <td>Generational post-pandemic inflation spike</td>
-      <td>+$146.00 / month</td>
-    </tr>
-    <tr>
-      <td><strong>2022</strong></td>
-      <td>5.9%</td>
-      <td>Initial global supply chain disruptions</td>
-      <td>+$92.00 / month</td>
-    </tr>
-    <tr>
-      <td><strong>2021</strong></td>
-      <td>1.3%</td>
-      <td>Early pandemic economic slow downs</td>
-      <td>+$20.00 / month</td>
-    </tr>
-    <tr>
-      <td><strong>2020</strong></td>
-      <td>1.6%</td>
-      <td>Pre-pandemic stable market indicators</td>
-      <td>+$24.00 / month</td>
-    </tr>
-    <tr>
-      <td><strong>2019</strong></td>
-      <td>2.8%</td>
-      <td>Rising domestic labor costs and fuel demands</td>
-      <td>+$39.00 / month</td>
-    </tr>
-    <tr>
-      <td><strong>2018</strong></td>
-      <td>2.0%</td>
-      <td>Moderate, healthy economic growth trajectory</td>
-      <td>+$27.00 / month</td>
-    </tr>
-    <tr>
-      <td><strong>2017</strong></td>
-      <td>0.3%</td>
-      <td>Extremely flat global energy price metrics</td>
-      <td>+$5.00 / month</td>
-    </tr>
+  </thead>
+  <tbody>
+    ${recentColaRows}
   </tbody>
 </table>
 
@@ -387,11 +348,11 @@ export const articles: Article[] = [
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/oact/cola/colaseries.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — Cost-of-Living Adjustments (COLA history)</a></p>
 
 <h3>Has the Social Security COLA ever been 0% in recent history?</h3>
-<p>Yes. Over the last two decades, the annual adjustment has landed at exactly 0.0% on three distinct occasions: 2010, 2011, and 2016 (SSA's own table labels these by effective year as 2009, 2010, and 2015). In all three instances, flat or negative third-quarter CPI-W calculations meant that statutory inflation metrics did not trigger an increase.</p>
+<p>SSA lists 0% COLAs for effective years 2009, 2010 and 2015. Under the year-first-paid-in-January convention, those increases were paid in 2010, 2011 and 2016, respectively.</p>
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/oact/cola/colaseries.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — Cost-of-Living Adjustments (COLA history)</a></p>
 
 <h3>What was the highest Social Security COLA ever approved?</h3>
-<p>The highest statutory adjustment in the history of the program was an astonishing 14.3%, approved for payments starting in January 1981. This monumental boost was enacted to prevent soaring, hyper-inflationary energy costs from completely decimating American senior savings accounts.</p>
+<p>The highest COLA since automatic adjustments began in 1975 was 14.3%. SSA lists it under 1980, and it took effect with June 1980 benefits, because COLAs from 1975 through 1982 were effective in June. Like every COLA since 1975, it was set by the CPI-W formula, not by a separate vote of Congress.</p>
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/oact/cola/colaseries.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA — Cost-of-Living Adjustments (COLA history)</a></p>`
   },
 
@@ -402,7 +363,7 @@ export const articles: Article[] = [
     metaDescription: "Think your savings will disqualify you from disability? SSDI has NO asset limit in 2026. Learn why your house and 401(k) are safe. 100% Free & Private.",
     excerpt: "SSDI has absolutely NO asset limit. Discover why you can own a home, have savings, and still qualify if you meet the 2026 SGA income test.",
     image: "/images/ssdi-asset-limit-cover.webp",
-    imageAlt: "SSDI Asset Limits and Resource Rules Guide 2026 - Social Security Guide",
+    imageAlt: "SSDI Asset Limits and Resource Rules Guide 2026 - Social Security Guide Calc",
     category: "Disability",
     author: "Amine Saadi",
     date: "2026-07-15",
@@ -498,6 +459,18 @@ export const articles: Article[] = [
 
   {
   slug: "social-security-age-62-vs-67-vs-70",
+    relatedTools: [
+      {
+        href: "/calculators/break-even",
+        label: "Social Security Break-Even Calculator",
+        description: "Compare estimated benefit totals at different claiming ages.",
+      },
+      {
+        href: "/calculators/benefits-estimator",
+        label: "Social Security Benefits Estimator",
+        description: "Estimate monthly benefits using your earnings and claiming age.",
+      },
+    ],
     title: "Social Security 62 vs. 67 vs. 70: Monthly Benefit Comparison",
     metaTitle: "Claim at 62, 67 or 70? Benefits and Break-Even Ages",
     metaDescription: "Compare Social Security benefits at 62, FRA 67, and 70, with clearly labeled break-even assumptions for COLA and discounting.",
@@ -506,7 +479,7 @@ export const articles: Article[] = [
     searchIntent: "Compare Social Security monthly benefits at different claiming ages to determine the best claiming strategy.",
     excerpt: "Compare how claiming at 62, FRA 67, or 70 changes a Social Security benefit, and see how COLA and discount-rate assumptions affect break-even timing.",
     image: "/images/age-62-vs-67-vs-70-cover.webp",
-    imageAlt: "Social Security Age 62 vs 67 vs 70 Comparison Chart - Social Security Guide",
+    imageAlt: "Social Security Age 62 vs 67 vs 70 Comparison Chart - Social Security Guide Calc",
     category: "Retirement Planning",
     author: "Amine Saadi",
     date: "2026-07-16",
@@ -653,7 +626,7 @@ export const articles: Article[] = [
     metaDescription: "Learn how to apply for SSDI, check work-credit and income rules, gather medical and work information, and respond if SSA denies your claim.",
     excerpt: "The SSDI application is complex. Discover how to navigate 2026 SGA rules, gather critical medical evidence, and verify your work credits before you file.",
     image: "/images/apply-for-disability-cover.webp",
-    imageAlt: "How to Apply for Social Security Disability Step-by-Step Guide 2026 - Social Security Guide",
+    imageAlt: "How to Apply for Social Security Disability Step-by-Step Guide 2026 - Social Security Guide Calc",
     category: "Disability",
     author: "Amine Saadi",
     date: "2026-07-18",
@@ -720,9 +693,21 @@ export const articles: Article[] = [
 
   {
       slug: "social-security-early-retirement-penalty-62",
+    relatedTools: [
+      {
+        href: "/calculators/break-even",
+        label: "Social Security Break-Even Calculator",
+        description: "Compare estimated benefit totals at different claiming ages.",
+      },
+      {
+        href: "/calculators/benefits-estimator",
+        label: "Social Security Benefits Estimator",
+        description: "Estimate monthly benefits using your earnings and claiming age.",
+      },
+    ],
     title: "Social Security Early Retirement Penalty: The Hidden Cost of Filing at 62",
     metaTitle: "Early Retirement Penalty at 62: 30% Benefit Cut",
-    metaDescription: "Is filing at 62 worth a 30% permanent cut? Learn the exact dollar penalty, use our free break-even calculator, and see the 2026 earnings test limits. 100% Free.",
+    metaDescription: "Is claiming at 62 worth the permanent cut? Compare break-even ages and review 2026 earnings-test limits.",
     excerpt: "Filing for Social Security at 62 permanently reduces your check by up to 30%. Discover the math behind the penalty and how to find your personal break-even point.",
     category: "Retirement Planning",
     author: "Amine Saadi",
@@ -731,7 +716,7 @@ export const articles: Article[] = [
     readTime: "9 min read",
     featured: false,
     image: "/images/social-security-early-retirement-penalty-62.webp",
-    imageAlt: "Social Security Early Retirement Penalty at Age 62 Analysis - Social Security Guide",
+    imageAlt: "Social Security Early Retirement Penalty at Age 62 Analysis - Social Security Guide Calc",
   content: `<p>Filing for Social Security at 62 feels like a win — money in your pocket years before full retirement age. But that early start comes with a permanent trade-off that many retirees underestimate. Understanding the exact size of that trade-off before you file is the difference between a confident retirement and a costly surprise.</p>
 
 <h2>What Is the Social Security Early Retirement Penalty?</h2>
@@ -776,6 +761,10 @@ export const articles: Article[] = [
   <img 
     src="/images/social-security-early-retirement-penalty-62-info.webp" 
     alt="Chart showing Social Security benefit reduction and credit percentages by claiming age from 62 (70%) to 70 (124%)" 
+    width="644"
+    height="408"
+    sizes="(max-width: 768px) 100vw, 768px"
+    loading="lazy"
     class="w-full h-auto rounded-lg mb-2"
   />
   <figcaption class="text-sm text-slate-600 font-medium">
@@ -828,6 +817,18 @@ export const articles: Article[] = [
 
 {
 slug: "supplemental-security-income",
+    relatedTools: [
+      {
+        href: "/blog/how-to-apply-for-supplemental-security-income",
+        label: "How to Apply for Supplemental Security Income",
+        description: "Review SSI application steps and what to prepare.",
+      },
+      {
+        href: "/calculators/office-locator",
+        label: "Social Security Office Visit Guide",
+        description: "Find an SSA office and prepare for an in-person visit.",
+      },
+    ],
     title: "SSI 2026 Guide: How to Pass the Strict $2,000 Asset Test",
     metaTitle: "2026 Supplemental Security Income Rules",
     metaDescription: "Do you qualify for SSI in 2026? Learn the strict $2,000 asset limit, federal payment rates, and how to apply. Find a local office instantly. 100% Free.",
@@ -839,7 +840,7 @@ slug: "supplemental-security-income",
     readTime: "6 min read",
     featured: false,
     image: "/images/supplemental-security-income.webp",
-    imageAlt: "Supplemental Security Income 2026 Eligibility and Resource Rules - Social Security Guide",
+    imageAlt: "Supplemental Security Income 2026 Eligibility and Resource Rules - Social Security Guide Calc",
 content: `
 
 <p>Supplemental Security Income (SSI) is a federal benefit program administered by the Social Security Administration (SSA). It provides monthly financial assistance to eligible people with limited income and resources who are age 65 or older, blind, or have a qualifying disability. Understanding the income rules, resource limits, and application process can help you determine whether you may qualify and maximize the benefits available under current federal regulations.</p>
@@ -918,7 +919,7 @@ content: `
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/ssi/text-resources-ussi.htm" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Social Security Administration</a></p>
 
 <h2>SSI Eligibility Process at a Glance</h2>
-<img src="/images/supplemental-security-income-Infographic.webp" alt="Infographic illustrating the SSI eligibility process" class="my-6 mx-auto max-w-full h-auto">
+<img src="/images/supplemental-security-income-infographic.webp" alt="Infographic illustrating the SSI eligibility process" width="2240" height="1260" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" class="my-6 mx-auto max-w-full h-auto">
 
 <h2>How Much Does SSI Pay?</h2>
 
@@ -1028,7 +1029,7 @@ content: `
   slug: "irs-tax-withholding-estimator-guide",
   title: "IRS Tax Withholding 2026: How to Avoid Unexpected Retirement Tax Bills",
   metaTitle: "IRS Tax Withholding Estimator Guide 2026 | SS Guide",
-  metaDescription: "Don't get hit with a surprise tax bill in 2026. Learn how to use the IRS Withholding Estimator for Social Security and pensions. Check your tax thresholds instantly. 100% Free.",
+  metaDescription: "Learn how to use the IRS Withholding Estimator for Social Security and pension income, review withholding, and avoid a surprise tax bill.",
   excerpt: "Ensuring proper federal tax withholding from your Social Security is critical. Discover how to adjust Form W-4V and navigate the 2026 tax brackets.",
   category: "Tax & Income",
   author: "Amine Saadi",
@@ -1037,7 +1038,7 @@ content: `
   readTime: "6 min read",
   featured: false,
   image: "/images/irs-tax-withholding-estimator-guide.webp",
-  imageAlt: "IRS Tax Withholding Estimator Guide 2026 - Social Security Guide",
+  imageAlt: "IRS Tax Withholding Estimator Guide 2026 - Social Security Guide Calc",
   content: `<p class="text-lg text-slate-700 leading-relaxed mb-6">Ensuring the proper amount of federal income tax is withheld from your wages, pension payments, or Social Security benefits is critical to maintaining financial stability. Underwithholding can result in unexpected tax liabilities and underpayment penalties, while overwithholding reduces your regular monthly take-home income.</p>
 
 <h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4">What is the IRS Tax Withholding Estimator?</h2>
@@ -1108,6 +1109,18 @@ content: `
 
 {
   slug: "social-security-delayed-retirement-credits",
+  relatedTools: [
+    {
+      href: "/calculators/break-even",
+      label: "Social Security Break-Even Calculator",
+      description: "Compare estimated benefit totals at different claiming ages.",
+    },
+    {
+      href: "/calculators/benefits-estimator",
+      label: "Social Security Benefits Estimator",
+      description: "Estimate monthly benefits using your earnings and claiming age.",
+    },
+  ],
   title: "Social Security Delayed Credits 2026: How to Secure Your 8% Annual Bonus",
   metaTitle: "Social Security Delayed Credits: 8% Annual Raise",
   metaDescription: "Want a 24% to 32% permanent raise? Learn how delayed retirement credits add 8% to your check every year until age 70.",
@@ -1119,7 +1132,7 @@ content: `
   readTime: "6 min read",
   featured: false,
   image: "/images/social-security-delayed-retirement-credits.webp",
-  imageAlt: "Social Security Delayed Retirement Credits 8 Percent Raise Guide 2026 - Social Security Guide",
+  imageAlt: "Social Security Delayed Retirement Credits 8 Percent Raise Guide 2026 - Social Security Guide Calc",
   content: `<p>Waiting to claim Social Security is one of the few guaranteed ways to raise a retirement check for life. For every month you hold off past full retirement age, the Social Security Administration adds a delayed retirement credit to your benefit — and those credits keep accumulating until age 70.</p>
 
 <h2>What Are Social Security Delayed Retirement Credits?</h2>
@@ -1198,7 +1211,7 @@ content: `
   slug: "check-how-much-social-security-i-will-get",
   title: "How Much Will I Get From Social Security? How to Check Your Payout (2026–2027)",
   metaTitle: "Check Your Social Security Benefits | 2026 Estimates & Tools",
-  metaDescription: "Stop guessing! Learn the 3 fastest ways to check your exact Social Security amount in 2026. Use our private benefits estimator or access your official SSA record instantly. 100% Free.",
+  metaDescription: "Learn how to check your Social Security estimate, use a private benefits estimator, and review your official SSA earnings record.",
   excerpt: "Planning for retirement starts with accurate numbers. Discover how to access your personalized SSA statement and navigate the new 2026 login rules.",
   category: "Retirement Planning",
   author: "Amine Saadi",
@@ -1207,7 +1220,7 @@ content: `
   readTime: "6 min read",
   featured: false,
   image: "/images/check-how-much-social-security-i-will-get.webp",
-  imageAlt: "Check Social Security Benefit Amount Guide 2026 - Social Security Guide",
+  imageAlt: "Check Social Security Benefit Amount Guide 2026 - Social Security Guide Calc",
   content: `<p>Planning for retirement starts with knowing what income you can count on. The good news is that the Social Security Administration (SSA) gives every worker free, direct access to a personalized benefit estimate — you don't need to guess or rely on generic averages.</p>
 
 <h2>How Can I Check How Much I Will Get From Social Security?</h2>
@@ -1303,7 +1316,7 @@ content: `
   slug: "social-security-survivor-benefits-guide",
   title: "Social Security Survivor Benefits 2026: The 71.5% to 100% Rule for Widows",
   metaTitle: "Social Security Survivor Benefits Guide 2026 | Widow Rules",
-  metaDescription: "Losing a spouse is devastating. Learn how to maximize your 2026 survivor benefits, calculate your payout (71.5% - 100%), and master the 'switching' strategy. 100% Free.",
+  metaDescription: "Learn how Social Security survivor benefits are calculated, compare claiming options, and understand when a surviving spouse may switch benefits.",
   excerpt: "Survivor benefits provide a critical lifeline for widows and widowers. Discover the 2026 eligibility rules and how claiming age affects your monthly check.",
   category: "Survivor Benefits",
   author: "Amine Saadi",
@@ -1312,7 +1325,7 @@ content: `
   readTime: "8 min read",
   featured: false,
   image: "/images/social-security-survivor-benefits-guide.webp",
-  imageAlt: "Social Security Survivor Benefits for Widows and Widowers Guide 2026 - Social Security Guide",
+  imageAlt: "Social Security Survivor Benefits for Widows and Widowers Guide 2026 - Social Security Guide Calc",
   content: `
 <p>Social Security survivor benefits provide monthly cash payments to the surviving spouse and dependents of a deceased worker who earned enough Social Security work credits. Depending on your age and situation, a surviving widow or widower can receive between 71.5% and 100% of the deceased worker's basic benefit amount. In 2026, eligible surviving family members can claim these monthly benefits starting as early as age 60, or age 50 if disabled.</p>
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/pubs/EN-05-10084.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA Publication No. 05-10084</a></p>
@@ -1467,7 +1480,7 @@ content: `
   slug: "can-you-collect-survivor-benefits-and-your-own-social-security-at-the-same-time",
   title: "Can You Collect Survivor Benefits & Your Own Social Security? Dual Entitlement Rules 2026",
   metaTitle: "Social Security Survivor Benefits vs. Own: 2026 Rules",
-  metaDescription: "Can you double-dip on Social Security? Learn the 2026 dual entitlement rules, the 'Switching Strategy' to boost your check, and how age affects your payout. 100% Free.",
+  metaDescription: "Understand how Social Security coordinates survivor benefits with retirement benefits and how eligibility and claiming age affect payments.",
   excerpt: "Losing a spouse creates financial uncertainty. Discover how the SSA handles dual entitlement and the 'Switching Strategy' to maximize your lifetime income.",
   category: "Survivor Benefits",
   author: "Amine Saadi",
@@ -1476,7 +1489,7 @@ content: `
   readTime: "7 min read",
   featured: false,
   image: "/images/can-you-collect-survivor-benefits-and-your-own-social-security-at-the-same-time.webp",
-  imageAlt: "Dual Entitlement Rules for Survivor and Retirement Benefits Guide 2026 - Social Security Guide",
+  imageAlt: "Dual Entitlement Rules for Survivor and Retirement Benefits Guide 2026 - Social Security Guide Calc",
   content: `
 <p class="text-lg text-slate-700 leading-relaxed mb-6">You cannot collect full payments from survivor benefits and your own Social Security retirement benefits simultaneously. Under federal dual entitlement rules, the Social Security Administration pays your earned retirement benefit first, then tops it off with a supplemental survivor payment up to the higher amount.</p>
 
@@ -1590,7 +1603,7 @@ content: `
   readTime: "8 min read",
   featured: false,
   image: "/images/social-security-benefits-for-children-after-parent-death.webp",
-  imageAlt: "Social Security Survivor Benefits for Children Guide 2026 - Social Security Guide",
+  imageAlt: "Social Security Survivor Benefits for Children Guide 2026 - Social Security Guide Calc",
   content: `
 <p>Eligible minor children can receive <strong>social security benefits for children after a parent's death</strong> equal to 75% of the deceased parent's primary insurance amount. To qualify, a child must be unmarried and under age 18, up to age 19 if enrolled full-time in elementary or secondary school, or any age if disabled before turning 22.</p>
 
@@ -1733,6 +1746,13 @@ content: `
 
 {
    slug: "how-to-apply-for-supplemental-security-income",
+  relatedTools: [
+    {
+      href: "/calculators/office-locator",
+      label: "Social Security Office Visit Guide",
+      description: "Find an SSA office and prepare for an in-person visit.",
+    },
+  ],
   title: "How to Apply for SSI 2026: Step-by-Step Checklist & Specialist Interview Tips",
   metaTitle: "Apply for Supplemental Security Income: 2026 Guide",
   metaDescription: "Ready to file for SSI in 2026? Learn the fastest way to apply, the required documents to bring, and how to navigate the specialist interview. 100% Free.",
@@ -1744,7 +1764,7 @@ content: `
   readTime: "7 min read",
   featured: false,
   image: "/images/how-to-apply-for-supplemental-security-income.webp",
-  imageAlt: "How to Apply for Supplemental Security Income SSI Step-by-Step Guide 2026 - Social Security Guide",
+  imageAlt: "How to Apply for Supplemental Security Income SSI Step-by-Step Guide 2026 - Social Security Guide Calc",
   content: `<p>You can apply for Supplemental Security Income (SSI) online, by phone, or in person at a Social Security office, depending on your age and situation. Most applicants complete a phone or in-person interview with an SSI specialist, provide documentation of income and resources, and then wait for a decision that typically takes several weeks to a few months.</p>
 
 <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4 my-6">
@@ -1857,7 +1877,7 @@ content: `
   metaDescription: "The WEP and GPO repeal under the Social Security Fairness Act restored benefits. See who qualifies, retroactive pay rules, and how to claim yours.",
   excerpt: "The Social Security Fairness Act eliminated the Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) in 2025. Here's who was affected, how retroactive payments worked, and what to do if you never applied because GPO would have zeroed out your benefit.",
   image: "/images/social-security-fairness-act-wep-gpo-repeal-explained.webp",
-  imageAlt: "Social Security Fairness Act: WEP and GPO Repeal Explained (2026 Update) - cover image, Social Security Guide",
+  imageAlt: "Social Security Fairness Act: WEP and GPO Repeal Explained (2026 Update) - cover image, Social Security Guide Calc",
   category: "WEP / GPO",
   author: "Amine Saadi",
   date: "2026-07-28",
@@ -1987,7 +2007,7 @@ content: `
   readTime: "8 min read",
   featured: false,
   image: "/images/social-security-and-401k-how-they-work-together.webp",
-  imageAlt: "Social Security and Your 401(k): How They Work Together in Retirement - cover image, Social Security Guide",
+  imageAlt: "Social Security and Your 401(k): How They Work Together in Retirement - cover image, Social Security Guide Calc",
   content: `<p>Social Security and a 401(k) work together as two separate but connected pieces of retirement income: Social Security provides a guaranteed monthly baseline, while your 401(k) is a personal, tax-advantaged savings account you control. How much you withdraw from your 401(k) each year can directly increase how much of your Social Security benefit is taxable, which is why the two need to be planned together, not separately.</p>
 
 <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4 my-6">
@@ -2090,10 +2110,10 @@ content: `
   slug: "how-to-get-a-replacement-social-security-card",
   title: "How to Get a Replacement Social Security Card in 2026",
   metaTitle: "Replace Your Social Security Card: Free Online (2026)",
-  metaDescription: "Learn how to get a replacement Social Security card online or in person in 2026 — required documents, processing time, limits, and who qualifies to apply.",
+  metaDescription: "Learn how to replace a Social Security card online or in person in 2026: required documents, processing time, limits, and who qualifies.",
   excerpt: "Getting a replacement Social Security card is free and, in most states, can be done entirely online. Here's exactly who qualifies, what documents you need, and how long it takes to arrive.",
   image: "/images/how-to-get-a-replacement-social-security-card.webp",
-  imageAlt: "How to Get a Replacement Social Security Card in 2026 - cover image, Social Security Guide",
+  imageAlt: "How to Get a Replacement Social Security Card in 2026 - cover image, Social Security Guide Calc",
   category: "Account & Applications",
   author: "Amine Saadi",
   date: "2026-07-31",
@@ -2213,7 +2233,7 @@ content: `
   metaDescription: "No, Medicare is not only for people over 65. Learn how SSDI recipients, people with ESRD, and ALS patients qualify under 65 and how coverage works.",
   excerpt: "While most beneficiaries qualify at age 65, Medicare covers millions of Americans under 65 who have qualifying disabilities, End-Stage Renal Disease (ESRD), or ALS.",
   image: "/images/is-medicare-only-over-65.webp",
-  imageAlt: "Is Medicare Only for People Over 65? Under 65 Eligibility Rules - cover image, Social Security Guide",
+  imageAlt: "Is Medicare Only for People Over 65? Under 65 Eligibility Rules - cover image, Social Security Guide Calc",
   category: "Medicare",
   author: "Amine Saadi",
   date: "2026-08-01",
@@ -2330,7 +2350,7 @@ content: `
   metaDescription: "The highest Social Security payment is $5,181/month in 2026 — but only at age 70 with 35 years of max earnings. See amounts by age before you file.",
   excerpt: "The maximum Social Security retirement benefit is $5,181 a month in 2026, reserved for workers who delay filing until age 70 and earned at or above the taxable maximum for 35 years.",
   image: "/images/highest-social-security-benefit-per-month.webp",
-  imageAlt: "How Much Is the Highest Social Security Payment Per Month? - cover image, Social Security Guide",
+  imageAlt: "How Much Is the Highest Social Security Payment Per Month? - cover image, Social Security Guide Calc",
   category: "Retirement Planning",
   author: "Amine Saadi",
   date: "2026-08-02",
@@ -2430,137 +2450,6 @@ content: `
 },
 
 {
-  slug: "working-while-receiving-social-security-earnings-limit-rules",
-  title: "Working While Receiving Social Security: Earnings Test Rules and Benefit Reductions",
-  metaTitle: "Working and Social Security: 2026–2027 Earnings Limits",
-  metaDescription: "Comprehensive financial guide explaining how working after claiming Social Security impacts your monthly check, the Earnings Test thresholds, and tax implications.",
-  excerpt: "An in-depth analysis of the Social Security Retirement Earnings Test, detailing how working early reduces checks, how withheld funds are recalculated, and the key tax impacts.",
-  category: "Retirement Planning",
-  author: "Amine Saadi",
-  date: "2026-08-16",
-  lastUpdated: "2026-08-16",
-  readTime: "9 min read",
-  featured: false,
-  image: "/images/working-while-receiving-social-security-earnings-limit-rules.webp",
-  imageAlt: "Working While Receiving Social Security: Earnings Test Rules and Benefit Reductions - cover image, Social Security Guide",
-
-  content: `
-
-
-<p>Claiming <strong>Social Security</strong> retirement benefits does not require you to fully exit the workforce. Millions of Americans choose to continue working part-time or full-time after filing. However, if you claim Social Security early before attaining your <strong>Full Retirement Age (FRA)</strong> and earn active work income, your monthly checks may be temporarily reduced due to the <strong>Retirement Earnings Test (RET)</strong>.</p>
-
-<div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4">
-<p><strong>Executive Summary:</strong> The Retirement Earnings Test applies strictly to beneficiaries under Full Retirement Age. If you earn over the annual threshold, the SSA temporarily withholds $1 for every $2 earned above the limit. Once you reach your Full Retirement Age, the earnings cap vanishes, and your monthly checks are recalculated higher to restore withheld funds.</p>
-</div>
-
-<h2>How the Social Security Earnings Test Works</h2>
-<p>The <strong>Social Security Administration (SSA)</strong> enforces the Earnings Test to ensure that retirement benefits serve primarily as wage-replacement income. For workers born in 1960 or later, Full Retirement Age is set at <strong>67</strong>.</p>
-<p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/benefits/retirement/planner/whileworking.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Social Security Administration — Receiving Benefits While Working</a></p>
-
-<h3>The Two Earnings Threshold Categories</h3>
-<p>The rules governing benefit withholding depend on how close you are to reaching your FRA during the tax year:</p>
-
-<table>
-<thead>
-<tr>
-<th>Age Condition</th>
-<th>Exempt Limit Rule</th>
-<th>Withholding Calculation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Under Full Retirement Age (All Year)</strong></td>
-<td>$24,480 in 2026; $25,560 in 2027</td>
-<td>$1 withheld for every $2 earned above the threshold.</td>
-</tr>
-<tr>
-<td><strong>Year Reaching Full Retirement Age</strong></td>
-<td>$65,160 in 2026; $67,920 in 2027</td>
-<td>$1 withheld for every $3 earned above threshold (only counts earnings before FRA month).</td>
-</tr>
-<tr>
-<td><strong>At or After Full Retirement Age</strong></td>
-<td><strong>No Limit</strong></td>
-<td>No withholding regardless of active earnings.</td>
-</tr>
-</tbody>
-</table>
-<p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/oact/cola/rtearns.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA Office of the Actuary — Exempt Amounts</a></p>
-
-<p>To determine your baseline benefit before factoring in active work earnings, evaluate your filing timeline with our interactive <a href="/calculators/retirement-age" class="underline text-amber-700 font-bold">Retirement Age Calculator</a>.</p>
-
-<h2>What Counts as Income Under SSA Guidelines?</h2>
-<p>Not all revenue counts toward the Retirement Earnings Test. The SSA strictly measures <strong>earned income</strong> generated through active labor.</p>
-
-<h3>Income That Counts Against the Limit:</h3>
-<ul>
-<li>Gross W-2 wages and employment salaries</li>
-<li>Net earnings from active self-employment or business ownership</li>
-<li>Commissions, bonuses, and severance pay</li>
-</ul>
-
-<h3>Income That DOES NOT Count:</h3>
-<ul>
-<li>Pensions and annuity distributions</li>
-<li>401(k), traditional IRA, and Roth IRA withdrawals</li>
-<li>Stock dividends, interest income, and capital gains</li>
-<li>Rental property passive income</li>
-</ul>
-
-<p>If you plan to balance retirement portfolio withdrawals alongside employment earnings, review our detailed guide on <a href="/blog/social-security-and-401k-how-they-work-together" class="underline text-amber-700 font-bold">Social Security and 401(k) Integration</a>.</p>
-
-<h2>Are Withheld Benefits Lost Permanently?</h2>
-<p>A widespread misconception among retirees is that money withheld under the Earnings Test is lost forever. <strong>It is not.</strong></p>
-
-<p>When you reach your Full Retirement Age, the SSA automatically recalculates your benefit amount upward. The agency credits back the months in which payouts were partially or fully withheld due to excess earnings, resulting in a permanently higher monthly check for the rest of your life.</p>
-
-<p>To model how active earnings impact your specific scenario, run your numbers directly on our <a href="/calculators/earnings-test" class="underline text-amber-700 font-bold">Social Security Earnings Test Calculator</a> or evaluate long-term cumulative payouts on the <a href="/calculators/break-even" class="underline text-amber-700 font-bold">Break-Even Age Calculator</a>.</p>
-
-<h2>Taxation Risks: Combined Income Thresholds</h2>
-<p>Working while collecting Social Security can push your total household revenue past the statutory limits where Social Security benefits become subject to federal income tax.</p>
-
-<p>Depending on your <strong>combined income</strong> (Adjusted Gross Income + Non-taxable Interest + 50% of Social Security benefits), up to <strong>85%</strong> of your monthly benefits may be taxed:</p>
-
-<ul>
-<li><strong>Single Filers:</strong> Combined income between $25,000 and $34,000 triggers tax on up to 50% of benefits. Combined income over $34,000 triggers tax on up to 85%.</li>
-<li><strong>Married Filing Jointly:</strong> Combined income between $32,000 and $44,000 triggers tax on up to 50% of benefits. Combined income over $44,000 triggers tax on up to 85%.</li>
-</ul>
-
-<p>Before taking on extra shifts or new consulting contracts, estimate your exact tax burden using our <a href="/calculators/tax-calculator" class="underline text-amber-700 font-bold">Social Security Tax Calculator</a> and read our <a href="/blog/irs-tax-withholding-estimator-guide" class="underline text-amber-700 font-bold">IRS Tax Withholding Guide</a>.</p>
-
-<h2>Special Considerations for Spousal and Survivor Benefits</h2>
-<p>The Retirement Earnings Test operates differently depending on the class of benefit claimed:</p>
-
-<ol>
-<li><strong>Spousal Benefits:</strong> If you collect spousal benefits while working early, your earnings reduce your spousal payout check.</li>
-<li><strong>Survivor Benefits:</strong> Widows and widowers receiving survivor payments before FRA are bound by the same annual earnings limits. Calculate your baseline with the <a href="/blog/social-security-survivor-benefits-guide" class="underline text-amber-700 font-bold">survivor benefits guide</a> or consult the <a href="/blog/can-you-collect-survivor-benefits-and-your-own-social-security-at-the-same-time" class="underline text-amber-700 font-bold">Survivor Claiming Guide</a>.</li>
-<li><strong>Disability Benefits (SSDI):</strong> SSDI does not use the Retirement Earnings Test. Instead, disability recipients are subject to <strong>Substantial Gainful Activity (SGA)</strong> limits. Check your eligibility rules using our <a href="/guides/disability" class="underline text-amber-700 font-bold">SSDI eligibility guide</a>.</li>
-</ol>
-
-<h2>Practical Action Plan for Working Retirees</h2>
-<ul>
-<li><strong>Estimate Baseline Payouts:</strong> Calculate your starting benefit using our <a href="/calculators/benefits-estimator" class="underline text-amber-700 font-bold">Benefits Estimator</a>.</li>
-<li><strong>Report Projected Income:</strong> Prevent overpayment penalties by updating your wages via your <a href="/blog/my-social-security-account-complete-guide" class="underline text-amber-700 font-bold">my Social Security Account</a> or locating a regional branch via the <a href="/calculators/office-locator" class="underline text-amber-700 font-bold">SSA Office Locator</a>.</li>
-<li><strong>Evaluate Delayed Credits:</strong> If your earnings wipe out most of your early checks, consider postponing filing until age 70 to accumulate <strong>Delayed Retirement Credits</strong>. Read more in our guide on <a href="/blog/social-security-delayed-retirement-credits" class="underline text-amber-700 font-bold">Delayed Retirement Credits</a>.</li>
-</ul>
-
-<h2>Frequently Asked Questions About Working While Receiving Social Security</h2>
-
-<h3>Does working while receiving Social Security permanently reduce my benefits?</h3>
-<p>No. Money withheld under the Retirement Earnings Test is not permanently lost. Once you reach your Full Retirement Age (FRA), the Social Security Administration recalculates your monthly benefit upward to credit you back for the months payments were withheld.</p>
-
-<h3>What income counts towards the Social Security earnings limit?</h3>
-<p>Only gross wages from employment (W-2) and net earnings from self-employment count toward the limit. Pensions, 401(k) withdrawals, dividends, interest, rental income, and capital gains do not count.</p>
-
-<h3>What happens to the earnings limit after I reach Full Retirement Age?</h3>
-<p>Once you attain Full Retirement Age, the earnings limit disappears entirely. You can earn an unlimited amount of active employment income without any benefit withholding.</p>
-
-<p class="text-xs text-slate-500 mt-8 border-t border-slate-200 pt-4"><em>This article is for educational purposes only and does not constitute personalized financial, legal, or tax advice. SSA Guide Calc is an independent platform and is not affiliated with or endorsed by the Social Security Administration. For guidance specific to your situation, consult SSA.gov, Medicare.gov, or a licensed financial advisor.</em></p>
-`
-},
-
-{
   slug: "social-security-spousal-and-divorced-benefits-maximizing-payouts-2026",
   title: "Social Security Spousal & Divorced Benefits: 2026 Guide",
 metaTitle: "Social Security Spousal & Divorced Benefits 2026 Guide",
@@ -2573,7 +2462,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
   readTime: "9 min read",
   featured: true,
   image: "/images/social-security-spousal-and-divorced-benefits-maximizing-payouts-2026.webp",
-  imageAlt: "Senior couple reviewing Social Security spousal and divorced benefit claiming strategies on a tablet, Social Security Guide",
+  imageAlt: "Senior couple reviewing Social Security spousal and divorced benefit claiming strategies on a tablet, Social Security Guide Calc",
   content: `
 <p>To maximize Social Security spousal or divorced benefits in 2026, eligible individuals can claim up to <strong>50% of a current or former spouse's Primary Insurance Amount (PIA)</strong> if claimed at Full Retirement Age (FRA).</p>
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/benefits/retirement/planner/applying7.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Social Security Administration</a></p>
@@ -2688,9 +2577,16 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 
 {
   "slug": "social-security-earnings-test-limit",
+"relatedTools": [
+  {
+    "href": "/calculators/earnings-test",
+    "label": "Social Security Earnings Test Calculator",
+    "description": "Estimate how work income may affect benefits before full retirement age.",
+  },
+],
   "title": "Social Security Earnings Test Limit: How Working in Retirement Affects Your Benefits",
   "metaTitle": "Social Security Earnings Test Limits: 2026–2027 Rules",
-  "metaDescription": "Working while claiming Social Security before Full Retirement Age can temporarily withhold benefits. Learn the 2026 & 2027 earnings test limits ($25,560 and $67,920) and how to calculate your payout.",
+  "metaDescription": "See the 2026 and 2027 Social Security earnings-test limits and estimate how work income may affect benefits before full retirement age.",
   "excerpt": "Claiming Social Security before your Full Retirement Age while continuing to work triggers the Retirement Earnings Test. Learn the updated 2026 and 2027 earnings limits, withholdings, and how withheld money is returned later.",
   "category": "Retirement Planning",
   "author": "Amine Saadi",
@@ -2700,7 +2596,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
   "readTime": "7 min read",
   "featured": false,
   "image": "/images/social-security-earnings-test-limit.webp",
-  "imageAlt": "Infographic demonstrating the Social Security Retirement Earnings Test thresholds and withholding rates, Social Security Guide",
+  "imageAlt": "Infographic demonstrating the Social Security Retirement Earnings Test thresholds and withholding rates, Social Security Guide Calc",
   "primaryKeyword": "social security earnings test limit",
   "secondaryKeywords": [
     "social security earnings limit",
@@ -2799,6 +2695,17 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 
 <p>For example, if you claimed benefits 36 months before your FRA and had 12 full monthly payments withheld due to work income, your permanent benefit amount at FRA will be adjusted as though you claimed 24 months early rather than 36 months early. This structural adjustment increases your ongoing monthly check for the rest of your life.</p>
 
+<h2>Working and Federal Tax on Benefits Are Separate</h2>
+
+<p>The earnings test and federal taxation of Social Security benefits are separate rules. The earnings test is based on wages and self-employment income before Full Retirement Age. Federal taxability uses combined income: adjusted gross income, tax-exempt interest, and half of Social Security benefits.</p>
+
+<ul>
+  <li><strong>Single filers:</strong> Combined income between $${IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.single.lower.toLocaleString("en-US")} and $${IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.single.upper.toLocaleString("en-US")} may make up to 50% of benefits taxable; above $${IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.single.upper.toLocaleString("en-US")}, up to 85% may be taxable.</li>
+  <li><strong>Married filing jointly:</strong> Combined income between $${IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.marriedJoint.lower.toLocaleString("en-US")} and $${IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.marriedJoint.upper.toLocaleString("en-US")} may make up to 50% of benefits taxable; above $${IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.marriedJoint.upper.toLocaleString("en-US")}, up to 85% may be taxable.</li>
+</ul>
+
+<p>Use our <a href="/calculators/tax-calculator">Social Security Tax Calculator</a> to estimate the taxable portion of benefits. <a href="${IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.source}" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Source: IRS Publication 915</a>.</p>
+
 <h2>Frequently Asked Questions About the Social Security Earnings Test Limit</h2>
 
 <div class="space-y-6 my-6">
@@ -2809,10 +2716,6 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
   <div>
     <h3 class="font-semibold text-slate-900">Does the Social Security earnings test apply after Full Retirement Age?</h3>
     <p class="text-slate-700 mt-1">No, the Social Security earnings test stops completely starting the exact month you achieve your Full Retirement Age. From that month forward, you can earn an unlimited amount from wages or self-employment without any withholding applied to your monthly benefits.</p>
-  </div>
-  <div>
-    <h3 class="font-semibold text-slate-900">Are Social Security benefits taxable if you continue to work?</h3>
-    <p class="text-slate-700 mt-1">Yes, working while collecting Social Security can cause a portion of your benefits to become subject to federal income tax. If your combined income (adjusted gross income + non-taxable interest + half of your Social Security benefits) exceeds $25,000 for single filers or $32,000 for married couples filing jointly, up to 85% of your benefits may be taxed.</p>
   </div>
   <div>
     <h3 class="font-semibold text-slate-900">How does SSA know if you earn more than the limit?</h3>
@@ -2830,9 +2733,16 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 
 {
   slug: "social-security-self-employment-tax-guide-2026",
-  title: "Self-Employment Tax 2026: Rules, Rates, and Limits",
-  metaTitle: "Self-Employment Tax 2026: Complete SSA & IRS Rules",
-  metaDescription: "Learn how self-employment taxes work in 2026, including the 15.3% SECA rate, the $184,500 wage base cap, Schedule SE steps, and earnings credit calculations.",
+  relatedTools: [
+    {
+      href: "/calculators/tax-calculator",
+      label: "Social Security Benefits Tax Calculator",
+      description: "Estimate how much of your Social Security benefits may be taxable.",
+    },
+  ],
+  title: "Self-Employment Tax 2026 and 2027: Rates, Limits and Examples",
+  metaTitle: "Self-Employment Tax 2026–2027: Rates and Limits",
+  metaDescription: "Review the 15.3% SECA rate, 2026 and 2027 taxable maximums, Schedule SE basics, and a worked $100,000 example.",
   excerpt: "Self-employed individuals pay 15.3% in SECA tax up to $184,500 in 2026. Learn how to calculate net earnings, deduct taxes, and build Social Security credits.",
   primaryKeyword: "self employment tax social security 2026",
   secondaryKeywords: ["SECA tax rate 2026", "schedule SE tax calculation", "self employed social security credits", "maximum taxable self employment income"],
@@ -2846,10 +2756,11 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
   image: "/images/social-security-self-employment-tax-guide-2026.webp",
   imageAlt: "Diagram illustrating self-employment tax breakdown into Social Security and Medicare portions",
   content: `
-    <p>Self-employed individuals pay the full 15.3% Self-Employed Contributions Act (SECA) tax to fund Social Security and Medicare in 2026, according to the Internal Revenue Service (IRS) and the Social Security Administration (SSA). Understanding how Schedule SE calculates net taxable earnings and applies annual wage caps ensures accurate tax reporting while protecting your future retirement benefits.</p>
+    <p>Self-employed individuals pay the full 15.3% Self-Employed Contributions Act (SECA) tax to fund Social Security and Medicare, according to the Internal Revenue Service (IRS) and the Social Security Administration (SSA). Understanding how Schedule SE calculates net taxable earnings and applies annual wage caps ensures accurate tax reporting while protecting your future retirement benefits.</p>
 
     <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4">
-      <p class="text-sm text-slate-800 font-medium"><strong>Quick Answer:</strong> In 2026, self-employment tax is 15.3% on 92.35% of your net business earnings. This consists of 12.4% for Social Security (capped at $184,500 in earnings) and 2.9% for Medicare (uncapped). You can deduct the 7.65% "employer" equivalent share on Schedule 1 of your Form 1040.</p>
+      <p class="text-sm text-slate-800 font-medium"><strong>At a glance:</strong> The self-employment tax rate is 15.3%. The Social Security taxable maximum is $184,500 in 2026 and $192,300 in 2027. Tax is calculated on 92.35% of net business earnings. See the <a href="#self-employment-example" class="font-semibold underline">worked $100,000 net-profit example</a> below.</p>
+      <p class="mt-2 text-xs text-slate-600">Sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener noreferrer" class="underline">IRS self-employment tax rate</a> and <a href="https://www.ssa.gov/oact/cola/" target="_blank" rel="noopener noreferrer" class="underline">SSA taxable maximum</a>.</p>
     </div>
 
     <h2>How Self-Employment Tax Works in 2026</h2>
@@ -2901,7 +2812,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
       <li><strong>Apply Component Rates and Caps:</strong> Multiply net self-employment earnings up to $184,500 by 12.4% for Social Security. Multiply all net self-employment earnings by 2.9% for Medicare.</li>
     </ol>
 
-    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 my-4">
+    <div id="self-employment-example" class="bg-slate-50 border border-slate-200 rounded-lg p-4 my-4">
       <p class="font-bold text-slate-800">Worked Example: $100,000 Net Business Profit in 2026</p>
       <ul class="list-disc pl-5 mt-2 space-y-1 text-slate-700">
         <li><strong>Gross Schedule C Net Profit:</strong> $100,000</li>
@@ -2996,7 +2907,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 
 <h2 id="what-is-my-social-security">What is a my Social Security Account?</h2>
 
-<img src="/images/What is-a-my-Social-Security-Account.webp" alt="What is a my Social Security Account?" class="mx-auto my-6 rounded-lg shadow-md" />
+<img src="/images/what-is-a-my-social-security-account.webp" alt="What is a my Social Security Account?" width="1200" height="675" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" class="mx-auto my-6 rounded-lg shadow-md" />
 
 <h3>Direct Answer</h3>
 <p>A personal <strong>my Social Security account</strong> is a secure, official online account provided by the Social Security Administration (SSA) that allows U.S. citizens and residents aged 18 and older to access their personal Social Security statement, track benefit applications, estimate future payouts, and perform official self-service administrative tasks.</p>
@@ -3084,9 +2995,16 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 
 {
   slug: "social-security-cola",
-  title: "Social Security COLA: How It Works and the Official 2027 Increase (3.6%)",
-  metaTitle: "Social Security COLA 2027: Official 3.6% Increase Explained",
-  metaDescription: "SSA announced a 3.6% COLA for 2027. See how the COLA is calculated, when the increase starts, and how to work out what it means for your check.",
+  relatedTools: [
+    {
+      href: "/calculators/benefits-estimator",
+      label: "Social Security Benefits Estimator",
+      description: "See how a 3.6% COLA changes your benefit estimate.",
+    },
+  ],
+  title: "What Is Social Security COLA? How It Works",
+  metaTitle: "What Does Social Security COLA Mean? How It Works",
+  metaDescription: "Learn what COLA means, how SSA uses CPI-W to adjust Social Security benefits, and how annual cost-of-living changes work.",
   excerpt: "SSA announced a 3.6% Social Security COLA for 2027, up from 2.8% in 2026. Learn how SSA calculates COLA using CPI-W and how to work out the increase for your own benefit.",
   category: "COLA Updates",
   author: "Amine Saadi",
@@ -3109,7 +3027,11 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
     "when is social security cola announced"
   ],
   searchIntent: "Informational",
-  content: `
+  content: `<div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+<p class="m-0 text-sm leading-6 text-emerald-950"><strong>Quick answer:</strong> COLA means cost-of-living adjustment. Each January, the Social Security Administration (SSA) applies the annual adjustment to benefits using the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W). For benefits payable in January 2027, the official COLA is 3.6%. The adjustment changes the gross benefit before deductions.</p>
+</div>
+<p class="mt-2 text-sm font-semibold text-slate-700">See your own dollar increase and the 2027 earnings limits below.</p>
+<p class="text-sm text-slate-700">For the 2027 announcement and benefit limits, read the <a href="/blog/cola-updates" class="font-semibold underline">2027 Social Security COLA update</a>.</p>
 
 <p><strong>TL;DR:</strong></p>
 <ul>
@@ -3140,7 +3062,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 
 <h2 id="what-is-social-security-cola">What is Social Security COLA?</h2>
 
-<img src="/images/what-is-social-security-cola_.webp" alt="What is Social Security COLA?" />
+<img src="/images/what-is-social-security-cola_.webp" alt="What is Social Security COLA?" width="1200" height="800" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" />
 
 <p><strong>Direct answer:</strong> Social Security COLA, or cost-of-living adjustment, is the annual percentage increase applied to Social Security and Supplemental Security Income benefits to help protect their purchasing power from inflation. Federal law ties the COLA to changes in the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W).</p>
 
@@ -3160,7 +3082,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 
 <h2 id="how-is-cola-calculated">How is Social Security COLA calculated?</h2>
 
-<img src="/images/how-is-social-security-cola-calculated.webp" alt="How is Social Security COLA calculated?" />
+<img src="/images/how-is-social-security-cola-calculated.webp" alt="How is Social Security COLA calculated?" width="1200" height="800" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" />
 
 <p>The calculation uses CPI-W data for July, August, and September and compares the third-quarter average with the applicable comparison-year third-quarter average.</p>
 
@@ -3424,7 +3346,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
   "slug": "social-security-whats-really-changing-in-2027",
   "title": "Social Security 2027: See What's Really Changing in 2027",
   "metaTitle": "Social Security 2027: Benefits, COLA & Tax Changes Explained",
-  "metaDescription": "Discover what is changing with Social Security 2027. Full guide on COLA estimates, Full Retirement Age (FRA) shifts, tax thresholds, and retirement strategies.",
+  "metaDescription": "See what changes for Social Security in 2027, including COLA, full retirement age, taxable maximum, and earnings-test updates.",
   "excerpt": "A complete analysis of Social Security in 2027, covering benefit adjustments, Full Retirement Age milestones, maximum taxable wage limits, and strategic claiming decisions.",
   "category": "Retirement Planning",
   "author": "Amine Saadi",
@@ -3433,7 +3355,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
   "updatedDate": "2026-10-14",
   "readTime": "18 min read",
   "featured": false,
-  "image": "/images/Social Security 2027.webp",
+  "image": "/images/social-security-2027.webp",
   "imageAlt": "social security 2027 calculations and financial planning documents",
   "primaryKeyword": "social security 2027",
   "secondaryKeywords": [
@@ -3451,7 +3373,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
   "slug": "prepare-social-security-benefits",
   "title": "Prepare for Social Security benefits",
   "metaTitle": "How to Prepare for Social Security Benefits (2026 Guide)",
-  "metaDescription": "A comprehensive, step-by-step expert guide to preparing for Social Security benefits, checking eligibility, reviewing earnings records, and optimizing claiming age.",
+  "metaDescription": "A step-by-step guide to checking eligibility, reviewing earnings, and preparing to claim Social Security benefits.",
   "excerpt": "Learn how to prepare for Social Security benefits, verify your record of earnings, estimate monthly payments, and coordinate claiming with Medicare and tax planning.",
   "category": "Retirement Planning",
   "author": "Amine Saadi",
@@ -3470,287 +3392,23 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
     "social security eligibility"
   ],
   "searchIntent": "informational",
-  "content": "\n<p>Preparing for your retirement is one of the most significant financial milestones in your life, and at the center of this transition lies the federal retirement system. Navigating the complexities of <strong>Social Security benefits</strong> requires careful planning, timely decisions, and a deep understanding of how the Social Security Administration (SSA) calculates your lifelong monthly payments. Whether you are a few years away from retirement or just starting to map out your long-term wealth strategy, understanding how to optimize your claiming schedule can mean the difference of hundreds of thousands of dollars in lifetime income.</p>\n<p>Many pre-retirees mistakenly treat Social Security as a passive safety net that automatically activates at the perfect time. In reality, the system is a highly active, rule-based program where your claiming age, work history, and tax strategies dictate your permanent payout rate. In this comprehensive guide, we will break down the essential steps, calculators, and rules you must understand to prepare for your retirement benefits and secure your financial future.</p>\n<div class=\"key-takeaways\" style=\"background-color: #f4f6f8; padding: 20px; border-left: 5px solid #003366; margin-bottom: 25px;\">\n  <h3 style=\"margin-top: 0;\">\u26a1 Key Takeaways / Executive Summary</h3>\n  <p><strong>TL;DR:</strong> Planning for your Social Security retirement benefits requires a proactive approach to your work history and claiming age.</p>\n  <ul>\n    <li><strong>Main Finding / Definition:</strong> Social Security benefits are monthly federal payments designed to replace a portion of your career earnings in retirement, calculated based on your 35 highest-earning years.</li>\n    <li><strong>Key Metric / Statistic:</strong> Delaying your claim past your Full Retirement Age (FRA) of 67 increases your monthly payment by <strong>8% annually</strong> up to age 70, resulting in a potential 24% permanent increase. Conversely, claiming early at age 62 results in a permanent reduction of up to 30%.</li>\n    <li><strong>Core Recommendation:</strong> Create and monitor your personal account on the official SSA website to verify your earnings history annually, model your retirement age strategies, and run estimates before making a final claim.</li>\n  </ul>\n</div>\n<div class=\"author-verification\" style=\"font-size: 0.9em; color: #555; margin-bottom: 30px; border-bottom: 1px solid #ddd; padding-bottom: 15px;\">\n  <p><strong>Written by:</strong> Amine Saadi | <strong>Last Updated:</strong> November 6, 2026</p>\n</div>\n<div class=\"table-of-contents\" style=\"background-color: #fafafa; padding: 15px; border: 1px solid #eaeaea; margin-bottom: 30px;\">\n  <h4 style=\"margin-top: 0;\">Table of Contents</h4>\n  <ul>\n    <li><a href=\"#definition\">1. What are Social Security Benefits and Why is Preparation Key?</a></li>\n    <li><a href=\"#eligibility\">2. How to Check Your Eligibility for Social Security Benefits?</a></li>\n    <li><a href=\"#estimate\">3. How to Get a Reliable Estimate of Your Social Security Benefits?</a></li>\n    <li><a href=\"#record\">4. How to Review and Update Your Social Security Record of Earnings?</a></li>\n    <li><a href=\"#comparison\">5. Choosing Your Claiming Age: 62 vs. 67 vs. 70</a></li>\n    <li><a href=\"#spousal\">6. How Spousal and Divorced Spousal Benefits Work?</a></li>\n    <li><a href=\"#survivor\">7. What are Social Security Survivor Benefits?</a></li>\n    <li><a href=\"#disability\">8. How Does Disability (SSDI) Work and How to Apply?</a></li>\n    <li><a href=\"#ssi\">9. What is Supplemental Security Income (SSI) and Who Qualifies?</a></li>\n    <li><a href=\"#medicare\">10. How Do Social Security Benefits and Medicare Work Together?</a></li>\n    <li><a href=\"#tax\">11. Is Social Security Income Taxable?</a></li>\n    <li><a href=\"#earnings-test\">12. How the Earnings Test Limits Your Early Retirement Benefits?</a></li>\n    <li><a href=\"#wep-gpo\">13. What Were the WEP and GPO Offsets, and What Changed?</a></li>\n    <li><a href=\"#cola\">14. How is the Social Security COLA Calculated and What is Changing?</a></li>\n    <li><a href=\"#faq\">15. Frequently Asked Questions About Preparing for Social Security</a></li>\n  </ul>\n</div>\n<h2 id=\"definition\">1. What are Social Security Benefits and Why is Preparation Key?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security benefits are monthly cash payments provided by the federal government to replace a portion of pre-retirement wages. Thorough preparation is essential because the choices you make regarding your claiming age, working while receiving benefits, and tax planning will permanently lock in your monthly payout and impact your family's financial security.</p>\n</div><p>To fully grasp the mechanics of <strong>Social Security benefits</strong>, you must understand that the system is not a simple personal savings account where your exact payroll taxes are stored in a personal vault. Social Security payroll taxes under the Federal Insurance Contributions Act (FICA) are 6.2% for employees and 6.2% for employers, or 12.4% for self-employed individuals.</p><p>The amount of your monthly retirement check is based on your <strong>Primary Insurance Amount (PIA)</strong>, which is determined by a complex formula that indexes your lifetime earnings. Specifically, the SSA looks at your 35 highest-earning years, adjusts them for inflation, and calculates your Average Indexed Monthly Earnings (AIME). From there, the SSA applies \"bend points\" to determine your monthly benefit at your Full Retirement Age (FRA).</p><p>According to historical data from the Social Security Administration, <em>about 88% of individuals aged 65 and older receive retirement benefits</em>, which represents about 40% of the average worker's career earnings before retirement. This highlights the foundational role that Social Security plays in American retirement security. However, relying solely on this income without a structured plan can be a costly mistake. If you claim your benefits prematurely, you face a permanent reduction in your monthly income. Conversely, if you plan strategically, you can secure delayed retirement credits that boost your check for the rest of your life.</p><div class=\"pro-tip\" style=\"background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 15px; margin: 20px 0;\">\n  <p><strong>Pro Tip / Key Warning:</strong> Never assume the government has recorded your income correctly. An uncorrected error in your earnings history can permanently depress your monthly benefit amount. Check your record annually to ensure your hard-earned income is accurately reflected in the system.</p>\n</div>\n<h2 id=\"eligibility\">2. How to Check Your Eligibility for Social Security Benefits?</h2>\n<p>Determining your eligibility is the first concrete step in preparing for Social Security benefits. The SSA uses a credit system to measure your work history and establish your qualification for various programs.</p><p>To qualify for retirement benefits, you must accumulate a set number of \"work credits\" over your employment career. Let's break down the process of verifying your eligibility into three distinct steps:</p><ol>\n  <li><strong>Earn Your Credits:</strong> To qualify for standard retirement benefits, you need a minimum of <strong>40 work credits</strong>, which is equivalent to 10 years of work. You earn one credit for each set amount of covered earnings (SSA publishes the amount each year), up to a maximum of four credits per year. This threshold increases slightly each year to keep pace with inflation.</li>\n  <li><strong>Check Your Status Online:</strong> The most efficient way to verify your progress is to access the official SSA portal. You can <a href=\"https://www.ssa.gov/prepare/check-eligibility-for-benefits\" target=\"_blank\" rel=\"noopener noreferrer\">answer a few eligibility questions</a> on the Social Security website to see if you qualify for retirement or other benefits right now. This tool provides an instantaneous assessment of your current qualification status.</li>\n  <li><strong>Explore Auxiliary Options:</strong> If you do not have enough work credits under your own record, do not assume you are locked out of the system. You may still qualify for benefits based on the record of a current spouse, a divorced spouse (if the marriage lasted at least 10 years), or a deceased spouse. For more details, consult our <a href=\"https://www.socialsecurityguidecalc.com/guides/getting-started\" target=\"_blank\">Getting Started Guide</a> or evaluate your qualification status using the <a href=\"/guides/disability\" target=\"_blank\">SSDI eligibility guide</a>.</li>\n</ol>\n<h2 id=\"estimate\">3. How to Get a Reliable Estimate of Your Social Security Benefits?</h2>\n<p>Before making any claiming decisions, you must acquire an accurate estimate of your future monthly payouts. The SSA provides several ways to see estimates for various benefits based on your earnings and when you apply.</p><p>Having a realistic projection of your monthly income is critical for mapping out your broader retirement cash flow, coordinates with your 401(k) or IRA drawdowns, and planning for taxes. Follow this process to get a high-fidelity benefit estimate:</p><ol>\n  <li><strong>Access Your Online Statement:</strong> Establish and monitor your personal account via the official SSA site. This online statement serves as the baseline for all calculations. To understand the complete setup process, read our comprehensive guide on the <a href=\"https://www.socialsecurityguidecalc.com/blog/my-social-security-account-complete-guide\" target=\"_blank\">my Social Security account portal</a>.</li>\n  <li><strong>Use Official Estimation Tools:</strong> Once logged in, you can <a href=\"https://www.ssa.gov/prepare/get-benefits-estimate\" target=\"_blank\" rel=\"noopener noreferrer\">see estimates for various benefits</a> using the SSA's interactive tools. These tools allow you to model different future earnings scenarios, such as retiring early, changing your salary, or working part-time.</li>\n  <li><strong>Supplement with Specialty Calculators:</strong> While the SSA tools are excellent, they may not model complex spousal claiming strategies or tax impacts. You can leverage the <a href=\"https://www.socialsecurityguidecalc.com/calculators/benefits-estimator\" target=\"_blank\">Social Security Benefits Estimator</a> and check out our strategic blog on <a href=\"https://www.socialsecurityguidecalc.com/blog/check-how-much-social-security-i-will-get\" target=\"_blank\">how much Social Security you will get</a> to optimize your claiming roadmap.</li>\n</ol>\n<h2 id=\"record\">4. How to Review and Update Your Social Security Record of Earnings?</h2>\n<p>Your Social Security statement is only as accurate as the underlying earnings record reported by your employers. If there is an error in your record, your final monthly benefit will be lower than what you actually earned.</p><p>Reviewing your record of earnings is a critical quality-control step that every worker should perform annually. Follow these steps to verify and update your earnings record:</p><ol>\n  <li><strong>Download Your Record:</strong> Log into your account and <a href=\"https://www.ssa.gov/prepare/review-record-earnings\" target=\"_blank\" rel=\"noopener noreferrer\">check the record of your yearly income</a>. This document lists your earnings for every single year you've worked since you first entered the labor force.</li>\n  <li><strong>Cross-Reference with Tax Docs:</strong> Compare the yearly figures on your Social Security record against your historical W-2 forms, 1099s, or tax returns. Pay close attention to years where you changed jobs, as these are the most common source of reporting errors.</li>\n  <li><strong>Submit a Correction Request:</strong> If you find a discrepancy (e.g., a year with $0 earnings when you actually worked, or an underreported salary), you must file a correction request with the SSA. You will need to provide proof of earnings, such as tax returns or W-2s. For support on managing your records and obtaining replacement identification, refer to our guide on <a href=\"https://www.socialsecurityguidecalc.com/blog/how-to-get-a-replacement-social-security-card\" target=\"_blank\">how to get a replacement Social Security card</a>.</li>\n</ol>\n<h2 id=\"comparison\">5. Choosing Your Claiming Age: 62 vs. 67 vs. 70</h2>\n<p>The age at which you choose to claim your Social Security benefits is the single most impactful factor in determining your monthly payment amount. You can claim retirement benefits as early as age 62, but waiting until your Full Retirement Age (FRA) or delaying up to age 70 will significantly increase your monthly check.</p><p>Let's examine a direct comparison of the key claiming ages and how they impact your overall benefit structure:</p><table border=\"1\" cellpadding=\"8\" style=\"border-collapse: collapse; width: 100%; margin: 20px 0;\">\n  <thead>\n    <tr style=\"background-color: #f2f2f2;\">\n      <th>Feature / Metric</th>\n      <th>Age 62 (Early Claiming)</th>\n      <th>Age 67 (Full Retirement Age)</th>\n      <th>Age 70 (Delayed Claiming)</th>\n      <th>Core Verdict</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong>Primary Use Case</strong></td>\n      <td>Immediate cash flow; retiring early due to health or job loss.</td>\n      <td>Standard retirement; receiving 100% of earned benefits.</td>\n      <td>Maximizing monthly check and protecting surviving spouse.</td>\n      <td>Age 62 is for immediate cash needs; Age 70 is for maximizing lifetime income.</td>\n    </tr>\n    <tr>\n      <td><strong>Benefit Payout</strong></td>\n      <td>Permanently reduced by 25% to 30% of your PIA.</td>\n      <td>100% of your Primary Insurance Amount (PIA).</td>\n      <td>Permanently increased by 24% over your PIA (8% annual credit).</td>\n      <td>Delaying from age 62 to 70 results in a <strong>77% higher monthly benefit</strong>.</td>\n    </tr>\n    <tr>\n      <td><strong>Earnings Test Impact</strong></td>\n      <td>Subject to strict annual limits; benefits withheld if you earn too much.</td>\n      <td>No limits; you can work and earn any amount without penalty.</td>\n      <td>No limits; you can work and earn any amount without penalty.</td>\n      <td>Claiming early while working can trigger temporary benefit withholding.</td>\n    </tr>\n    <tr>\n      <td><strong>Spousal Max Payout</strong></td>\n      <td>Reduced spousal benefits (based on 50% of partner's PIA).</td>\n      <td>Maximum spousal benefit (50% of partner's PIA).</td>\n      <td>Maximum spousal benefit (50% of partner's PIA; no delayed credits for spouses).</td>\n      <td>Spousal benefits do not increase if you delay past your Full Retirement Age.</td>\n    </tr>\n  </tbody>\n</table><p><strong>When to choose Age 62:</strong> You should choose to claim early at age 62 if you have an urgent financial need, have a shorter-than-average life expectancy due to chronic illness, or have retired and need the income immediately to meet basic living costs. For details on the financial trade-offs, see our article on the <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-early-retirement-penalty-62\" target=\"_blank\">early retirement penalty at age 62</a>.</p><p><strong>When to choose Age 67:</strong> Choosing Age 67 is ideal if you want to retire at the standard milestone, receive 100% of your hard-earned benefits, and continue working without being subject to the earnings test. Explore our guide on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-age-62-vs-67-vs-70\" target=\"_blank\">Social Security age 62 vs 67 vs 70</a> to evaluate these scenarios.</p><p><strong>When to choose Age 70:</strong> You should wait until age 70 if you are in excellent health, have other retirement assets (like a 401k or IRA) to live on in the interim, and want to lock in the highest possible monthly payment for yourself and a potential surviving spouse. Learn more about maximizing your credits in our post on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-delayed-retirement-credits\" target=\"_blank\">delayed retirement credits</a> or calculate your break-even milestone using the <a href=\"https://www.socialsecurityguidecalc.com/calculators/break-even\" target=\"_blank\">Social Security Break-Even Calculator</a>.</p>\n<h2 id=\"spousal\">6. How Spousal and Divorced Spousal Benefits Work?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Spousal and divorced spousal benefits provide monthly payments to a current or former partner, up to a maximum of 50% of the primary earner's Full Retirement Age benefit. This auxiliary program ensures that spouses with limited or no work histories receive substantial financial support during retirement.</p>\n</div><p>The spousal benefit rules are a powerful component of the Social Security system, designed to protect families where one partner was the primary breadwinner and the other focused on caregiving or worked in a lower-paying field. Under these rules, a spouse can receive up to 50% of their partner's Full Retirement Age benefit, depending on when they claim. If a spouse claims their spousal benefit before reaching their own Full Retirement Age, their monthly payment is permanently reduced.</p><p>For example, if your spouse's Full Retirement Age benefit is $2,000 per month, your maximum spousal benefit at your Full Retirement Age is $1,000 per month. If you claim this benefit at age 62, it will be reduced to roughly 32.5% of their benefit, or $650 per month. To understand these rules and optimize your household strategy, consult our detailed post on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-spousal-benefits-rules\" target=\"_blank\">Social Security spousal benefits rules</a>.</p><p><strong>Divorced Spousal Benefits:</strong> If you are divorced, you can still claim benefits based on your ex-spouse's earnings record. To qualify, your marriage must have lasted at least <strong>10 consecutive years</strong>, you must be currently unmarried, and you must be at least 62 years old. If your ex-spouse has not yet applied for benefits but is eligible, you can still apply as long as you have been divorced for at least two consecutive years. To optimize your strategy as a couple or a divorced individual, check out the <a href=\"/guides/spousal-benefits\" target=\"_blank\">spousal and divorced benefits guide</a>.</p><div class=\"pro-tip\" style=\"background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 15px; margin: 20px 0;\">\n  <p><strong>Pro Tip / Key Warning:</strong> Claiming a divorced spousal benefit has absolutely no impact on your ex-spouse's monthly benefit, nor does it affect the benefit of their current spouse. It is an independent, confidential claim between you and the SSA.</p>\n</div>\n<h2 id=\"survivor\">7. What are Social Security Survivor Benefits?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security survivor benefits are monthly payments paid to widows, widowers, dependent children, and eligible parents of a deceased worker. These benefits help cushion the financial impact of a wage earner's death and are calculated based on the deceased worker's career earnings record.</p>\n</div><p>Survivor benefits are a crucial form of life insurance provided through the Social Security system. When a worker who has earned enough work credits passes away, their surviving family members may qualify for monthly support. The amount they receive depends on several factors, including the deceased worker's total lifetime earnings and the age at which the survivor claims the benefit.</p><p>A surviving spouse can claim reduced survivor benefits as early as <strong>age 60</strong> (or age 50 if the survivor has a qualifying disability). If the surviving spouse waits until their own Full Retirement Age, they can receive 100% of the deceased worker's benefit amount. For a comprehensive look at how these provisions work, read our <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-survivor-benefits-guide\" target=\"_blank\">Social Security survivor benefits guide</a>.</p><p><strong>Benefits for Children and Families:</strong> Survivor benefits are not limited to spouses. Unmarried children under age 18 (or up to age 19 if they are full-time high school students) can receive monthly payments. Disabled children of any age can also qualify if their disability began before age 22. Learn more about how these family protections operate in our guide on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-benefits-for-children-after-parent-death\" target=\"_blank\">Social Security benefits for children after a parent's death</a>.</p><p>One of the most common questions is whether a surviving spouse can claim survivor benefits while also receiving their own retirement benefit. To explore how the SSA handles multiple simultaneous claims, read our analysis on <a href=\"https://www.socialsecurityguidecalc.com/blog/can-you-collect-survivor-benefits-and-your-own-social-security-at-the-same-time\" target=\"_blank\">collecting survivor benefits and your own Social Security at the same time</a> or run the calculations using our <a href=\"/blog/social-security-survivor-benefits-guide\" target=\"_blank\">survivor benefits guide</a>.</p>\n<h2 id=\"disability\">8. How Does Disability (SSDI) Work and How to Apply?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security Disability Insurance (SSDI) provides monthly cash benefits to individuals who can no longer engage in substantial gainful activity due to a severe, long-term medical condition. Qualifying requires satisfying both work history thresholds and the SSA's strict definition of total disability.</p>\n</div><p>The SSDI program acts as a financial lifeline for workers who suffer a career-ending illness or injury. Unlike private disability insurance, the federal government's program has an exceptionally strict definition of disability. To qualify, your physical or mental impairment must prevent you from performing any substantial gainful work, must be expected to last for at least <strong>12 consecutive months</strong> or result in death, and must be documented with extensive objective medical evidence.</p><p>The application process is notoriously rigorous and often involves a detailed review of your medical records, treatment history, and work experience. For a detailed breakdown of the medical and work requirements, check out our <a href=\"https://www.socialsecurityguidecalc.com/guides/disability\" target=\"_blank\">Disability Guide</a> and review the <a href=\"https://www.socialsecurityguidecalc.com/guides/disability\" target=\"_blank\">SSDI qualification guide</a>.</p><p>To apply for SSDI, you should gather all your medical reports, prescription lists, doctor contacts, and detailed employment history. You can then submit your claim online or in person. To walk through the step-by-step filing process, consult our article on <a href=\"https://www.socialsecurityguidecalc.com/blog/how-to-apply-for-disability\" target=\"_blank\">how to apply for disability</a> and learn about asset limits and program restrictions in our post on <a href=\"https://www.socialsecurityguidecalc.com/blog/does-ssdi-have-an-asset-limit\" target=\"_blank\">does SSDI have an asset limit</a>.</p>\n<h2 id=\"ssi\">9. What is Supplemental Security Income (SSI) and Who Qualifies?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Supplemental Security Income (SSI) is a federal needs-based program that provides monthly payments to adults and children with disabilities, as well as seniors aged 65 and older, who have extremely limited income and financial resources. SSI is funded by general U.S. treasury revenues, not Social Security payroll taxes.</p>\n</div><p>While SSDI is based on your work history and FICA payroll tax contributions, the <strong>Supplemental Security Income (SSI)</strong> program is strictly a needs-based welfare program. It is designed to provide basic financial support for food, shelter, and clothing to individuals who are aged, blind, or disabled, and who fall below very low income and asset limits.</p><p>To qualify for SSI, your countable financial resources (assets) must not exceed <strong>$2,000 for an individual</strong> or <strong>$3,000 for a married couple</strong>. Countable resources include cash, bank accounts, stocks, and real estate other than your primary home. The SSA also evaluates your monthly income, which can reduce your SSI benefit amount if it exceeds certain thresholds. For detailed information on the current payment rates and eligibility rules, refer to our comprehensive post on <a href=\"https://www.socialsecurityguidecalc.com/blog/supplemental-security-income\" target=\"_blank\">Supplemental Security Income basics</a> and see the <a href=\"https://www.socialsecurityguidecalc.com/blog/supplemental-security-income\" target=\"_blank\">SSI eligibility and payment amounts in 2026</a>.</p><p>The application process for SSI requires providing detailed financial documentation, including bank statements, tax records, lease agreements, and proof of all household income. To ensure your application is filled out correctly, follow our step-by-step instructions on <a href=\"https://www.socialsecurityguidecalc.com/blog/how-to-apply-for-supplemental-security-income\" target=\"_blank\">how to apply for Supplemental Security Income</a>.</p>\n<h2 id=\"medicare\">10. How Do Social Security Benefits and Medicare Work Together?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security and Medicare are separate federal programs that coordinate closely in retirement. If you are already receiving Social Security benefits when you turn 65, you are automatically enrolled in Medicare Parts A and B, and your Part B premiums are automatically deducted from your monthly Social Security check.</p>\n</div><p>For most retirees, navigating Social Security goes hand-in-hand with planning for healthcare costs through Medicare. Medicare is the federal health insurance program for people aged 65 and older, as well as certain younger people with disabilities. Because the two programs are administered in tandem, your Social Security status dictates how and when you transition into Medicare.</p><p>If you have already started receiving your <strong>Social Security benefits</strong> prior to turning 65, the federal government will automatically enroll you in Medicare Part A (Hospital Insurance) and Medicare Part B (Medical Insurance) starting the first day of the month you turn 65. Your Medicare card will be mailed to you, and your monthly Part B premium will be automatically deducted from your retirement benefit. For an in-depth breakdown of these healthcare dynamics, read our <a href=\"https://www.socialsecurityguidecalc.com/guides/medicare\" target=\"_blank\">Medicare Planning Guide</a>.</p><p>However, if you delay claiming Social Security past age 65 to maximize your retirement credits, you will not be enrolled in Medicare automatically. In this scenario, you must manually sign up for Medicare during your Initial Enrollment Period to avoid lifetime enrollment penalties. To explore premium costs and registration timelines, read our guide on <a href=\"https://www.socialsecurityguidecalc.com/blog/medicare-2027-costs-premiums-guide\" target=\"_blank\">Medicare costs and premiums</a> and review our <a href=\"/guides/medicare\" target=\"_blank\">Medicare guide</a> to choose your optimal coverage.</p>\n<h2 id=\"tax\">11. Is Social Security Income Taxable?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security benefits are taxable if your combined income exceeds federal thresholds. Depending on your adjusted gross income, non-taxable interest, and half of your Social Security benefits, you may have to pay federal income tax on up to 50% or 85% of your benefits.</p>\n</div><p>Many retirees are surprised to learn that their <strong>Social Security benefits</strong> are not necessarily tax-free. The IRS uses a specific metric called \"combined income\" (also known as provisional income) to determine if your benefits are taxable. Combined income is calculated as your Adjusted Gross Income (AGI) plus any tax-exempt interest income, plus exactly 50% of your annual Social Security benefits.</p><p>The federal tax thresholds for Social Security are set by law and are not indexed for inflation, meaning more retirees pay taxes on their benefits each year as average payouts rise. Let's examine the thresholds:</p><ul>\n  <li><strong>For Single Filers:</strong>\n    <ul>\n      <li>If your combined income is between <strong>$25,000 and $34,000</strong>, up to 50% of your benefits may be subject to income tax.</li>\n      <li>If your combined income is <strong>more than $34,000</strong>, up to 85% of your benefits may be subject to income tax.</li>\n    </ul>\n  </li>\n  <li><strong>For Joint Filers (Married Filing Jointly):</strong>\n    <ul>\n      <li>If your combined income is between <strong>$32,000 and $44,000</strong>, up to 50% of your benefits may be subject to income tax.</li>\n      <li>If your combined income is <strong>more than $44,000</strong>, up to 85% of your benefits may be subject to income tax.</li>\n    </ul>\n  </li>\n</ul><p>To evaluate your tax exposure and explore withholding strategies, review our <a href=\"https://www.socialsecurityguidecalc.com/guides/benefit-taxes\" target=\"_blank\">Social Security Benefit Taxes Guide</a> and read our blog post on <a href=\"https://www.socialsecurityguidecalc.com/guides/benefit-taxes\" target=\"_blank\">is Social Security income taxable</a>. If you need to estimate your withholding or complete IRS paperwork, consult the <a href=\"https://www.socialsecurityguidecalc.com/blog/irs-tax-withholding-estimator-guide\" target=\"_blank\">IRS Tax Withholding Estimator Guide</a> and use our interactive <a href=\"https://www.socialsecurityguidecalc.com/calculators/tax-calculator\" target=\"_blank\">Social Security Tax Calculator</a>.</p>\n<h2 id=\"earnings-test\">12. How the Earnings Test Limits Your Early Retirement Benefits?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> The Social Security earnings test is a federal rule that temporarily reduces monthly retirement benefits for claimants who continue to work and earn money before reaching their Full Retirement Age. Once you reach your Full Retirement Age, the earnings limits disappear, and your benefits are recalculated upward.</p>\n</div><p>If you choose to claim your <strong>Social Security benefits</strong> early at age 62 but plan to continue working, you must be aware of the strict earnings test limits. The SSA imposes these limits to ensure that retirement benefits are paid to individuals who are fully or partially retired, rather than those earning high active wages.</p><p>In 2027, the earnings test limits are structured as follows:</p><ul>\n  <li><strong>Under Full Retirement Age:</strong> If you are under your Full Retirement Age for the entire year, the SSA will deduct <strong>$1 from your benefits for every $2</strong> you earn above the annual limit. For 2027, this limit is $25,560.</li>\n  <li><strong>The Year You Reach Full Retirement Age:</strong> In the months leading up to your FRA milestone, the SSA deducts <strong>$1 for every $3</strong> you earn above a much higher limit (set at $67,920 in 2027).</li>\n  <li><strong>At and After Full Retirement Age:</strong> Once you reach the month of your Full Retirement Age, the earnings test no longer applies. You can earn an unlimited amount of money from active employment, and your monthly benefit will never be reduced.</li>\n</ul><p>It is important to know that these \"withheld\" benefits are not permanently lost. When you reach your Full Retirement Age, the SSA will recalculate your monthly benefit amount upward to credit you for the months in which your benefits were withheld. You can model this dynamic and calculate your personal limits using our <a href=\"https://www.socialsecurityguidecalc.com/calculators/earnings-test\" target=\"_blank\">Social Security Earnings Test Calculator</a> and reading our dedicated article on the <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-earnings-test-limit\" target=\"_blank\">Social Security earnings test limit</a>.</p>\n<h2 id=\"wep-gpo\">13. What Were the WEP and GPO Offsets, and What Changed?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> The Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) were federal provisions that reduced Social Security benefits for people who received a pension from non-covered work, such as some state or local government jobs. The Social Security Fairness Act repealed both provisions in January 2025.</p>\n</div><p>The WEP and GPO offsets were among the most misunderstood rules in Social Security. They affected primarily public servants, such as teachers, police officers, firefighters, and municipal workers in states where public pensions are offered in lieu of Social Security coverage. Let's distinguish between the two offsets:</p><ul>\n  <li><strong>The Windfall Elimination Provision (WEP):</strong> WEP affects how your own retirement or disability benefit is calculated. If you receive a pension from a non-covered government job and also qualify for Social Security under a different job, WEP applies a modified, less generous formula to calculate your Primary Insurance Amount, reducing your monthly check. Learn more and calculate your potential offset using our <a href=\"/blog/social-security-fairness-act-wep-gpo-repeal-explained\" target=\"_blank\">WEP and GPO repeal guide</a>.</li>\n  <li><strong>The Government Pension Offset (GPO):</strong> GPO affects spousal or survivor benefits. If you receive a non-covered government pension and claim a spousal or survivor benefit based on your partner's Social Security record, the GPO reduces your spousal or survivor benefit by <strong>two-thirds of the amount of your government pension</strong>. In many cases, this completely offsets the Social Security benefit, reducing it to $0.</li>\n</ul><p>Advocates pushed for years to repeal these offsets, and Congress did so in 2025. For the details, read our comprehensive blog on the <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-fairness-act-wep-gpo-repeal-explained\" target=\"_blank\">Social Security Fairness Act and WEP/GPO repeal efforts</a>.</p>\n<h2 id=\"cola\">14. How is the Social Security COLA Calculated and What is Changing?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> The Social Security Cost-of-Living Adjustment (COLA) is calculated annually based on percentage increases in the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W). This annual adjustment ensures that benefits maintain their real purchasing power in the face of inflation.</p>\n</div><p>The Cost-of-Living Adjustment (COLA) is the mechanism that keeps your Social Security payments aligned with the real-world cost of living. Each year, the SSA compares the third-quarter CPI-W data (for July, August, and September) against the third-quarter data from the previous year. If there is a percentage increase, that rate is applied as the COLA for the upcoming year's January benefits.</p><p>Understanding how COLA is calculated helps retirees plan for inflation and anticipate shifts in their annual household income. To explore the underlying mathematics, read our article on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-cola\" target=\"_blank\">how Social Security COLA is calculated</a> and trace previous adjustments in our overview of <a href=\"https://www.socialsecurityguidecalc.com/blog/historical-social-security-cola-increases\" target=\"_blank\">historical Social Security COLA increases</a>.</p><p>As we transition into late 2026, policy analysts and pre-retirees can plan for the official 3.6% COLA for 2027, announced by SSA on October 14, 2026. To keep your finger on the pulse of the latest legislative updates, benefit adjustments, and systemic rules, read our <a href=\"https://www.socialsecurityguidecalc.com/blog/cola-updates\" target=\"_blank\">COLA Updates Blog</a> and consult our strategic overview of <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-whats-really-changing-in-2027\" target=\"_blank\">what is changing for Social Security in 2027</a>. For general updates from the agency, follow the <a href=\"https://www.socialsecurityguidecalc.com/blog/ssa-news-updates-policy-changes\" target=\"_blank\">SSA News and Policy Updates</a>.</p>\n<h2 id=\"faq\">15. Frequently Asked Questions About Preparing for Social Security</h2>\n<p>In this section, we answer some of the most common search queries regarding the practical preparation and management of your Social Security benefits.</p><h3 id=\"faq-office\">How can I find my local Social Security office?</h3>\n<p><strong>Answer:</strong> You can find your nearest local Social Security office by using the official SSA office locator tool or checking our website's <a href=\"https://www.socialsecurityguidecalc.com/calculators/office-locator\" target=\"_blank\">Social Security Office Locator Tool</a>. If you prefer to browse office hours and directions, read our post on the <a href=\"https://www.socialsecurityguidecalc.com/calculators/office-locator\" target=\"_blank\">Social Security office locator guide</a>.</p><h3 id=\"faq-maximize\">What are the best strategies to maximize my retirement age?</h3>\n<p><strong>Answer:</strong> To maximize your Social Security benefit, you should aim to work for at least 35 years at high salary levels, review your earnings history annually, and delay claiming your benefit until age 70 if healthy. For a deep dive into claiming tactics, read our articles on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-age-62-vs-67-vs-70\" target=\"_blank\">social security retirement age strategies</a> and <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-delayed-retirement-credits\" target=\"_blank\">maximizing delayed retirement credits</a>.</p><h3 id=\"faq-safety\">How can I safely manage my Social Security number?</h3>\n<p><strong>Answer:</strong> To protect your identity, never carry your Social Security card in your wallet, secure your online accounts with multi-factor authentication, and monitor your credit reports regularly for suspicious activity.</p><h3 id=\"faq-states\">Are there state-specific rules for Social Security benefits?</h3>\n<p><strong>Answer:</strong> While Social Security is a federal program, state laws differ significantly regarding the taxation of benefits, with some states offering complete tax exemptions. To check the specific tax and program rules in your region, consult official sources for state-specific rules.</p>\n<h2 id=\"conclusion\">Conclusion: Navigating Your Social Security Journey with Confidence</h2>\n<p>Preparing for your retirement benefits is one of the most powerful steps you can take to ensure your financial independence and stability. As we have explored in this guide, your monthly payments are not a fixed certainty, but a dynamic, rule-based asset that you can actively optimize through careful timing, rigorous audit of your earnings history, and smart coordination with Medicare, taxes, and other retirement vehicles. Whether you are aiming to claim early due to health or lifestyle needs, or waiting until age 70 to lock in maximum monthly checks, the key to success is <strong>proactive preparation</strong>.</p>\n<p>By leveraging official resources like your <em>my Social Security</em> account, using dedicated calculators to model claiming scenarios, and staying informed about upcoming legislative changes, you can step into retirement with clarity and confidence. The choices you make today will shape your financial security for decades to come\u2014take the time to plan, double-check your records, and claim your benefits with the security of a well-researched strategy.</p><hr style=\"border: 0; border-top: 1px solid #ddd; margin: 40px 0 20px 0;\" />\n<p style=\"font-size: 0.85em; color: #666; line-height: 1.6; font-style: italic;\"><strong>Disclaimer:</strong> This article is for general educational purposes and does not constitute individualized financial, tax, legal, or Social Security claiming advice. Social Security rules and benefit amounts can change, and individual results depend on the claimant's circumstances. For an official benefit determination, use information from the Social Security Administration and your personal Social Security record.</p>\n"
-},
-
-
-{
-  slug: "stocks-that-benefit-from-social-security-cola",
-  title: "Stocks That Benefit From Social Security COLA in 2027",
-  metaTitle: "Stocks That Benefit From Social Security COLA 2027",
-  metaDescription:
-    "Do stocks that benefit from Social Security COLA exist? See how the 3.6% 2027 raise hits retiree budgets and what filings show. Read the facts first.",
-  excerpt:
-    "The SSA set the 2027 COLA at 3.6%, about $75 more per month for the average retired worker. See what that means for budgets, Medicare costs, and three companies tied to retiree spending.",
-  content: `<blockquote>
-<p><strong>Quick Summary</strong></p>
-<ul>
-<li><strong>The COLA:</strong> The SSA set the 2027 Social Security COLA at 3.6 percent on October 14, 2026, up from 2.8 percent for 2026. The average retired worker gets about $75 more per month starting in January 2027.</li>
-<li><strong>The catch:</strong> The raise mostly offsets inflation, and energy led the latest price gains. Groceries rose 1.8 percent in the 12 months to September 2026, while medical care commodities, which include drugs, fell 3.3 percent.</li>
-<li><strong>Retiree budgets:</strong> Households headed by someone 65 or older put about 12.7 percent of spending into healthcare, versus 7.9 percent for all households, but most of that is insurance.</li>
-<li><strong>The stocks:</strong> Kroger, Albertsons and CVS Health sell groceries and prescriptions, yet recent filings show weak grocery sales growth and pharmacy price pressure. We found no source linking a COLA announcement to their sales.</li>
-<li><strong>Medicare:</strong> The Part B premium is projected to rise $6.60 to $209.50 in 2027. CMS usually confirms the final number in November.</li>
-<li><strong>Bottom line:</strong> Treat the idea as a hypothesis. This article is educational and is not investment advice.</li>
-</ul>
-</blockquote>
-
-<p><strong>Stocks that benefit from Social Security COLA</strong> is a search that spikes every October, and the honest answer is narrower than the headlines suggest. On October 14, 2026, the Social Security Administration announced a 3.6 percent cost-of-living adjustment for 2027. For the average retired worker, that is about $75 more per month.</p>
-
-<p>Whether that money lifts any one company is a hypothesis, not a proven fact. This guide starts with what the raise does to a retiree's budget. It then uses Kroger, Albertsons and CVS Health as three examples of retiree spending stocks, with figures taken from company filings and federal data.</p>
-
-<p>This is education, not investment advice. Nothing here is a recommendation to buy or sell any security.</p>
-
-<h2>What the 3.6% COLA Changes for Retirees in 2027</h2>
-
-<p>The 2027 COLA is 3.6 percent, and it applies to both Social Security and Supplemental Security Income (SSI) benefits. According to the <a href="https://www.ssa.gov/blog/en/posts/2026-10-14.html" target="_blank" rel="noopener noreferrer">SSA's October 14 announcement</a>, nearly 72 million Social Security beneficiaries will see the increase beginning in January 2027. About 7.3 million SSI recipients get higher payments starting December 31, 2026.</p>
-
-<p>The percentage is set by formula, not by a discretionary decision. It reflects the rise in the CPI-W from the third quarter of 2025 to the third quarter of 2026. See our <a href="/blog/social-security-cola">Social Security COLA guide</a> for the formula and context.</p>
-
-<p>The SSA's <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" target="_blank" rel="noopener noreferrer">2027 COLA fact sheet</a> estimates these average monthly benefits payable in January 2027:</p>
-
-<table>
-<thead>
-<tr><th>Beneficiary group</th><th>Before 3.6% COLA</th><th>After 3.6% COLA</th><th>Monthly increase</th></tr>
-</thead>
-<tbody>
-<tr><td>All retired workers</td><td>$2,095</td><td>$2,170</td><td>$75</td></tr>
-<tr><td>Aged couple, both receiving benefits</td><td>$3,238</td><td>$3,355</td><td>$117</td></tr>
-<tr><td>Aged widow(er) alone</td><td>$1,936</td><td>$2,005</td><td>$69</td></tr>
-<tr><td>All disabled workers</td><td>$1,642</td><td>$1,701</td><td>$59</td></tr>
-<tr><td>Disabled worker, spouse and child(ren)</td><td>$2,970</td><td>$3,077</td><td>$107</td></tr>
-<tr><td>Widowed mother and two children</td><td>$3,932</td><td>$4,074</td><td>$142</td></tr>
-</tbody>
-</table>
-
-<p>The same fact sheet lists other 2027 numbers that may affect retirees who work or receive SSI:</p>
-
-<ul>
-<li><strong>Maximum taxable earnings:</strong> $192,300, up from $184,500.</li>
-<li><strong>Earnings test:</strong> $25,560 a year if you are under full retirement age all year, and $67,920 in the year you reach it (up from $24,480 and $65,160).</li>
-<li><strong>Maximum benefit at full retirement age:</strong> $4,188 a month, up from $4,152.</li>
-<li><strong>SSI federal payment standard:</strong> $1,029 for an individual and $1,544 for a couple, up from $994 and $1,491.</li>
-</ul>
-
-<p>Our article on <a href="/blog/social-security-whats-really-changing-in-2027">what is really changing in Social Security in 2027</a> walks through these changes in more detail.</p>
-
-<h2>Why a COLA Is Not the Same as Extra Spending Money</h2>
-
-<p>A COLA mostly restores purchasing power that inflation has already taken, so it should not be treated as new spending money. The latest <a href="https://www.bls.gov/news.release/cpi.nr0.htm" target="_blank" rel="noopener noreferrer">BLS Consumer Price Index report</a> shows why. Prices for all items rose 3.7 percent over the 12 months ending September 2026, and the CPI-W, which the COLA uses, rose 3.9 percent.</p>
-
-<p>The September reading was higher than the 3.6 percent COLA, which averages July through September. That suggests inflation picked up toward the end of the measuring period.</p>
-
-<p>The mix matters more than the headline. Over the same 12 months, energy rose 20.4 percent and gasoline rose 34.2 percent. Food at home rose only 1.8 percent. Medical care commodities, a category that includes drugs, fell 3.3 percent, while medical care services rose 2.5 percent.</p>
-
-<p>That pattern suggests many retirees feel this raise at the gas pump and on utility bills before they feel it in the grocery aisle. These indexes cover broad groups of consumers, so older households' own price experience can differ.</p>
-
-<h2>What Older Households Actually Spend on Groceries and Healthcare</h2>
-
-<p>BLS data show that households headed by someone 65 or older spend a larger share of their budgets on healthcare than other households, but most of that spending is insurance rather than pharmacy purchases. The table uses 2024 figures from the <a href="https://www.bls.gov/opub/reports/consumer-expenditures/2024/home.htm" target="_blank" rel="noopener noreferrer">BLS Consumer Expenditure Survey report</a>.</p>
-
-<table>
-<thead>
-<tr><th>Category (2024)</th><th>Households age 65+</th><th>All households</th></tr>
-</thead>
-<tbody>
-<tr><td>Total annual spending</td><td>$61,432</td><td>$78,535</td></tr>
-<tr><td>Food at home</td><td>$5,251 (8.5% of spending)</td><td>$6,224 (7.9%)</td></tr>
-<tr><td>Healthcare</td><td>$7,799 (12.7% of spending)</td><td>$6,197 (7.9%)</td></tr>
-</tbody>
-</table>
-
-<p>The age 65+ dollar amounts come from BLS series published by the St. Louis Fed: <a href="https://fred.stlouisfed.org/series/CXUTOTALEXPLB0407M" target="_blank" rel="noopener noreferrer">total spending</a>, <a href="https://fred.stlouisfed.org/series/CXUFOODHOMELB0407M" target="_blank" rel="noopener noreferrer">food at home</a> and <a href="https://fred.stlouisfed.org/series/CXUHEALTHLB0407M" target="_blank" rel="noopener noreferrer">healthcare</a>. The 65+ percentages are our own calculations from those figures.</p>
-
-<p>Inside the 65+ healthcare total, <a href="https://fred.stlouisfed.org/series/CXUHLTHINSRLB0407M" target="_blank" rel="noopener noreferrer">health insurance</a> was $5,107, <a href="https://fred.stlouisfed.org/series/CXUMEDSERVSLB0407M" target="_blank" rel="noopener noreferrer">medical services</a> $1,449 and <a href="https://fred.stlouisfed.org/series/CXUMEDSUPPLLB0407M" target="_blank" rel="noopener noreferrer">medical supplies</a> $344. By subtraction, drugs account for roughly $900 a year. Insurance, which includes Medicare premiums, dwarfs spending at the pharmacy counter.</p>
-
-<p>Now put the COLA in scale. A $75 monthly increase is $900 a year, about one-sixth of the $5,251 the average 65+ household spends on groceries. That is real help, but not a surge. These are also averages, and an average benefit and an average household budget describe different groups.</p>
-
-<h2>Uneven Social Security Spending: Why Payment Timing Matters</h2>
-
-<p>Uneven Social Security spending describes how purchases bunch around the day a benefit arrives and thin out later in the month, especially for households with little savings. A study by Mastrobuoni and Weinberg in the <a href="https://doi.org/10.1257/pol.1.2.163" target="_blank" rel="noopener noreferrer">American Economic Journal: Economic Policy</a> found that recipients without savings consumed about 25 percent fewer calories the week before checks than the week after.</p>
-
-<p>The same study found that recipients with some savings smoothed their consumption across the month. Households without savings were about a fourth of the sample. The research measured food intake, not store choice, and it was published in 2009, so treat it as a pattern rather than a forecast.</p>
-
-<p>People who started benefits after May 1997 generally receive them on the second, third or fourth Wednesday of the month, depending on birth date. A COLA does not change that schedule. It only changes the amount.</p>
-
-<p>For retailers, that suggests the COLA could modestly raise what a retiree can spend while the monthly rhythm stays the same. The effect also depends on savings: households with cushions spend steadily, while those living check to check may feel each payment more sharply.</p>
-
-<h2>Medicare Costs That Absorb Part of the 2027 Raise</h2>
-
-<p>Medicare Part B premiums are usually deducted from the Social Security check, so a higher premium shrinks the net COLA. The <a href="https://www.cms.gov/data-research/statistics-trends-and-reports/trustees-report-trust-funds" target="_blank" rel="noopener noreferrer">2026 Medicare Trustees Report</a> projects a standard Part B premium of $209.50 a month for 2027, up from $202.90 in 2026. It also projects the Part B deductible rising from $283 to $292.</p>
-
-<p>If the projection holds, the premium rises $6.60 and leaves about $68 of the average $75 COLA for someone who pays Part B from their check. The projection is not final. As of October 16, 2026, CMS has not announced the official 2027 premium, and it typically does so in November.</p>
-
-<p>Our <a href="/blog/medicare-2027-costs-premiums-guide">2027 Medicare costs and premiums guide</a> covers the details, and the <a href="/calculators/medicare-cost">Medicare cost calculator</a> can estimate your own situation.</p>
-
-<p>Prescription coverage is changing too. The Trustees Report states that the Part D deductible will be $700 and the annual out-of-pocket cap $2,400 in 2027, up from $615 and $2,100 in 2026. The cap still limits a retiree's yearly drug bill, but it rises with drug spending.</p>
-
-<h2>Three Retiree-Exposed Companies at a Glance</h2>
-
-<p>Kroger, Albertsons and CVS Health all sell groceries or prescriptions to older shoppers, but in the filings we reviewed none of them reports what share of sales comes from Social Security recipients. We use them as examples of companies exposed to retiree grocery and pharmacy spending, not as picks. Market capitalization is omitted because it changes daily.</p>
-
-<table>
-<thead>
-<tr><th>Company</th><th>Latest period (as of)</th><th>Sales trend</th><th>Debt</th><th>Quarterly dividend</th></tr>
-</thead>
-<tbody>
-<tr><td>Kroger (KR)</td><td>Q2 fiscal 2026, ended Aug. 15, 2026</td><td>Identical sales without fuel +0.2%; full-year guidance cut to 0.2%-0.8%</td><td>Total debt $17.0 billion; net total debt $15.5 billion (1.91x adjusted EBITDA)</td><td>$0.39 declared, up from $0.35</td></tr>
-<tr><td>Albertsons (ACI)</td><td>Q2 fiscal 2026, ended Sept. 12, 2026</td><td>Identical sales -0.8%; fiscal 2026 outlook withdrawn</td><td>Total debt $9.33 billion; net debt ratio 2.42x</td><td>$0.17</td></tr>
-<tr><td>CVS Health (CVS)</td><td>Q2 2026, ended June 30, 2026</td><td>Revenue $106.1 billion, up 7.3%; adjusted EPS $2.58</td><td>Long-term debt $59.5 billion plus $2.0 billion current portion</td><td>$0.665, unchanged from a year earlier</td></tr>
-</tbody>
-</table>
-
-<h3>Kroger (NYSE: KR)</h3>
-
-<p>Kroger's second quarter ended August 15, 2026, with sales of $34.6 billion and identical sales without fuel up just 0.2 percent, according to its <a href="https://ir.kroger.com/news/news-details/2026/Kroger-Reports-Second-Quarter-2026-Results-and-Updates-Guidance-for-2026/default.aspx" target="_blank" rel="noopener noreferrer">September 11 earnings release</a>.</p>
-
-<p>The company cut its full-year identical sales guidance to 0.2 to 0.8 percent from 1.0 to 2.0 percent. It said the new range includes about a 140 basis point drag from Inflation Reduction Act pharmacy pricing.</p>
-
-<p>On the balance sheet, total debt was $17.0 billion and net total debt was $15.5 billion at quarter end. Net debt to adjusted EBITDA was 1.91, below the company's 2.30 to 2.50 target range. Kroger raised its dividend 11 percent, its 20th straight annual increase, and declared $0.39 a share for the quarter.</p>
-
-<h3>Albertsons (NYSE: ACI)</h3>
-
-<p>Albertsons reported its second quarter, which ended September 12, 2026, on <a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000059/aciq226earningsrelease.htm" target="_blank" rel="noopener noreferrer">October 13, 2026</a>. Identical sales fell 0.8 percent, digital sales rose 11 percent, net income was $51.5 million, and adjusted EBITDA was $784.0 million versus $848.4 million a year earlier.</p>
-
-<p>The company operated 2,240 stores with 1,709 in-store pharmacies. It stopped giving a fiscal 2026 outlook while it completes a comprehensive business review, and it plans an investor day in spring 2027.</p>
-
-<p>Total debt including finance leases was $9.33 billion, and the net debt ratio was 2.42, up from 2.02 a year earlier. The quarterly dividend remained $0.17 per share.</p>
-
-<h3>CVS Health (NYSE: CVS)</h3>
-
-<p>CVS reaches retirees through retail pharmacies and through Aetna Medicare Advantage plans. Its <a href="https://investors.cvshealth.com/news/news-details/2026/CVS-HEALTH-CORPORATION-REPORTS-STRONG-SECOND-QUARTER-2026-RESULTS-AND-RAISES-FULL-YEAR-2026-GUIDANCE/default.aspx" target="_blank" rel="noopener noreferrer">second quarter 2026 release</a> shows revenue of $106.1 billion, up 7.3 percent, and about 4.2 million Medicare Advantage members at June 30, 2026.</p>
-
-<p>At that date, long-term debt was $59.5 billion plus a $2.0 billion current portion. CVS's <a href="https://www.sec.gov/Archives/edgar/data/0000064803/000006480326000098/cvs-20260630.htm" target="_blank" rel="noopener noreferrer">quarterly filing</a> shows a dividend of $0.665 per share in both the second quarter of 2026 and the same quarter a year earlier.</p>
-
-<p>In our reading, CVS's results depend more on Medicare Advantage medical costs and drug pricing than on the size of the COLA.</p>
-
-<h2>The Blocked Kroger-Albertsons Merger and Its Aftermath</h2>
-
-<p>A federal court blocked the roughly $24.6 billion Kroger-Albertsons merger in December 2024, and the fight over who is to blame goes to trial in Delaware on October 19, 2026. The facts below come from <a href="https://www.sec.gov/Archives/edgar/data/0000056873/000110465926108926/kr-20260815x10q.htm" target="_blank" rel="noopener noreferrer">Kroger's latest quarterly filing</a>.</p>
-
-<ul>
-<li>The Federal Trade Commission sued in February 2024. On December 10, 2024, a federal court in Oregon issued a preliminary injunction against the merger.</li>
-<li>The same day, Albertsons sued Kroger in the Delaware Court of Chancery. It seeks a $600 million termination fee plus other damages.</li>
-<li>Kroger says it owes no fee because Albertsons failed to meet its obligations under the merger agreement.</li>
-</ul>
-
-<p>Press reports of Albertsons' pretrial filing put its total damages claim above $9 billion. Reported figures vary, and Kroger disputes liability. We make no prediction about the outcome, which could cost either company real money.</p>
-
-<p>The aftermath shows up in the numbers. Kroger's rolling four-quarter results include $63 million of merger-related litigation and settlement charges, and its <a href="https://www.sec.gov/Archives/edgar/data/56873/000110465926037723/kr-20260131x10k.htm" target="_blank" rel="noopener noreferrer">fiscal 2025 annual report</a> shows a $2.5 billion fulfillment network impairment. Albertsons reported $123.0 million of merger-related costs over its latest four quarters and a $773.8 million opioid settlement charge in its fourth quarter of fiscal 2025.</p>
-
-<p>For shoppers, the practical result is that the two chains still compete as separate companies in many markets.</p>
-
-<h2>Walmart and Costco: Competition for the Same Retiree Dollars</h2>
-
-<p>Walmart and Costco are growing faster than traditional supermarkets, so extra retiree spending may not land at Kroger or Albertsons, which is a risk for any list of retiree spending stocks. Walmart's <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm" target="_blank" rel="noopener noreferrer">annual report</a> shows grocery was roughly 59 percent of Walmart U.S. net sales in fiscal 2026.</p>
-
-<p>In the quarter ended July 31, 2026, Walmart U.S. comparable sales rose 2.6 percent without fuel, and the company said grocery grew at a mid-single-digit rate with share gains. It also said negotiated drug pricing took about 125 basis points off comparable sales, per its <a href="https://corporate.walmart.com/news/2026/08/20/walmart-releases-q2-fy27-earnings" target="_blank" rel="noopener noreferrer">August 20 earnings summary</a>.</p>
-
-<p>Costco's <a href="https://www.sec.gov/Archives/edgar/data/0000909832/000090983226000084/costex9918-k92426.htm" target="_blank" rel="noopener noreferrer">fiscal 2026 results</a> for the year ended August 30, 2026, show net sales of $297.2 billion, up 10.1 percent, net income of $9.226 billion and membership fees of $5.907 billion.</p>
-
-<p>Compare that with identical sales of plus 0.2 percent at Kroger and minus 0.8 percent at Albertsons. The metrics are not identical, and Costco's figures include gasoline and international sales, so the comparison is directional. It does fit a pattern in which value-focused chains, not traditional grocers, capture growth.</p>
-
-<h2>Do Stocks That Benefit From Social Security COLA Really Exist?</h2>
-
-<p>Not in a way the data can prove: we found no government or academic study that isolates the effect of a COLA announcement on the sales of any single retailer or pharmacy chain. Here is the balance of evidence from this article.</p>
-
-<h3>What supports the idea</h3>
-
-<ul>
-<li>Groceries and prescriptions are needs, and BLS data show older households spend more of their budgets on healthcare, and slightly more on groceries, than other households.</li>
-<li>Research on benefit timing shows spending responds to Social Security payments among recipients with little savings.</li>
-<li>The 3.6 percent COLA is larger than the 2.8 percent adjustment for 2026 and adds about $75 a month for the average retired worker.</li>
-</ul>
-
-<h3>What cuts against it</h3>
-
-<ul>
-<li>The COLA mainly offsets inflation, and energy led the recent rise while grocery prices rose only 1.8 percent.</li>
-<li>Medicare premiums and out-of-pocket drug costs claim part of the raise before it reaches stores.</li>
-<li>Negotiated drug prices under the Inflation Reduction Act lowered pharmacy-driven sales growth at Kroger and Walmart, and Albertsons cites the same headwind, even as lower prices help retirees.</li>
-<li>Walmart and Costco are growing faster than traditional supermarkets.</li>
-<li>Company-specific issues, including merger litigation, debt, turnaround plans and operating costs, drive results in ways a COLA cannot.</li>
-</ul>
-
-<p>The fair conclusion is that retiree spending is a steady background support for these businesses, not a catalyst tied to one October announcement. Anyone researching stocks that benefit from Social Security COLA should read the filings directly and consider speaking with a licensed financial professional.</p>
-
-<h2>What to Monitor Over the Next Few Months</h2>
-
-<p>Several scheduled events will show how retiree-linked demand, pharmacy pricing and merger risk are playing out:</p>
-
-<ol>
-<li><strong>October 19, 2026:</strong> The Delaware trial between Albertsons and Kroger is scheduled to begin.</li>
-<li><strong>October 20, 2026:</strong> Kroger has scheduled an investor update meeting on its strategy and longer-term targets.</li>
-<li><strong>November 10, 2026:</strong> BLS is scheduled to publish the October Consumer Price Index.</li>
-<li><strong>November 2026:</strong> CMS typically announces the official 2027 Part B premium, and SSA COLA notices appear in my Social Security accounts starting in late November.</li>
-<li><strong>Albertsons' fourth quarter:</strong> The company expects to share its turnaround plan and refreshed financial framework, with an investor day planned for spring 2027.</li>
-<li><strong>Next quarterly reports:</strong> Watch identical sales, pharmacy pricing effects, debt levels and dividends at Kroger, Albertsons, CVS, Walmart and Costco.</li>
-</ol>
-
-<h2>How Retirees Can Plan Around the 3.6% Raise</h2>
-
-<p>The most useful step is to calculate your own net increase rather than relying on the national average.</p>
-
-<ol>
-<li><strong>Watch for your notice.</strong> The SSA says online COLA notices begin in late November for people with a my Social Security account, and mailed notices go out in December.</li>
-<li><strong>Subtract Medicare.</strong> Take out the Part B premium and any Part D premium withheld from your check to see what you actually keep.</li>
-<li><strong>Expect uneven months.</strong> If your budget runs tight before the next payment, hold a small buffer so a bigger check does not get spent early.</li>
-<li><strong>Check work and tax effects.</strong> If you work before full retirement age, the 2027 earnings limit is $25,560 a year. Depending on your income, up to 85 percent of benefits can be taxable.</li>
-</ol>
-
-<h2>Frequently Asked Questions</h2>
-
-<h3>What is the Social Security COLA for 2027?</h3>
-<p>The 2027 Social Security COLA is 3.6 percent, announced by the Social Security Administration on October 14, 2026. It applies to Social Security and SSI benefits, and the SSA says the average retired worker will receive about $75 more per month starting in January 2027. The 2026 COLA was 2.8 percent.</p>
-
-<h3>When will I see the 3.6% COLA?</h3>
-<p>Social Security recipients will see the higher amount in payments received starting January 2027, while SSI recipients receive their increased payment on December 31, 2026. COLA notices appear in my Social Security accounts starting in late November, and mailed notices go out in December to people who do not use paperless notices.</p>
-
-<h3>Do stocks that benefit from Social Security COLA really exist?</h3>
-<p>No reliable study we found shows that a COLA announcement reliably lifts any single company's sales. Retailers and pharmacies sell what retirees need, so demand is steady, but price negotiation, competition and company-specific problems often matter more. Treat the idea as a hypothesis and check company filings, not headlines.</p>
-
-<h3>How much of the 2027 COLA will Medicare take back?</h3>
-<p>If the Trustees' projection holds, the standard Part B premium rises $6.60 to $209.50 a month, which would leave about $68 of the average $75 increase for a retiree who pays Part B from their check. CMS typically announces the official 2027 premium in November, so the final amount may differ.</p>
-
-<h3>What is uneven Social Security spending?</h3>
-<p>It describes how retirees' purchases tend to bunch around the day a payment arrives and thin out later in the month. Research found that benefit recipients with little savings consumed about 25 percent fewer calories the week before checks than the week after, while those with savings spread spending evenly.</p>
-
-<h3>Is the Kroger-Albertsons merger dispute over?</h3>
-<p>No. A federal court blocked the $24.6 billion merger in December 2024 and the deal ended, but the companies are still litigating in Delaware over a $600 million termination fee and damages. Kroger's filings say that trial is scheduled to begin October 19, 2026.</p>
-
-<h2>Next Step: Check Your Own Numbers</h2>
-
-<p>National averages only go so far. Use our <a href="/calculators/benefits-estimator">benefits estimator</a> to see how a 3.6 percent increase applies to your own benefit, then read the <a href="/guides/retirement">retirement guide</a> for help planning the rest of your budget.</p>
-
-<blockquote>
-<p><strong>Disclaimer:</strong> This article is for general education only and is not investment, tax, legal or financial advice. It does not recommend buying or selling any security. Company figures come from filings and press releases dated as noted and may have changed, so confirm them with the original sources. Social Security and Medicare rules can change. Consult a licensed professional about your situation. Read our <a href="/disclaimer">full disclaimer</a>.</p>
-</blockquote>`,
-  category: "Retirement",
-  author: "Amine Saadi",
-  date: "2026-10-16",
-  lastUpdated: "2026-10-16",
-  updatedDate: "2026-10-16",
-  readTime: "16 min read",
-  featured: false,
-  noindex: true,
-  image: "/images/Stocks That Benefit From Social Security COLA in 2027 .webp",
-  imageAlt:
-    "Retired couple reviewing grocery and pharmacy receipts beside a 2027 Social Security COLA notice, illustrating stocks that benefit from Social Security COLA",
-  primaryKeyword: "stocks that benefit from Social Security COLA",
-  secondaryKeywords: [
-    "uneven Social Security spending",
-    "retiree spending stocks",
-    "Social Security COLA 2027",
-    "3.6% COLA",
-    "Medicare Part B premium 2027",
-    "Kroger Albertsons merger",
-    "grocery and pharmacy stocks for retirees",
-    "how COLA affects retiree budgets",
-  ],
-  searchIntent: "informational",
+  "content": "\n<p>Preparing for your retirement is one of the most significant financial milestones in your life, and at the center of this transition lies the federal retirement system. Navigating the complexities of <strong>Social Security benefits</strong> requires careful planning, timely decisions, and a deep understanding of how the Social Security Administration (SSA) calculates your lifelong monthly payments. Whether you are a few years away from retirement or just starting to map out your long-term wealth strategy, understanding how to optimize your claiming schedule can mean the difference of hundreds of thousands of dollars in lifetime income.</p>\n<p>Many pre-retirees mistakenly treat Social Security as a passive safety net that automatically activates at the perfect time. In reality, the system is a highly active, rule-based program where your claiming age, work history, and tax strategies dictate your permanent payout rate. In this comprehensive guide, we will break down the essential steps, calculators, and rules you must understand to prepare for your retirement benefits and secure your financial future.</p>\n<div class=\"key-takeaways\" style=\"background-color: #f4f6f8; padding: 20px; border-left: 5px solid #003366; margin-bottom: 25px;\">\n  <h3 style=\"margin-top: 0;\">\u26a1 Key Takeaways / Executive Summary</h3>\n  <p><strong>TL;DR:</strong> Planning for your Social Security retirement benefits requires a proactive approach to your work history and claiming age.</p>\n  <ul>\n    <li><strong>Main Finding / Definition:</strong> Social Security benefits are monthly federal payments designed to replace a portion of your career earnings in retirement, calculated based on your 35 highest-earning years.</li>\n    <li><strong>Key Metric / Statistic:</strong> Delaying your claim past your Full Retirement Age (FRA) of 67 increases your monthly payment by <strong>8% annually</strong> up to age 70, resulting in a potential 24% permanent increase. Conversely, claiming early at age 62 results in a permanent reduction of up to 30%.</li>\n    <li><strong>Core Recommendation:</strong> Create and monitor your personal account on the official SSA website to verify your earnings history annually, model your retirement age strategies, and run estimates before making a final claim.</li>\n  </ul>\n</div>\n<div class=\"author-verification\" style=\"font-size: 0.9em; color: #555; margin-bottom: 30px; border-bottom: 1px solid #ddd; padding-bottom: 15px;\">\n  <p><strong>Written by:</strong> Amine Saadi | <strong>Last Updated:</strong> November 6, 2026</p>\n</div>\n<div class=\"table-of-contents\" style=\"background-color: #fafafa; padding: 15px; border: 1px solid #eaeaea; margin-bottom: 30px;\">\n  <h4 style=\"margin-top: 0;\">Table of Contents</h4>\n  <ul>\n    <li><a href=\"#definition\">1. What are Social Security Benefits and Why is Preparation Key?</a></li>\n    <li><a href=\"#eligibility\">2. How to Check Your Eligibility for Social Security Benefits?</a></li>\n    <li><a href=\"#estimate\">3. How to Get a Reliable Estimate of Your Social Security Benefits?</a></li>\n    <li><a href=\"#record\">4. How to Review and Update Your Social Security Record of Earnings?</a></li>\n    <li><a href=\"#comparison\">5. Choosing Your Claiming Age: 62 vs. 67 vs. 70</a></li>\n    <li><a href=\"#spousal\">6. How Spousal and Divorced Spousal Benefits Work?</a></li>\n    <li><a href=\"#survivor\">7. What are Social Security Survivor Benefits?</a></li>\n    <li><a href=\"#disability\">8. How Does Disability (SSDI) Work and How to Apply?</a></li>\n    <li><a href=\"#ssi\">9. What is Supplemental Security Income (SSI) and Who Qualifies?</a></li>\n    <li><a href=\"#medicare\">10. How Do Social Security Benefits and Medicare Work Together?</a></li>\n    <li><a href=\"#tax\">11. Is Social Security Income Taxable?</a></li>\n    <li><a href=\"#earnings-test\">12. How the Earnings Test Limits Your Early Retirement Benefits?</a></li>\n    <li><a href=\"#wep-gpo\">13. What Were the WEP and GPO Offsets, and What Changed?</a></li>\n    <li><a href=\"#cola\">14. How is the Social Security COLA Calculated and What is Changing?</a></li>\n    <li><a href=\"#faq\">15. Frequently Asked Questions About Preparing for Social Security</a></li>\n  </ul>\n</div>\n<h2 id=\"definition\">1. What are Social Security Benefits and Why is Preparation Key?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security benefits are monthly cash payments provided by the federal government to replace a portion of pre-retirement wages. Thorough preparation is essential because the choices you make regarding your claiming age, working while receiving benefits, and tax planning will permanently lock in your monthly payout and impact your family's financial security.</p>\n</div><p>To fully grasp the mechanics of <strong>Social Security benefits</strong>, you must understand that the system is not a simple personal savings account where your exact payroll taxes are stored in a personal vault. Social Security payroll taxes under the Federal Insurance Contributions Act (FICA) are 6.2% for employees and 6.2% for employers, or 12.4% for self-employed individuals.</p><p>The amount of your monthly retirement check is based on your <strong>Primary Insurance Amount (PIA)</strong>, which is determined by a complex formula that indexes your lifetime earnings. Specifically, the SSA looks at your 35 highest-earning years, adjusts them for inflation, and calculates your Average Indexed Monthly Earnings (AIME). From there, the SSA applies \"bend points\" to determine your monthly benefit at your Full Retirement Age (FRA).</p><p>According to historical data from the Social Security Administration, <em>about 88% of individuals aged 65 and older receive retirement benefits</em>, which represents about 40% of the average worker's career earnings before retirement. This highlights the foundational role that Social Security plays in American retirement security. However, relying solely on this income without a structured plan can be a costly mistake. If you claim your benefits prematurely, you face a permanent reduction in your monthly income. Conversely, if you plan strategically, you can secure delayed retirement credits that boost your check for the rest of your life.</p><div class=\"pro-tip\" style=\"background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 15px; margin: 20px 0;\">\n  <p><strong>Pro Tip / Key Warning:</strong> Never assume the government has recorded your income correctly. An uncorrected error in your earnings history can permanently depress your monthly benefit amount. Check your record annually to ensure your hard-earned income is accurately reflected in the system.</p>\n</div>\n<h2 id=\"eligibility\">2. How to Check Your Eligibility for Social Security Benefits?</h2>\n<p>Determining your eligibility is the first concrete step in preparing for Social Security benefits. The SSA uses a credit system to measure your work history and establish your qualification for various programs.</p><p>To qualify for retirement benefits, you must accumulate a set number of \"work credits\" over your employment career. Let's break down the process of verifying your eligibility into three distinct steps:</p><ol>\n  <li><strong>Earn Your Credits:</strong> To qualify for standard retirement benefits, you need a minimum of <strong>40 work credits</strong>, which is equivalent to 10 years of work. You earn one credit for each set amount of covered earnings (SSA publishes the amount each year), up to a maximum of four credits per year. This threshold increases slightly each year to keep pace with inflation.</li>\n  <li><strong>Check Your Status Online:</strong> The most efficient way to verify your progress is to access the official SSA portal. You can <a href=\"https://www.ssa.gov/prepare/check-eligibility-for-benefits\" target=\"_blank\" rel=\"noopener noreferrer\">answer a few eligibility questions</a> on the Social Security website to see if you qualify for retirement or other benefits right now. This tool provides an instantaneous assessment of your current qualification status.</li>\n  <li><strong>Explore Auxiliary Options:</strong> If you do not have enough work credits under your own record, do not assume you are locked out of the system. You may still qualify for benefits based on the record of a current spouse, a divorced spouse (if the marriage lasted at least 10 years), or a deceased spouse. For more details, consult our <a href=\"https://www.socialsecurityguidecalc.com/guides/getting-started\" target=\"_blank\">Getting Started Guide</a> or evaluate your qualification status using the <a href=\"/guides/disability\" target=\"_blank\">SSDI eligibility guide</a>.</li>\n</ol>\n<h2 id=\"estimate\">3. How to Get a Reliable Estimate of Your Social Security Benefits?</h2>\n<p>Before making any claiming decisions, you must acquire an accurate estimate of your future monthly payouts. The SSA provides several ways to see estimates for various benefits based on your earnings and when you apply.</p><p>Having a realistic projection of your monthly income is critical for mapping out your broader retirement cash flow, coordinates with your 401(k) or IRA drawdowns, and planning for taxes. Follow this process to get a high-fidelity benefit estimate:</p><ol>\n  <li><strong>Access Your Online Statement:</strong> Establish and monitor your personal account via the official SSA site. This online statement serves as the baseline for all calculations. To understand the complete setup process, read our comprehensive guide on the <a href=\"https://www.socialsecurityguidecalc.com/blog/my-social-security-account-complete-guide\" target=\"_blank\">my Social Security account portal</a>.</li>\n  <li><strong>Use Official Estimation Tools:</strong> Once logged in, you can <a href=\"https://www.ssa.gov/prepare/get-benefits-estimate\" target=\"_blank\" rel=\"noopener noreferrer\">see estimates for various benefits</a> using the SSA's interactive tools. These tools allow you to model different future earnings scenarios, such as retiring early, changing your salary, or working part-time.</li>\n  <li><strong>Supplement with Specialty Calculators:</strong> While the SSA tools are excellent, they may not model complex spousal claiming strategies or tax impacts. You can leverage the <a href=\"https://www.socialsecurityguidecalc.com/calculators/benefits-estimator\" target=\"_blank\">Social Security Benefits Estimator</a> and check out our strategic blog on <a href=\"https://www.socialsecurityguidecalc.com/blog/check-how-much-social-security-i-will-get\" target=\"_blank\">how much Social Security you will get</a> to optimize your claiming roadmap.</li>\n</ol>\n<h2 id=\"record\">4. How to Review and Update Your Social Security Record of Earnings?</h2>\n<p>Your Social Security statement is only as accurate as the underlying earnings record reported by your employers. If there is an error in your record, your final monthly benefit will be lower than what you actually earned.</p><p>Reviewing your record of earnings is a critical quality-control step that every worker should perform annually. Follow these steps to verify and update your earnings record:</p><ol>\n  <li><strong>Download Your Record:</strong> Log into your account and <a href=\"https://www.ssa.gov/prepare/review-record-earnings\" target=\"_blank\" rel=\"noopener noreferrer\">check the record of your yearly income</a>. This document lists your earnings for every single year you've worked since you first entered the labor force.</li>\n  <li><strong>Cross-Reference with Tax Docs:</strong> Compare the yearly figures on your Social Security record against your historical W-2 forms, 1099s, or tax returns. Pay close attention to years where you changed jobs, as these are the most common source of reporting errors.</li>\n  <li><strong>Submit a Correction Request:</strong> If you find a discrepancy (e.g., a year with $0 earnings when you actually worked, or an underreported salary), you must file a correction request with the SSA. You will need to provide proof of earnings, such as tax returns or W-2s. For support on managing your records and obtaining replacement identification, refer to our guide on <a href=\"https://www.socialsecurityguidecalc.com/blog/how-to-get-a-replacement-social-security-card\" target=\"_blank\">how to get a replacement Social Security card</a>.</li>\n</ol>\n<h2 id=\"comparison\">5. Choosing Your Claiming Age: 62 vs. 67 vs. 70</h2>\n<p>The age at which you choose to claim your Social Security benefits is the single most impactful factor in determining your monthly payment amount. You can claim retirement benefits as early as age 62, but waiting until your Full Retirement Age (FRA) or delaying up to age 70 will significantly increase your monthly check.</p><p>Let's examine a direct comparison of the key claiming ages and how they impact your overall benefit structure:</p><table border=\"1\" cellpadding=\"8\" style=\"border-collapse: collapse; width: 100%; margin: 20px 0;\">\n  <thead>\n    <tr style=\"background-color: #f2f2f2;\">\n      <th>Feature / Metric</th>\n      <th>Age 62 (Early Claiming)</th>\n      <th>Age 67 (Full Retirement Age)</th>\n      <th>Age 70 (Delayed Claiming)</th>\n      <th>Core Verdict</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td><strong>Primary Use Case</strong></td>\n      <td>Immediate cash flow; retiring early due to health or job loss.</td>\n      <td>Standard retirement; receiving 100% of earned benefits.</td>\n      <td>Maximizing monthly check and protecting surviving spouse.</td>\n      <td>Age 62 is for immediate cash needs; Age 70 is for maximizing lifetime income.</td>\n    </tr>\n    <tr>\n      <td><strong>Benefit Payout</strong></td>\n      <td>Permanently reduced by 25% to 30% of your PIA.</td>\n      <td>100% of your Primary Insurance Amount (PIA).</td>\n      <td>Permanently increased by 24% over your PIA (8% annual credit).</td>\n      <td>Delaying from age 62 to 70 results in a <strong>77% higher monthly benefit</strong>.</td>\n    </tr>\n    <tr>\n      <td><strong>Earnings Test Impact</strong></td>\n      <td>Subject to strict annual limits; benefits withheld if you earn too much.</td>\n      <td>No limits; you can work and earn any amount without penalty.</td>\n      <td>No limits; you can work and earn any amount without penalty.</td>\n      <td>Claiming early while working can trigger temporary benefit withholding.</td>\n    </tr>\n    <tr>\n      <td><strong>Spousal Max Payout</strong></td>\n      <td>Reduced spousal benefits (based on 50% of partner's PIA).</td>\n      <td>Maximum spousal benefit (50% of partner's PIA).</td>\n      <td>Maximum spousal benefit (50% of partner's PIA; no delayed credits for spouses).</td>\n      <td>Spousal benefits do not increase if you delay past your Full Retirement Age.</td>\n    </tr>\n  </tbody>\n</table><p><strong>When to choose Age 62:</strong> You should choose to claim early at age 62 if you have an urgent financial need, have a shorter-than-average life expectancy due to chronic illness, or have retired and need the income immediately to meet basic living costs. For details on the financial trade-offs, see our article on the <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-early-retirement-penalty-62\" target=\"_blank\">early retirement penalty at age 62</a>.</p><p><strong>When to choose Age 67:</strong> Choosing Age 67 is ideal if you want to retire at the standard milestone, receive 100% of your hard-earned benefits, and continue working without being subject to the earnings test. Explore our guide on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-age-62-vs-67-vs-70\" target=\"_blank\">Social Security age 62 vs 67 vs 70</a> to evaluate these scenarios.</p><p><strong>When to choose Age 70:</strong> You should wait until age 70 if you are in excellent health, have other retirement assets (like a 401k or IRA) to live on in the interim, and want to lock in the highest possible monthly payment for yourself and a potential surviving spouse. Learn more about maximizing your credits in our post on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-delayed-retirement-credits\" target=\"_blank\">delayed retirement credits</a> or calculate your break-even milestone using the <a href=\"https://www.socialsecurityguidecalc.com/calculators/break-even\" target=\"_blank\">Social Security Break-Even Calculator</a>.</p>\n<h2 id=\"spousal\">6. How Spousal and Divorced Spousal Benefits Work?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Spousal and divorced spousal benefits provide monthly payments to a current or former partner, up to a maximum of 50% of the primary earner's Full Retirement Age benefit. This auxiliary program ensures that spouses with limited or no work histories receive substantial financial support during retirement.</p>\n</div><p>The spousal benefit rules are a powerful component of the Social Security system, designed to protect families where one partner was the primary breadwinner and the other focused on caregiving or worked in a lower-paying field. Under these rules, a spouse can receive up to 50% of their partner's Full Retirement Age benefit, depending on when they claim. If a spouse claims their spousal benefit before reaching their own Full Retirement Age, their monthly payment is permanently reduced.</p><p>For example, if your spouse's Full Retirement Age benefit is $2,000 per month, your maximum spousal benefit at your Full Retirement Age is $1,000 per month. If you claim this benefit at age 62, it will be reduced to roughly 32.5% of their benefit, or $650 per month. To understand these rules and optimize your household strategy, consult our detailed post on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-spousal-benefits-rules\" target=\"_blank\">Social Security spousal benefits rules</a>.</p><p><strong>Divorced Spousal Benefits:</strong> If you are divorced, you can still claim benefits based on your ex-spouse's earnings record. To qualify, your marriage must have lasted at least <strong>10 consecutive years</strong>, you must be currently unmarried, and you must be at least 62 years old. If your ex-spouse has not yet applied for benefits but is eligible, you can still apply as long as you have been divorced for at least two consecutive years. To optimize your strategy as a couple or a divorced individual, check out the <a href=\"/guides/spousal-benefits\" target=\"_blank\">spousal and divorced benefits guide</a>.</p><div class=\"pro-tip\" style=\"background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 15px; margin: 20px 0;\">\n  <p><strong>Pro Tip / Key Warning:</strong> Claiming a divorced spousal benefit has absolutely no impact on your ex-spouse's monthly benefit, nor does it affect the benefit of their current spouse. It is an independent, confidential claim between you and the SSA.</p>\n</div>\n<h2 id=\"survivor\">7. What are Social Security Survivor Benefits?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security survivor benefits are monthly payments paid to widows, widowers, dependent children, and eligible parents of a deceased worker. These benefits help cushion the financial impact of a wage earner's death and are calculated based on the deceased worker's career earnings record.</p>\n</div><p>Survivor benefits are a crucial form of life insurance provided through the Social Security system. When a worker who has earned enough work credits passes away, their surviving family members may qualify for monthly support. The amount they receive depends on several factors, including the deceased worker's total lifetime earnings and the age at which the survivor claims the benefit.</p><p>A surviving spouse can claim reduced survivor benefits as early as <strong>age 60</strong> (or age 50 if the survivor has a qualifying disability). If the surviving spouse waits until their own Full Retirement Age, they can receive 100% of the deceased worker's benefit amount. For a comprehensive look at how these provisions work, read our <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-survivor-benefits-guide\" target=\"_blank\">Social Security survivor benefits guide</a>.</p><p><strong>Benefits for Children and Families:</strong> Survivor benefits are not limited to spouses. Unmarried children under age 18 (or up to age 19 if they are full-time high school students) can receive monthly payments. Disabled children of any age can also qualify if their disability began before age 22. Learn more about how these family protections operate in our guide on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-benefits-for-children-after-parent-death\" target=\"_blank\">Social Security benefits for children after a parent's death</a>.</p><p>One of the most common questions is whether a surviving spouse can claim survivor benefits while also receiving their own retirement benefit. To explore how the SSA handles multiple simultaneous claims, read our analysis on <a href=\"https://www.socialsecurityguidecalc.com/blog/can-you-collect-survivor-benefits-and-your-own-social-security-at-the-same-time\" target=\"_blank\">collecting survivor benefits and your own Social Security at the same time</a> or run the calculations using our <a href=\"/blog/social-security-survivor-benefits-guide\" target=\"_blank\">survivor benefits guide</a>.</p>\n<h2 id=\"disability\">8. How Does Disability (SSDI) Work and How to Apply?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security Disability Insurance (SSDI) provides monthly cash benefits to individuals who can no longer engage in substantial gainful activity due to a severe, long-term medical condition. Qualifying requires satisfying both work history thresholds and the SSA's strict definition of total disability.</p>\n</div><p>The SSDI program acts as a financial lifeline for workers who suffer a career-ending illness or injury. Unlike private disability insurance, the federal government's program has an exceptionally strict definition of disability. To qualify, your physical or mental impairment must prevent you from performing any substantial gainful work, must be expected to last for at least <strong>12 consecutive months</strong> or result in death, and must be documented with extensive objective medical evidence.</p><p>The application process is notoriously rigorous and often involves a detailed review of your medical records, treatment history, and work experience. For a detailed breakdown of the medical and work requirements, check out our <a href=\"https://www.socialsecurityguidecalc.com/guides/disability\" target=\"_blank\">Disability Guide</a> and review the <a href=\"https://www.socialsecurityguidecalc.com/guides/disability\" target=\"_blank\">SSDI qualification guide</a>.</p><p>To apply for SSDI, you should gather all your medical reports, prescription lists, doctor contacts, and detailed employment history. You can then submit your claim online or in person. To walk through the step-by-step filing process, consult our article on <a href=\"https://www.socialsecurityguidecalc.com/blog/how-to-apply-for-disability\" target=\"_blank\">how to apply for disability</a> and learn about asset limits and program restrictions in our post on <a href=\"https://www.socialsecurityguidecalc.com/blog/does-ssdi-have-an-asset-limit\" target=\"_blank\">does SSDI have an asset limit</a>.</p>\n<h2 id=\"ssi\">9. What is Supplemental Security Income (SSI) and Who Qualifies?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Supplemental Security Income (SSI) is a federal needs-based program that provides monthly payments to adults and children with disabilities, as well as seniors aged 65 and older, who have extremely limited income and financial resources. SSI is funded by general U.S. treasury revenues, not Social Security payroll taxes.</p>\n</div><p>While SSDI is based on your work history and FICA payroll tax contributions, the <strong>Supplemental Security Income (SSI)</strong> program is strictly a needs-based welfare program. It is designed to provide basic financial support for food, shelter, and clothing to individuals who are aged, blind, or disabled, and who fall below very low income and asset limits.</p><p>To qualify for SSI, your countable financial resources (assets) must not exceed <strong>$2,000 for an individual</strong> or <strong>$3,000 for a married couple</strong>. Countable resources include cash, bank accounts, stocks, and real estate other than your primary home. The SSA also evaluates your monthly income, which can reduce your SSI benefit amount if it exceeds certain thresholds. For detailed information on the current payment rates and eligibility rules, refer to our comprehensive post on <a href=\"https://www.socialsecurityguidecalc.com/blog/supplemental-security-income\" target=\"_blank\">Supplemental Security Income basics</a> and see the <a href=\"https://www.socialsecurityguidecalc.com/blog/supplemental-security-income\" target=\"_blank\">SSI eligibility and payment amounts in 2026</a>.</p><p>The application process for SSI requires providing detailed financial documentation, including bank statements, tax records, lease agreements, and proof of all household income. To ensure your application is filled out correctly, follow our step-by-step instructions on <a href=\"https://www.socialsecurityguidecalc.com/blog/how-to-apply-for-supplemental-security-income\" target=\"_blank\">how to apply for Supplemental Security Income</a>.</p>\n<h2 id=\"medicare\">10. How Do Social Security Benefits and Medicare Work Together?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security and Medicare are separate federal programs that coordinate closely in retirement. If you are already receiving Social Security benefits when you turn 65, you are automatically enrolled in Medicare Parts A and B, and your Part B premiums are automatically deducted from your monthly Social Security check.</p>\n</div><p>For most retirees, navigating Social Security goes hand-in-hand with planning for healthcare costs through Medicare. Medicare is the federal health insurance program for people aged 65 and older, as well as certain younger people with disabilities. Because the two programs are administered in tandem, your Social Security status dictates how and when you transition into Medicare.</p><p>If you have already started receiving your <strong>Social Security benefits</strong> prior to turning 65, the federal government will automatically enroll you in Medicare Part A (Hospital Insurance) and Medicare Part B (Medical Insurance) starting the first day of the month you turn 65. Your Medicare card will be mailed to you, and your monthly Part B premium will be automatically deducted from your retirement benefit. For an in-depth breakdown of these healthcare dynamics, read our <a href=\"https://www.socialsecurityguidecalc.com/guides/medicare\" target=\"_blank\">Medicare Planning Guide</a>.</p><p>However, if you delay claiming Social Security past age 65 to maximize your retirement credits, you will not be enrolled in Medicare automatically. In this scenario, you must manually sign up for Medicare during your Initial Enrollment Period to avoid lifetime enrollment penalties. To explore premium costs and registration timelines, read our guide on <a href=\"https://www.socialsecurityguidecalc.com/blog/medicare-2027-costs-premiums-guide\" target=\"_blank\">Medicare costs and premiums</a> and review our <a href=\"/guides/medicare\" target=\"_blank\">Medicare guide</a> to choose your optimal coverage.</p>\n<h2 id=\"tax\">11. Is Social Security Income Taxable?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> Social Security benefits are taxable if your combined income exceeds federal thresholds. Depending on your adjusted gross income, non-taxable interest, and half of your Social Security benefits, you may have to pay federal income tax on up to 50% or 85% of your benefits.</p>\n</div><p>Many retirees are surprised to learn that their <strong>Social Security benefits</strong> are not necessarily tax-free. The IRS uses a specific metric called \"combined income\" (also known as provisional income) to determine if your benefits are taxable. Combined income is calculated as your Adjusted Gross Income (AGI) plus any tax-exempt interest income, plus exactly 50% of your annual Social Security benefits.</p><p>The federal tax thresholds for Social Security are set by law and are not indexed for inflation, meaning more retirees pay taxes on their benefits each year as average payouts rise. Let's examine the thresholds:</p><ul>\n  <li><strong>For Single Filers:</strong>\n    <ul>\n      <li>If your combined income is between <strong>$25,000 and $34,000</strong>, up to 50% of your benefits may be subject to income tax.</li>\n      <li>If your combined income is <strong>more than $34,000</strong>, up to 85% of your benefits may be subject to income tax.</li>\n    </ul>\n  </li>\n  <li><strong>For Joint Filers (Married Filing Jointly):</strong>\n    <ul>\n      <li>If your combined income is between <strong>$32,000 and $44,000</strong>, up to 50% of your benefits may be subject to income tax.</li>\n      <li>If your combined income is <strong>more than $44,000</strong>, up to 85% of your benefits may be subject to income tax.</li>\n    </ul>\n  </li>\n</ul><p>To evaluate your tax exposure and explore withholding strategies, review our <a href=\"https://www.socialsecurityguidecalc.com/guides/benefit-taxes\" target=\"_blank\">Social Security Benefit Taxes Guide</a> and read our blog post on <a href=\"https://www.socialsecurityguidecalc.com/guides/benefit-taxes\" target=\"_blank\">is Social Security income taxable</a>. If you need to estimate your withholding or complete IRS paperwork, consult the <a href=\"https://www.socialsecurityguidecalc.com/blog/irs-tax-withholding-estimator-guide\" target=\"_blank\">IRS Tax Withholding Guide</a> and use our interactive <a href=\"https://www.socialsecurityguidecalc.com/calculators/tax-calculator\" target=\"_blank\">Social Security Tax Calculator</a>.</p>\n<h2 id=\"earnings-test\">12. How the Earnings Test Limits Your Early Retirement Benefits?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> The Social Security earnings test is a federal rule that temporarily reduces monthly retirement benefits for claimants who continue to work and earn money before reaching their Full Retirement Age. Once you reach your Full Retirement Age, the earnings limits disappear, and your benefits are recalculated upward.</p>\n</div><p>If you choose to claim your <strong>Social Security benefits</strong> early at age 62 but plan to continue working, you must be aware of the strict earnings test limits. The SSA imposes these limits to ensure that retirement benefits are paid to individuals who are fully or partially retired, rather than those earning high active wages.</p><p>In 2027, the earnings test limits are structured as follows:</p><ul>\n  <li><strong>Under Full Retirement Age:</strong> If you are under your Full Retirement Age for the entire year, the SSA will deduct <strong>$1 from your benefits for every $2</strong> you earn above the annual limit. For 2027, this limit is $25,560.</li>\n  <li><strong>The Year You Reach Full Retirement Age:</strong> In the months leading up to your FRA milestone, the SSA deducts <strong>$1 for every $3</strong> you earn above a much higher limit (set at $67,920 in 2027).</li>\n  <li><strong>At and After Full Retirement Age:</strong> Once you reach the month of your Full Retirement Age, the earnings test no longer applies. You can earn an unlimited amount of money from active employment, and your monthly benefit will never be reduced.</li>\n</ul><p>It is important to know that these \"withheld\" benefits are not permanently lost. When you reach your Full Retirement Age, the SSA will recalculate your monthly benefit amount upward to credit you for the months in which your benefits were withheld. You can model this dynamic and calculate your personal limits using our <a href=\"https://www.socialsecurityguidecalc.com/calculators/earnings-test\" target=\"_blank\">Social Security Earnings Test Calculator</a> and reading our dedicated article on the <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-earnings-test-limit\" target=\"_blank\">Social Security earnings test limit</a>.</p>\n<h2 id=\"wep-gpo\">13. What Were the WEP and GPO Offsets, and What Changed?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> The Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) were federal provisions that reduced Social Security benefits for people who received a pension from non-covered work, such as some state or local government jobs. The Social Security Fairness Act repealed both provisions in January 2025.</p>\n</div><p>The WEP and GPO offsets were among the most misunderstood rules in Social Security. They affected primarily public servants, such as teachers, police officers, firefighters, and municipal workers in states where public pensions are offered in lieu of Social Security coverage. Let's distinguish between the two offsets:</p><ul>\n  <li><strong>The Windfall Elimination Provision (WEP):</strong> WEP affects how your own retirement or disability benefit is calculated. If you receive a pension from a non-covered government job and also qualify for Social Security under a different job, WEP applies a modified, less generous formula to calculate your Primary Insurance Amount, reducing your monthly check. Learn more and calculate your potential offset using our <a href=\"/blog/social-security-fairness-act-wep-gpo-repeal-explained\" target=\"_blank\">WEP and GPO repeal guide</a>.</li>\n  <li><strong>The Government Pension Offset (GPO):</strong> GPO affects spousal or survivor benefits. If you receive a non-covered government pension and claim a spousal or survivor benefit based on your partner's Social Security record, the GPO reduces your spousal or survivor benefit by <strong>two-thirds of the amount of your government pension</strong>. In many cases, this completely offsets the Social Security benefit, reducing it to $0.</li>\n</ul><p>Advocates pushed for years to repeal these offsets, and Congress did so in 2025. For the details, read our comprehensive blog on the <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-fairness-act-wep-gpo-repeal-explained\" target=\"_blank\">Social Security Fairness Act and WEP/GPO repeal efforts</a>.</p>\n<h2 id=\"cola\">14. How is the Social Security COLA Calculated and What is Changing?</h2>\n<div class=\"aeo-answer\" style=\"background-color: #f0f7ff; padding: 15px; border-left: 4px solid #0056b3; font-style: italic; margin-bottom: 20px;\">\n  <p><strong>Direct Answer:</strong> The Social Security Cost-of-Living Adjustment (COLA) is calculated annually based on percentage increases in the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W). This annual adjustment ensures that benefits maintain their real purchasing power in the face of inflation.</p>\n</div><p>The Cost-of-Living Adjustment (COLA) is the mechanism that keeps your Social Security payments aligned with the real-world cost of living. Each year, the SSA compares the third-quarter CPI-W data (for July, August, and September) against the third-quarter data from the previous year. If there is a percentage increase, that rate is applied as the COLA for the upcoming year's January benefits.</p><p>Understanding how COLA is calculated helps retirees plan for inflation and anticipate shifts in their annual household income. To explore the underlying mathematics, read our article on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-cola\" target=\"_blank\">how Social Security COLA is calculated</a> and trace previous adjustments in our overview of <a href=\"https://www.socialsecurityguidecalc.com/blog/historical-social-security-cola-increases\" target=\"_blank\">historical Social Security COLA increases</a>.</p><p>As we transition into late 2026, policy analysts and pre-retirees can plan for the official 3.6% COLA for 2027, announced by SSA on October 14, 2026. To keep your finger on the pulse of the latest legislative updates, benefit adjustments, and systemic rules, read our <a href=\"https://www.socialsecurityguidecalc.com/blog/cola-updates\" target=\"_blank\">COLA Updates Blog</a> and consult our strategic overview of <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-whats-really-changing-in-2027\" target=\"_blank\">what is changing for Social Security in 2027</a>. For general updates from the agency, follow the <a href=\"/blog/cola-updates\" target=\"_blank\">Social Security COLA updates</a>.</p>\n<h2 id=\"faq\">15. Frequently Asked Questions About Preparing for Social Security</h2>\n<p>In this section, we answer some of the most common search queries regarding the practical preparation and management of your Social Security benefits.</p><h3 id=\"faq-office\">How can I find my local Social Security office?</h3>\n<p><strong>Answer:</strong> You can find your nearest local Social Security office by using the official SSA office locator tool or checking our website's <a href=\"https://www.socialsecurityguidecalc.com/calculators/office-locator\" target=\"_blank\">Social Security Office Locator Tool</a>. If you prefer to browse office hours and directions, read our post on the <a href=\"https://www.socialsecurityguidecalc.com/calculators/office-locator\" target=\"_blank\">Social Security office locator guide</a>.</p><h3 id=\"faq-maximize\">What are the best strategies to maximize my retirement age?</h3>\n<p><strong>Answer:</strong> To maximize your Social Security benefit, you should aim to work for at least 35 years at high salary levels, review your earnings history annually, and delay claiming your benefit until age 70 if healthy. For a deep dive into claiming tactics, read our articles on <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-age-62-vs-67-vs-70\" target=\"_blank\">social security retirement age strategies</a> and <a href=\"https://www.socialsecurityguidecalc.com/blog/social-security-delayed-retirement-credits\" target=\"_blank\">maximizing delayed retirement credits</a>.</p><h3 id=\"faq-safety\">How can I safely manage my Social Security number?</h3>\n<p><strong>Answer:</strong> To protect your identity, never carry your Social Security card in your wallet, secure your online accounts with multi-factor authentication, and monitor your credit reports regularly for suspicious activity.</p><h3 id=\"faq-states\">Are there state-specific rules for Social Security benefits?</h3>\n<p><strong>Answer:</strong> While Social Security is a federal program, state laws differ significantly regarding the taxation of benefits, with some states offering complete tax exemptions. To check the specific tax and program rules in your region, consult official sources for state-specific rules.</p>\n<h2 id=\"conclusion\">Conclusion: Navigating Your Social Security Journey with Confidence</h2>\n<p>Preparing for your retirement benefits is one of the most powerful steps you can take to ensure your financial independence and stability. As we have explored in this guide, your monthly payments are not a fixed certainty, but a dynamic, rule-based asset that you can actively optimize through careful timing, rigorous audit of your earnings history, and smart coordination with Medicare, taxes, and other retirement vehicles. Whether you are aiming to claim early due to health or lifestyle needs, or waiting until age 70 to lock in maximum monthly checks, the key to success is <strong>proactive preparation</strong>.</p>\n<p>By leveraging official resources like your <em>my Social Security</em> account, using dedicated calculators to model claiming scenarios, and staying informed about upcoming legislative changes, you can step into retirement with clarity and confidence. The choices you make today will shape your financial security for decades to come\u2014take the time to plan, double-check your records, and claim your benefits with the security of a well-researched strategy.</p><hr style=\"border: 0; border-top: 1px solid #ddd; margin: 40px 0 20px 0;\" />\n<p style=\"font-size: 0.85em; color: #666; line-height: 1.6; font-style: italic;\"><strong>Disclaimer:</strong> This article is for general educational purposes and does not constitute individualized financial, tax, legal, or Social Security claiming advice. Social Security rules and benefit amounts can change, and individual results depend on the claimant's circumstances. For an official benefit determination, use information from the Social Security Administration and your personal Social Security record.</p>\n"
 }, 
 
   {
     slug: "social-security-full-retirement-age-2027",
+    relatedTools: [
+      {
+        href: "/calculators/retirement-age",
+        label: "Full Retirement Age Calculator",
+        description: "Find your full retirement age from your birth year.",
+      },
+      {
+        href: "/calculators/benefits-estimator",
+        label: "Social Security Benefits Estimator",
+        description: "Estimate monthly benefits using your earnings and claiming age.",
+      },
+    ],
     title: "Social Security Full Retirement Age in 2027: Chart by Birth Year",
     metaTitle: "Social Security Full Retirement Age 2027 (Chart)",
     metaDescription: "Full retirement age is 67 for anyone born in 1960 or later. See the FRA chart by birth year, what 2027 changes, and how claiming early or late affects you.",
@@ -3877,13 +3535,20 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
     lastUpdated: "2026-11-13",
     readTime: "8 min read",
         image: "/images/full-retirement-age-2027-chart.webp",
-    imageAlt: "Full retirement age chart by birth year for Social Security, Social Security Guide",
+    imageAlt: "Full retirement age chart by birth year for Social Security, Social Security Guide Calc",
     primaryKeyword: "social security full retirement age 2027",
     secondaryKeywords: ["full retirement age chart", "what is my full retirement age", "full retirement age by birth year", "FRA 67 born 1960", "standard monthly benefit age"],
     searchIntent: "Find my full retirement age, learn whether it changes in 2027, and see how claiming before or after it changes my monthly benefit.",
   },
   {
     slug: "how-social-security-benefits-are-calculated",
+    relatedTools: [
+      {
+        href: "/calculators/benefits-estimator",
+        label: "Social Security Benefits Estimator",
+        description: "Estimate monthly benefits using your earnings and claiming age.",
+      },
+    ],
     title: "How Social Security Benefits Are Calculated: AIME, PIA and Bend Points (2027 Examples)",
     metaTitle: "How Social Security Benefits Are Calculated (2027)",
     metaDescription: "See how SSA turns earnings into a monthly benefit: indexing, your best 35 years (AIME), the 90/32/15 formula with 2027 bend points, and claiming age.",
@@ -3923,7 +3588,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 </table>
 <p>SSA rounds the PIA down to the next lower dime.</p>
 <p><strong>Which year's bend points apply?</strong> The year you <strong>turn 62</strong>, not the year you claim. Someone born in 1965 turns 62 in 2027, so the 2027 numbers apply even if they claim at 67 or 70.</p>
-<table>
+<table id="pia-bend-points">
 <thead><tr><th>Year you turn 62</th><th>First bend point</th><th>Second bend point</th></tr></thead>
 <tbody><tr><td>2025</td><td>$1,226</td><td>$7,391</td></tr><tr><td>2026</td><td>$1,286</td><td>$7,749</td></tr><tr><td>2027</td><td>$1,340</td><td>$8,077</td></tr></tbody>
 </table>
@@ -3980,8 +3645,8 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 <p>The 35 highest years of indexed earnings. Fewer than 35 years means zeros fill the gap.</p>
 <h3>Do earnings above the taxable maximum count?</h3>
 <p>No. In 2027 only the first $192,300 of each year's earnings counts.</p>
-<h3>What are bend points?</h3>
-<p>The two dollar amounts ($1,340 and $8,077 for people turning 62 in 2027) where the benefit formula changes from 90% to 32% to 15%.</p>
+<h3>What are the Social Security bend points?</h3>
+<p>The bend points are the two AIME thresholds that divide the Social Security benefit formula into its 90%, 32%, and 15% tiers. For people turning 62 in 2027, they are $1,340 and $8,077; see the <a href="#pia-bend-points">PIA bend-point table</a>.</p>
 <h3>Are the bend points the same for everyone?</h3>
 <p>No. They are set by the year you turn 62 and rise with the national average wage.</p>
 <h3>What is the maximum Social Security benefit in 2027?</h3>
@@ -4005,13 +3670,25 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
     lastUpdated: "2026-11-13",
     readTime: "9 min read",
     image: "/images/how-social-security-benefits-are-calculated.webp",
-    imageAlt: "Diagram of the Social Security benefit calculation from earnings to AIME to PIA, Social Security Guide",
+    imageAlt: "Diagram of the Social Security benefit calculation from earnings to AIME to PIA, Social Security Guide Calc",
     primaryKeyword: "how social security benefits are calculated",
     secondaryKeywords: ["social security benefit formula 2027", "AIME and PIA explained", "social security bend points 2027", "PIA formula", "how is social security calculated"],
     searchIntent: "Understand exactly how my earnings record becomes a monthly benefit and see a worked example with current numbers.",
   },
   {
     slug: "ssi-payment-amounts-2027",
+    relatedTools: [
+      {
+        href: "/blog/how-to-apply-for-supplemental-security-income",
+        label: "How to Apply for Supplemental Security Income",
+        description: "Review SSI application steps and what to prepare.",
+      },
+      {
+        href: "/calculators/office-locator",
+        label: "Social Security Office Visit Guide",
+        description: "Find an SSA office and prepare for an in-person visit.",
+      },
+    ],
     title: "SSI Payment Amounts in 2027: New Federal Rates, Limits and Payment Dates",
     metaTitle: "SSI Payment Amounts 2027: $1,029 Individual, $1,544 Couple",
     metaDescription: "SSI rises 3.6% in 2027: $1,029 a month for an individual and $1,544 for a couple. See limits, how your payment is figured, and when the increase arrives.",
@@ -4120,7 +3797,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
     lastUpdated: "2026-11-13",
     readTime: "7 min read",
         image: "/images/ssi-payment-amounts-2027.webp",
-    imageAlt: "SSI payment amounts 2027 compared with 2026, Social Security Guide",
+    imageAlt: "SSI payment amounts 2027 compared with 2026, Social Security Guide Calc",
     primaryKeyword: "SSI payment amounts 2027",
     secondaryKeywords: ["SSI increase 2027", "SSI federal benefit rate 2027", "SSI payment schedule December 31 2026", "SSI resource limit 2027", "SSI couple amount 2027"],
     searchIntent: "Find the new 2027 SSI amounts and limits, learn when the increase is paid, and estimate my own payment.",
@@ -4311,7 +3988,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
     searchIntent: "Find Social Security spousal benefit eligibility, payout percentages, and divorced-spouse rules.",
     content: `<p><strong>A Social Security spousal benefit allows a lower-earning or non-working spouse to receive up to 50% of the higher-earning spouse's Full Retirement Age benefit—even if they never paid into Social Security themselves.</strong> For millions of married and divorced couples, coordinating when each partner files is the difference between leaving tens of thousands of dollars on the table and maximizing household retirement income.</p>
 
-<p>You can model your exact household filing combinations using our <a href="/calculators/couples-divorced-strategy-optimizer">Couples &amp; Divorced Strategy Optimizer</a>, or use the rules and age-reduction chart below to plan your claim.</p>
+<p>Review our <a href="/guides/spousal-benefits">spousal and divorced benefits guide</a>, or use the rules and age-reduction chart below to plan your claim.</p>
 
 <h2>Core Eligibility Requirements for Spousal Benefits</h2>
 <p>To qualify for a spousal benefit on your current husband or wife's work record, you must meet three baseline SSA requirements:</p>

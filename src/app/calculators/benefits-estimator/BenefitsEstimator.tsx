@@ -28,14 +28,15 @@ import {
 import { WhyTrustCalculator } from "@/components/ui/WhyTrustCalculator"
 import { ColaStatus } from "@/components/ColaStatus"
 import { getSsaParams } from "@/lib/data"
-import { benefitAtAge, breakEvenAge, fraMonthsForBirthYear } from "@/lib/benefit-math"
-import { computeAime, computePia, createQuickEarningsRecord, indexEarnings, type EarningsByYear } from "@/lib/ssa/aime"
+import { BENEFITS_ESTIMATOR_EXAMPLE, BENEFITS_ESTIMATOR_SUPPORTED_BIRTH_YEARS } from "@/lib/data/calculator-examples"
+import { calculateBenefitEstimate } from "@/lib/benefits-estimator"
+import { createQuickEarningsRecord, type EarningsByYear } from "@/lib/ssa/aime"
 import { BEND_POINTS } from "@/lib/ssa/bend-points"
 import { TAXABLE_MAX_LAST_YEAR } from "@/lib/ssa/taxable-max"
 
 const CURRENT_YEAR = Math.min(new Date().getFullYear(), TAXABLE_MAX_LAST_YEAR)
-const MIN_BIRTH_YEAR = 1943
-const MAX_BIRTH_YEAR = 1965
+const MIN_BIRTH_YEAR = BENEFITS_ESTIMATOR_SUPPORTED_BIRTH_YEARS.minimum
+const MAX_BIRTH_YEAR = BENEFITS_ESTIMATOR_SUPPORTED_BIRTH_YEARS.maximum
 const BIRTH_YEARS = Array.from(
   { length: MAX_BIRTH_YEAR - MIN_BIRTH_YEAR + 1 },
   (_, index) => MAX_BIRTH_YEAR - index,
@@ -101,10 +102,10 @@ function buildChart(
 
 export default function BenefitsEstimator() {
   const [mode, setMode] = useState<Mode>("quick")
-  const [birthYear, setBirthYear] = useState("1960")
-  const [averageEarnings, setAverageEarnings] = useState("50000")
-  const [yearsWorked, setYearsWorked] = useState("35")
-  const [rows, setRows] = useState<EarningsRow[]>([{ id: 1, year: "1976", amount: "" }])
+  const [birthYear, setBirthYear] = useState(String(BENEFITS_ESTIMATOR_EXAMPLE.birthYear))
+  const [averageEarnings, setAverageEarnings] = useState(String(BENEFITS_ESTIMATOR_EXAMPLE.averageAnnualEarnings))
+  const [yearsWorked, setYearsWorked] = useState(String(BENEFITS_ESTIMATOR_EXAMPLE.yearsWorked))
+  const [rows, setRows] = useState<EarningsRow[]>([{ id: 1, year: String(BENEFITS_ESTIMATOR_EXAMPLE.birthYear + 16), amount: "" }])
   const [nextRowId, setNextRowId] = useState(2)
   const [estimate, setEstimate] = useState<Estimate | null>(null)
   const [error, setError] = useState("")
@@ -167,80 +168,22 @@ export default function BenefitsEstimator() {
       inputSummary = `${Object.keys(earnings).length} year(s) entered in the earnings table.`
     }
 
-    const indexedEarnings = indexEarnings(earnings, selectedBirthYear)
-    const aime = computeAime(indexedEarnings)
-    const eligibilityYear = selectedBirthYear + 62
-    const pia = computePia(aime, eligibilityYear)
-    const fullRetirementAgeMonths = fraMonthsForBirthYear(selectedBirthYear)
-    const benefit62 = benefitAtAge(pia, 62 * 12, fullRetirementAgeMonths)
-    const benefitFra = benefitAtAge(pia, fullRetirementAgeMonths, fullRetirementAgeMonths)
-    const benefit70 = benefitAtAge(pia, 70 * 12, fullRetirementAgeMonths)
+    const calculation = calculateBenefitEstimate(selectedBirthYear, earnings)
 
     setEstimate({
-      aime,
-      pia,
-      fraMonths: fullRetirementAgeMonths,
-      eligibilityYear,
-      benefit62,
-      benefitFra,
-      benefit70,
-      breakEven62Fra: breakEvenAge(62 * 12, benefit62, fullRetirementAgeMonths, benefitFra),
-      breakEvenFra70: breakEvenAge(fullRetirementAgeMonths, benefitFra, 70 * 12, benefit70),
-      breakEven6270: breakEvenAge(62 * 12, benefit62, 70 * 12, benefit70),
-      chart: buildChart(fullRetirementAgeMonths, benefit62, benefitFra, benefit70),
+      ...calculation,
+      chart: buildChart(
+        calculation.fraMonths,
+        calculation.benefit62,
+        calculation.benefitFra,
+        calculation.benefit70,
+      ),
       inputSummary,
     })
   }
 
-  const faqEntries = [
-    {
-      question: "What information do I need to use the estimator?",
-      answer:
-        "Quick mode asks for your birth year, average annual covered earnings, and years worked. It assumes the same earnings amount in consecutive years ending when you turn 60. Detailed mode lets you enter earnings separately by year.",
-    },
-    {
-      question: "Is this an official Social Security benefit estimate?",
-      answer:
-        "No. This educational tool uses the indexed earnings and PIA rules represented in its source data. It does not include your complete SSA record, future earnings, COLAs, or every individual adjustment. Check your Social Security account for your official earnings record and estimate.",
-    },
-    {
-      question: "How is my AIME calculated?",
-      answer:
-        "The estimator caps each year's covered earnings at that year's taxable maximum, wage-indexes earnings before age 60, selects the highest 35 years, fills any missing years with zero, and divides the total by 420 with the result rounded down to a dollar.",
-    },
-    {
-      question: "Does the estimate include future cost-of-living adjustments?",
-      answer:
-        "No. It applies the bend points for the year you turn 62 and the claiming-age adjustment. It does not forecast future COLAs or changes to your earnings record.",
-    },
-  ] as const
-
-  const jsonLdSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "@id": "https://www.socialsecurityguidecalc.com/calculators/benefits-estimator/#app",
-        name: "Social Security Benefits Estimator",
-        url: "https://www.socialsecurityguidecalc.com/calculators/benefits-estimator",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "All",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqEntries.map((entry) => ({
-          "@type": "Question",
-          name: entry.question,
-          acceptedAnswer: { "@type": "Answer", text: entry.answer },
-        })),
-      },
-    ],
-  }
-
   return (
     <div className="min-h-screen bg-slate-50 py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }} />
       <div className="container-site mx-auto max-w-5xl px-4">
         <Link href="/calculators" className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-amber-600">
           <ArrowLeft size={16} /> Back to All Calculators
@@ -442,17 +385,6 @@ export default function BenefitsEstimator() {
           </div>
         )}
 
-        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="mb-4 text-lg font-bold text-[#071530]">Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            {faqEntries.map((entry) => (
-              <div key={entry.question}>
-                <h3 className="font-semibold text-slate-900">{entry.question}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">{entry.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
       </div>
     </div>
   )

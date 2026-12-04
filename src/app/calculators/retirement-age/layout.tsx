@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   // العنوان المطور: يركز على عام 2026 وعلى "العقوبات" لجذب الباحثين القلقين على مستحقاتهم
   title: { absolute: "2026 Full Retirement Age Calculator" },
   description:
-    "Find your exact Social Security FRA for 2026. Compare the 30% early claiming penalty vs. 8% annual delayed credits instantly. 100% Free & No Signup Required.",
+    "Find your Social Security full retirement age by birth year and compare early or delayed claiming.",
   
   // إضافة رابط Canonical لتعزيز قوة الأرشفة (ممارسة أساسية في المواقع الكبرى)
   alternates: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Use official SSA math to find your Full Retirement Age. See how claiming at 62 vs. 70 impacts your permanent monthly benefit.",
     url: "https://www.socialsecurityguidecalc.com/calculators/retirement-age",
-    siteName: "Social Security Guide",
+    siteName: "Social Security Guide Calc",
     locale: "en_US",
     type: "website",
   },
@@ -72,7 +72,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Social Security Guide",
+      "name": "Social Security Guide Calc",
       "url": "https://www.socialsecurityguidecalc.com/"
     }
   }

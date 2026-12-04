@@ -9,7 +9,10 @@
     "start": "next start",
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
+    "check:content": "node scripts/check-content.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
+    "indexnow:changed": "node scripts/indexnow.mjs --changed --days 7",
+    "prebuild": "npm run check:content",
     "test": "vitest run"
   },
   "dependencies": {

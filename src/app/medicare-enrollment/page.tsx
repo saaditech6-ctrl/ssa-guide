@@ -8,7 +8,6 @@ import { MEDICARE_2027 } from "@/lib/data/2027"
 import { benefitAtAge, calcPia } from "@/lib/benefit-math"
 
 const LAST_REVIEWED = "2026-11-03"
-// TODO(verify): Confirm the initial tracked date against the public launch date.
 const DATE_PUBLISHED = "2026-11-02"
 
 export const metadata: Metadata = buildMetadata({
@@ -168,7 +167,7 @@ const jsonLd = {
   mainEntityOfPage: "https://www.socialsecurityguidecalc.com/medicare-enrollment",
   publisher: {
     "@type": "Organization",
-    name: "Social Security Guide & Calculator",
+    name: "Social Security Guide Calc & Calculator",
     url: "https://www.socialsecurityguidecalc.com",
   },
 }

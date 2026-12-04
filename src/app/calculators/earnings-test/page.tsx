@@ -4,32 +4,53 @@ import { useState, useMemo } from "react"
 import Link from "next/link"
 import { ArrowLeft, DollarSign, Info, ShieldAlert, TrendingUp, BookOpen, ExternalLink, HelpCircle } from "lucide-react"
 import { WhyTrustCalculator } from "@/components/ui/WhyTrustCalculator"
+import { RelatedGuides } from "@/components/RelatedTools"
 import { getSsaParams } from "@/lib/data"
+import { EARNINGS_TEST_EXAMPLE } from "@/lib/data/calculator-examples"
+import { calculateEarningsTest } from "@/lib/earnings-test"
 
 const SSA_2026 = getSsaParams(2026)
+const SSA_2027 = getSsaParams(2027)
+const EARNINGS_TEST_ROWS = [
+  { year: SSA_2026.year, params: SSA_2026 },
+  { year: SSA_2027.year, params: SSA_2027 },
+].flatMap(({ year, params }) => [
+  {
+    year,
+    circumstance: "Under FRA all year",
+    limit: params.earningsTest.beforeFRA,
+    withholdingAmount: params.earningsTest.withholdingAmount,
+    ratio: params.earningsTest.beforeFRAWithholdingRatio,
+  },
+  {
+    year,
+    circumstance: "Reaching FRA this year",
+    limit: params.earningsTest.yearOfFRA,
+    withholdingAmount: params.earningsTest.withholdingAmount,
+    ratio: params.earningsTest.yearOfFRAWithholdingRatio,
+  },
+])
+const earningsExample = calculateEarningsTest(
+  EARNINGS_TEST_EXAMPLE.annualEarnings,
+  EARNINGS_TEST_EXAMPLE.reachedFraThisYear,
+  SSA_2026.earningsTest,
+)
 
 export default function EarningsTestCalculator() {
   // Input states
-  const [annualEarnings, setAnnualEarnings] = useState<string>("35000")
+  const [annualEarnings, setAnnualEarnings] = useState<string>(
+    String(EARNINGS_TEST_EXAMPLE.annualEarnings),
+  )
   const [reachedFraThisYear, setReachedFraThisYear] = useState<boolean>(false)
 
   // Calculated results
   const result = useMemo(() => {
     const earnings = Math.max(0, Number.parseFloat(annualEarnings) || 0)
-    const limitBelowFRA = SSA_2026.earningsTest.beforeFRA
-    const limitYearOfFRA = SSA_2026.earningsTest.yearOfFRA
-    const limit = reachedFraThisYear ? limitYearOfFRA : limitBelowFRA
-    let withheld = 0
-    let excess = 0
-    let rule = ""
-    if (earnings > limit) {
-      excess = earnings - limit
-      if (!reachedFraThisYear) { withheld = excess / 2; rule = "$1 is withheld for every $2 you earn above the limit." }
-      else { withheld = excess / 3; rule = "$1 is withheld for every $3 you earn above the limit." }
-    } else { rule = "Your earnings are within the statutory safe zone. No money will be withheld." }
-    const roundedWithheld = Math.max(0, Math.round(withheld))
-    const percentage = earnings > 0 ? (roundedWithheld / earnings) * 100 : 0
-    return { limit, excess: Math.max(0, Math.round(excess)), withheld: roundedWithheld, rule, percentageWithheld: Math.min(100, Math.round(percentage * 10) / 10) }
+    return calculateEarningsTest(
+      earnings,
+      reachedFraThisYear,
+      SSA_2026.earningsTest,
+    )
   }, [annualEarnings, reachedFraThisYear])
 
   const safePercentage = Math.max(0, Math.round((100 - result.percentageWithheld) * 10) / 10)
@@ -45,6 +66,15 @@ export default function EarningsTestCalculator() {
         >
           <ArrowLeft size={16} className="transform group-hover:-translate-x-1 transition-transform" /> Back to Dashboard
         </Link>
+        <nav aria-label="Breadcrumb" className="mb-5 text-xs text-slate-500">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li><Link href="/" className="underline underline-offset-2 hover:text-amber-700">Home</Link></li>
+            <li aria-hidden="true">&gt;</li>
+            <li><Link href="/calculators" className="underline underline-offset-2 hover:text-amber-700">Calculators</Link></li>
+            <li aria-hidden="true">&gt;</li>
+            <li aria-current="page" className="font-semibold text-[#071530]">Earnings Test</li>
+          </ol>
+        </nav>
 
         {/* Header Hero Section */}
         <div className="relative bg-[#071530] text-white p-6 sm:p-10 rounded-3xl shadow-md mb-8 overflow-hidden">
@@ -60,7 +90,7 @@ export default function EarningsTestCalculator() {
               Social Security Earnings Test Calculator
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Calculate precisely how your early retirement benefits are affected if you continue to work. Fully updated with official Social Security Administration limitations and phase-out parameters.
+              Estimate how covered wages and net self-employment income may affect retirement benefits before full retirement age. The calculator uses the published 2026 limits.
             </p>
           </div>
         </div>
@@ -99,7 +129,7 @@ export default function EarningsTestCalculator() {
                   value={annualEarnings}
                   onChange={e => setAnnualEarnings(e.target.value)}
                   onFocus={(e) => e.target.select()}
-                  placeholder="e.g. 35000"
+                  placeholder={`e.g. ${EARNINGS_TEST_EXAMPLE.annualEarnings.toLocaleString()}`}
                   required
                   className="w-full bg-slate-50/50 border border-slate-200 rounded-xl pl-9 pr-4 py-3.5 text-base font-semibold text-slate-800 focus:outline-none focus:ring-4 focus:ring-amber-500/10 focus:border-amber-500 transition-all font-mono"
                 />
@@ -123,7 +153,7 @@ export default function EarningsTestCalculator() {
                   />
                   <div>
                     <span className="block text-sm font-semibold text-slate-800 group-hover:text-[#071530]">Under FRA All Year</span>
-                    <span className="block text-xs text-slate-400 mt-0.5">Subject to the lower $24,480 statutory threshold.</span>
+                    <span className="block text-xs text-slate-400 mt-0.5">Subject to the ${SSA_2026.earningsTest.beforeFRA.toLocaleString()} annual limit.</span>
                   </div>
                 </label>
                 
@@ -138,7 +168,7 @@ export default function EarningsTestCalculator() {
                   />
                   <div>
                     <span className="block text-sm font-semibold text-slate-800 group-hover:text-[#071530]">Reaching FRA This Year</span>
-                    <span className="block text-xs text-slate-400 mt-0.5">Subject to the higher $65,160 limit in months prior to FRA.</span>
+                    <span className="block text-xs text-slate-400 mt-0.5">Subject to the ${SSA_2026.earningsTest.yearOfFRA.toLocaleString()} annual limit.</span>
                   </div>
                 </label>
               </div>
@@ -219,7 +249,7 @@ export default function EarningsTestCalculator() {
                     Statutory Safe Zone
                   </div>
                   <p className="text-sm text-slate-500 leading-relaxed max-w-sm px-2">
-                    Your projected income is safely under the regulatory limit of <strong className="font-mono text-[#071530] font-bold">${result.limit.toLocaleString()}</strong>. You will retain 100% of your Social Security checks.
+                    Your projected income is safely under the regulatory limit of <strong className="font-mono text-[#071530] font-bold">${result.limit.toLocaleString()}</strong>. You will retain {safePercentage}% of your Social Security checks.
                   </p>
                 </div>
               )}
@@ -228,90 +258,82 @@ export default function EarningsTestCalculator() {
 
         </div>
 
-        {/* Content & Rules Guide Section */}
         <article className="prose prose-slate max-w-none bg-white border border-slate-200/60 p-6 sm:p-10 rounded-3xl shadow-sm text-left mt-12">
           <div className="flex items-center gap-2 mb-4">
             <BookOpen className="text-amber-500" size={24} />
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Rules & Strategy Guide</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">Calculator details</span>
           </div>
-
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#071530] mb-5">
-            Understanding the Social Security Earnings Test: Working While Claiming Early
-          </h2>
-
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-            Can you work and collect Social Security retirement benefits at the same time? <strong>Yes, absolutely.</strong> However, if you claim your benefits early (prior to reaching your statutory Full Retirement Age) and continue to earn wages, your benefits may be temporarily reduced under the Social Security Administration&apos;s <strong>Retirement Earnings Test (RET)</strong>. 
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#071530] mb-5">How the Social Security retirement earnings test works</h2>
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+            The retirement earnings test estimates how much of a retirement benefit may be withheld when someone receives benefits and has earnings before full retirement age (FRA). It does not prevent you from working or receiving benefits. The result depends on annual earned income and whether you are below FRA for the full year or reach FRA during the year. The limits below are read directly from the SSA data used by this calculator.
           </p>
-
-          <h3 className="text-xl font-bold text-[#071530] mb-3">Statutory Earnings Limits and Formulas</h3>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            The retirement earnings test is governed by strict financial thresholds adjusted annually for national wage indexing. Our calculator processes your income against the following federal brackets:
-          </p>
-
           <div className="overflow-x-auto mb-6 rounded-xl border border-slate-200">
             <table className="w-full border-collapse text-sm">
               <thead className="bg-slate-50">
                 <tr>
-                  <th className="border-b border-slate-200 px-4 py-3 text-left font-bold text-slate-700">Your Age Bracket</th>
-                  <th className="border-b border-slate-200 px-4 py-3 text-left font-bold text-slate-700">Annual Earnings Limit</th>
-                  <th className="border-b border-slate-200 px-4 py-3 text-left font-bold text-slate-700">The Withholding Penalty Rate</th>
+                  <th className="border-b border-slate-200 px-4 py-3 text-left font-bold text-slate-700">Year</th>
+                  <th className="border-b border-slate-200 px-4 py-3 text-left font-bold text-slate-700">Circumstance</th>
+                  <th className="border-b border-slate-200 px-4 py-3 text-left font-bold text-slate-700">Annual earnings limit</th>
+                  <th className="border-b border-slate-200 px-4 py-3 text-left font-bold text-slate-700">Withholding estimate</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                <tr className="hover:bg-slate-50/50">
-                  <td className="px-4 py-3 font-medium text-slate-600"><strong>Under Full Retirement Age (All Year)</strong></td>
-                  <td className="px-4 py-3 text-slate-600 font-semibold font-mono">$24,480</td>
-                  <td className="px-4 py-3 text-slate-600">
-                    <strong>$1 withheld</strong> for every <strong>$2</strong> earned over the limit.
-                  </td>
-                </tr>
-                <tr className="hover:bg-slate-50/50">
-                  <td className="px-4 py-3 font-medium text-slate-600"><strong>Reaching Full Retirement Age (This Year)</strong></td>
-                  <td className="px-4 py-3 text-slate-600 font-semibold font-mono">$65,160</td>
-                  <td className="px-4 py-3 text-slate-600">
-                    <strong>$1 withheld</strong> for every <strong>$3</strong> earned over the limit.
-                  </td>
-                </tr>
-                <tr className="bg-emerald-50/20 hover:bg-emerald-50/40">
-                  <td className="px-4 py-3 font-medium text-slate-600"><strong>At Full Retirement Age or Older</strong></td>
-                  <td className="px-4 py-3 text-emerald-600 font-bold">No Limit</td>
-                  <td className="px-4 py-3 text-emerald-600 font-medium">
-                    No money is withheld, regardless of earnings.
-                  </td>
-                </tr>
+                {EARNINGS_TEST_ROWS.map((row) => (
+                  <tr key={`${row.year}-${row.circumstance}`} className="hover:bg-slate-50/50">
+                    <td className="px-4 py-3 font-medium text-slate-600">{row.year}</td>
+                    <td className="px-4 py-3 font-medium text-slate-600">{row.circumstance}</td>
+                    <td className="px-4 py-3 font-semibold font-mono text-slate-600">${row.limit.toLocaleString()}</td>
+                    <td className="px-4 py-3 text-slate-600">${row.withholdingAmount} withheld per ${row.ratio} above the limit</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-
-          <h3 className="text-xl font-bold text-[#071530] mb-3">Is This Withheld Money Lost Forever?</h3>
+          <h3 className="text-xl font-bold text-[#071530] mb-3">Worked example from the calculator code</h3>
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+            In an illustrative {SSA_2026.year} scenario, annual covered earnings of ${EARNINGS_TEST_EXAMPLE.annualEarnings.toLocaleString()} are compared with the under-FRA limit. The calculation finds ${earningsExample.excess.toLocaleString()} above the limit and estimates ${earningsExample.withheld.toLocaleString()} withheld using the rule that withholds $${SSA_2026.earningsTest.withholdingAmount} for each $${SSA_2026.earningsTest.beforeFRAWithholdingRatio} earned above the limit. These results are computed by the same function as the calculator; they are not manually supplied examples.
+          </p>
+          <h3 className="text-xl font-bold text-[#071530] mb-3">Inputs, assumptions, and limits</h3>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            A common misconception is that the retirement earnings test acts as a permanent penalty tax. <strong>It does not.</strong> 
+            Enter expected annual wages or net self-employment income, then choose the FRA circumstance that matches the calendar year. The earnings test generally counts wages and net earnings from self-employment, not pensions, investments, or other unearned income. This tool applies one annual limit to the total you enter; it does not prorate by month, determine which individual checks SSA will withhold, or calculate your final benefit after SSA reviews your record.
           </p>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            Any benefits withheld while you are working are not lost. Instead, once you reach your <strong>Full Retirement Age (FRA)</strong>, the Social Security Administration recalculates your Primary Insurance Amount (PIA) upward to credit you for the months benefits were withheld. 
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+            The estimated withholding is not a permanent tax or a calculation of your lifetime benefit. SSA can adjust a retirement benefit after FRA to account for months withheld under the test. Once you reach FRA, the earnings test no longer reduces benefits because of earnings. For your exact FRA, use the <Link href="/calculators/retirement-age" className="text-amber-600 font-semibold underline hover:text-amber-800">retirement age calculator</Link>, and confirm any decision with your Social Security record.
           </p>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            To figure out your exact FRA milestone, you can quickly run your birth year through our <Link href="/calculators/retirement-age" className="text-amber-600 font-semibold underline hover:text-amber-800">Full Retirement Age Calculator</Link>, which details how claiming at different ages changes your lifetime baseline.
-          </p>
-
-          <h3 className="text-xl font-bold text-[#071530] mb-3">Strategic Considerations</h3>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            If your earnings push you well above the limits, it may make sense to delay filing altogether rather than going through the hassle of the earnings test, especially given the steep reduction rates. To compare how different claiming ages fundamentally change your baseline income, refer to our <Link href="/blog/social-security-age-62-vs-67-vs-70" className="text-amber-600 font-semibold underline hover:text-amber-800">Social Security at 62 vs. 67 vs. 70 Analysis</Link> or run your calculations inside the <Link href="/calculators/break-even" className="text-amber-600 font-semibold underline hover:text-amber-800">Social Security Break-Even Calculator</Link> to check when the larger benefit check starts to pay off.
-          </p>
-
-          <h3 className="text-xl font-bold text-[#071530] mb-3">What Income Counts for the Earnings Test?</h3>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            The retirement earnings test only tracks <strong>&quot;earned income&quot;</strong>. This includes gross wages from an employer (W-2) and net self-employment earnings.
-          </p>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            Crucially, the test <strong>ignores</strong> passive income sources. If you&apos;re concerned about how other income types, like passive investments, are treated, check out our guide on <Link href="/guides/benefit-taxes" className="text-amber-600 font-semibold underline hover:text-amber-800">Social Security Benefit Taxes</Link> to understand your full tax liability.
-          </p>
-          
-          <p className="text-[11px] text-slate-400 mt-6 pt-4 border-t border-slate-100 flex items-center gap-1">
-            Source: <a href="https://www.ssa.gov/benefits/retirement/planner/whileworking.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-600 inline-flex items-center gap-0.5">SSA — How Work Affects Your Benefits <ExternalLink size={10} /></a>
-          </p>
+          <section aria-labelledby="earnings-test-faq" className="mb-6">
+            <h3 id="earnings-test-faq" className="text-xl font-bold text-[#071530] mb-3">Frequently asked questions</h3>
+            <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+              <div><h4 className="font-bold text-slate-900">What earnings count?</h4><p>Wages from employment and net earnings from self-employment count. Pensions, investment income, interest, and other unearned income are not included in this retirement earnings-test estimate.</p></div>
+              <div><h4 className="font-bold text-slate-900">Which limit should I use?</h4><p>Choose the under-FRA option if you remain below FRA for the entire year. Choose the year-of-FRA option if you reach FRA during that calendar year; the higher limit applies to earnings before the FRA month.</p></div>
+              <div><h4 className="font-bold text-slate-900">Are withheld benefits lost?</h4><p>No. SSA may adjust the benefit at FRA to credit months when benefits were withheld. The calculator does not estimate the timing or amount of that later adjustment.</p></div>
+              <div><h4 className="font-bold text-slate-900">Does this estimate show my exact payment schedule?</h4><p>No. It estimates annual withholding from your inputs. SSA determines the actual withholding schedule and benefit amount using your record.</p></div>
+            </div>
+          </section>
+          <p className="text-xs font-semibold text-slate-500">Last reviewed: December 2026</p>
+          <h3 className="mt-3 text-sm font-bold text-[#071530]">Sources</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+            <li><a href={SSA_2026.earningsTestSource} target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-600">SSA {SSA_2026.year} retirement earnings test limits <ExternalLink size={10} className="inline" /></a></li>
+            <li><a href={SSA_2027.earningsTestSource} target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-600">SSA source for {SSA_2027.year} parameters <ExternalLink size={10} className="inline" /></a></li>
+            <li><a href="https://www.ssa.gov/benefits/retirement/planner/whileworking.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-600">SSA: How work affects your benefits <ExternalLink size={10} className="inline" /></a></li>
+          </ul>
         </article>
 
+        <RelatedGuides
+          guides={[
+            {
+              href: "/blog/social-security-earnings-test-limit",
+              label: "Working while receiving Social Security benefits",
+            },
+            {
+              href: "/blog/social-security-early-retirement-penalty-62",
+              label: "The impact of claiming Social Security at 62",
+            },
+            {
+              href: "/blog/social-security-full-retirement-age-2027",
+              label: "Full retirement age by birth year",
+            },
+          ]}
+        />
       </div>
     </div>
   )

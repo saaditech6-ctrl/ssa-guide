@@ -1,5 +1,4 @@
 import { Article } from "@/lib/articles";
-import { getArticleLastModified } from "@/lib/article-date";
 
 const BASE_URL = "https://www.socialsecurityguidecalc.com";
 
@@ -7,14 +6,15 @@ const BASE_URL = "https://www.socialsecurityguidecalc.com";
  * يستخرج تلقائياً الأسئلة والأجوبة المحصورة داخل قسم الـ FAQ فقط
  */
 export function generateFAQSchema(content: string) {
-  // 1. نبحث فقط عن النص بعد عنوان الأسئلة الشائعة لعدم التقاط عناوِين المقال الأخرى
-  const faqSectionMatch = content.match(/<h2[^>]*>.*?(Frequently Asked Questions|FAQ).*?<\/h2>([\s\S]*)/i);
+  const faqSectionMatch = content.match(
+    /<h2\b[^>]*>[\s\S]*?(Frequently Asked Questions|FAQ)[\s\S]*?<\/h2>([\s\S]*)/i,
+  );
   if (!faqSectionMatch) return null;
 
-  const faqContent = faqSectionMatch[2];
+  const faqContent = faqSectionMatch[2].split(/<h2\b/i)[0];
 
-  // 2. استخراج الـ h3 والـ p التالي له مباشرة
-  const faqRegex = /<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g;
+  const faqRegex =
+    /<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/gi;
   const matches = [...faqContent.matchAll(faqRegex)];
 
   if (matches.length === 0) return null;
@@ -24,7 +24,7 @@ export function generateFAQSchema(content: string) {
     const answer = stripHtml(match[2]);
     return {
       "@type": "Question",
-      name: question,
+        name: question,
       acceptedAnswer: {
         "@type": "Answer",
         text: answer,
@@ -52,7 +52,7 @@ export function generateArticleSchema(article: Article, url: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: article.metaTitle || article.title,
+    headline: article.title,
     description: article.metaDescription || article.excerpt,
     inLanguage: "en-US",
     articleSection: article.category,
@@ -60,17 +60,21 @@ export function generateArticleSchema(article: Article, url: string) {
     image: [imageUrl],
     author: {
       "@type": "Person",
-      name: article.author || "Amine Saadi",
+      name: "Amine Saadi",
       url: `${BASE_URL}/about`,
     },
     publisher: {
       "@type": "Organization",
-      name: "Social Security Guide",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Social Security Guide Calc",
       url: BASE_URL,
-      logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.png` },
+      logo: {
+        "@type": "ImageObject",
+        url: `${BASE_URL}/logo.png`,
+      },
     },
     datePublished: article.date,
-    dateModified: getArticleLastModified(article),
+    dateModified: article.lastUpdated,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   }
 }
@@ -78,8 +82,19 @@ export function generateArticleSchema(article: Article, url: string) {
 function stripHtml(html: string): string {
   return html
     .replace(/<[^>]*>/g, "")
-    .replace(/&amp;/g, "&")
     .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#(\d+);/g, (_, decimal: string) =>
+      String.fromCodePoint(Number(decimal)),
+    )
+    .replace(/&#x([\da-f]+);/gi, (_, hexadecimal: string) =>
+      String.fromCodePoint(Number.parseInt(hexadecimal, 16)),
+    )
     .replace(/\s+/g, " ")
     .trim();
 }

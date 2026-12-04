@@ -48,6 +48,8 @@ export function BookShowcase() {
                     alt={book.title}
                     width={64}
                     height={88}
+                    loading="lazy"
+                    sizes="64px"
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>

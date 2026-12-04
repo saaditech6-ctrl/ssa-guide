@@ -5,6 +5,7 @@
  */
 export const SSA_2026 = {
   year: 2026,
+  colaPercent: 2.8,
   piaBendPoints: {
     first: 1286,
     second: 7749,
@@ -13,13 +14,27 @@ export const SSA_2026 = {
   earningsTest: {
     beforeFRA: 24480,
     yearOfFRA: 65160,
+    withholdingAmount: 1,
     beforeFRAWithholdingRatio: 2,
     yearOfFRAWithholdingRatio: 3,
   },
   /** Maximum annual earnings subject to Social Security tax (SSA contribution and benefit base). */
   taxableMaximum: 184500,
+  quarterOfCoverageAmount: 1890,
+  substantialGainfulActivity: {
+    nonBlind: 1690,
+    blind: 2830,
+  },
+  trialWorkPeriodMonthlyAmount: 1210,
+  maximumBenefitAtFullRetirementAge: 4152,
+  supplementalSecurityIncome: {
+    individual: 994,
+    couple: 1491,
+  },
   source: 'https://www.ssa.gov/OACT/COLA/piaformula.html',
   earningsTestSource: 'https://www.ssa.gov/OACT/COLA/rtea.html',
+  sgaAndSsiSource: 'https://www.ssa.gov/news/en/cola/factsheets/2026.html',
+  maximumBenefitSource: 'https://www.ssa.gov/faqs/en/questions/KA-01897.html',
 } as const
 
 export const MEDICARE_2026 = {

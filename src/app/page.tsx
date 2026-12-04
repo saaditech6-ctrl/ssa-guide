@@ -27,7 +27,7 @@ import { HeroEstimator } from "@/components/home/HeroEstimator"
 import { HomeColaBanner } from "@/components/home/HomeColaBanner"
 
 export const metadata: Metadata = buildMetadata({
-  title: "Social Security Guide | Calculator & Benefits Resource 2026",
+  title: "Social Security Guide Calc | Calculator & Benefits Resource 2026",
   description:
     "Estimate your Social Security retirement benefit, compare claiming ages, learn Medicare rules, and explore SSDI, SSI, survivor, and tax guidance for 2026.",
   path: "/",
@@ -79,6 +79,8 @@ const trustPoints = [
 ]
 
 const topicPillars = [
+  { title: "2027 Social Security numbers", text: "Compare official 2027 COLA, earnings limits, taxable maximum, SSI, SGA, PIA bend points, and 2026 values.", href: "/social-security-2027-numbers", icon: Scale },
+  { title: "Full retirement age chart", text: "Check the 2027 full retirement age and benefit percentages by birth year.", href: "/social-security-full-retirement-age-chart", icon: CalendarDays },
   { title: "Retirement planning", text: "Claiming age, FRA, delayed retirement credits, and break-even analysis.", href: "/guides/retirement", icon: Calculator },
   { title: "Retirement income planning", text: "How to balance Social Security, taxes, and household cash flow over retirement.", href: "/retirement-income-planning", icon: TrendingUp },
   { title: "Medicare & health costs", text: "Premiums, IRMAA, enrollment timing, and out-of-pocket planning.", href: "/guides/medicare", icon: HeartPulse },
@@ -196,7 +198,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         {hasHeroPhoto && (
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 lg:block">
-            <Image src="/images/home-hero.webp" alt="" fill priority sizes="50vw" className="object-cover object-center" />
+            <Image src="/images/home-hero.webp" alt="" fill preload sizes="50vw" className="object-cover object-center" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#eef3fb] via-[#eef3fb]/40 to-transparent" />
           </div>
         )}
@@ -324,7 +326,7 @@ export default function HomePage() {
             {guides.map((g) => (
               <Link key={g.href} href={g.href} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <div className="relative aspect-[16/9] bg-slate-100">
-                  <Image src={g.image} alt={g.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                  <Image src={g.image} alt={g.alt} fill loading="lazy" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
                 </div>
                 <div className="p-4">
                   <h3 className="text-base font-semibold leading-snug text-slate-900">{g.title}</h3>
@@ -362,7 +364,7 @@ export default function HomePage() {
               <Link key={article.slug} href={`/blog/${article.slug}`} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <div className="relative aspect-[16/9] bg-slate-100">
                   {article.image && (
-                    <Image src={article.image} alt={article.imageAlt || article.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                    <Image src={article.image} alt={article.imageAlt || article.title} fill loading="lazy" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
                   )}
                 </div>
                 <div className="p-4">
@@ -404,7 +406,7 @@ export default function HomePage() {
 
 
         <p className="text-center text-xs leading-5 text-slate-500">
-          Social Security Guide is an independent educational resource and is not affiliated with the Social Security Administration or any government agency. Estimates are for education only; confirm official figures at{" "}
+          Social Security Guide Calc is an independent educational resource and is not affiliated with the Social Security Administration or any government agency. Estimates are for education only; confirm official figures at{" "}
           <a href="https://www.ssa.gov/" target="_blank" rel="noopener noreferrer" className="underline">SSA.gov</a>.
         </p>
       </div>

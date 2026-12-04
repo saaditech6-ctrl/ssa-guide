@@ -1,13 +1,15 @@
-﻿"use client"
+"use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import Link from "next/link"
 import {
   Calculator,
   ChevronDown,
   FileText,
   Menu,
+  Moon,
   Search,
+  Sun,
   X,
 } from "lucide-react"
 
@@ -29,11 +31,88 @@ type NavItem = {
   href: string
 }
 
+type ThemeSnapshot = {
+  isDarkMode: boolean
+  storageWarning: string
+}
+
 /* =========================================================
    CONSTANTS
 ========================================================= */
 
 const BASE_URL = "https://www.socialsecurityguidecalc.com"
+const THEME_STORAGE_KEY = "ssa-guide-theme"
+const serverThemeSnapshot: ThemeSnapshot = {
+  isDarkMode: false,
+  storageWarning: "",
+}
+let themeSnapshot = serverThemeSnapshot
+let themeInitialized = false
+const themeListeners = new Set<() => void>()
+
+function notifyThemeListeners() {
+  themeListeners.forEach((listener) => listener())
+}
+
+function initializeTheme() {
+  if (themeInitialized) return
+  themeInitialized = true
+
+  try {
+    const isDarkMode = window.localStorage.getItem(THEME_STORAGE_KEY) === "dark"
+    document.documentElement.classList.toggle("dark", isDarkMode)
+    themeSnapshot = { isDarkMode, storageWarning: "" }
+  } catch {
+    themeSnapshot = {
+      isDarkMode: false,
+      storageWarning: "Your browser could not load your saved theme preference.",
+    }
+  }
+}
+
+function subscribeToTheme(listener: () => void) {
+  themeListeners.add(listener)
+  initializeTheme()
+  listener()
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key !== THEME_STORAGE_KEY && event.key !== null) return
+    const isDarkMode = event.newValue === "dark"
+    document.documentElement.classList.toggle("dark", isDarkMode)
+    themeSnapshot = { isDarkMode, storageWarning: "" }
+    notifyThemeListeners()
+  }
+
+  window.addEventListener("storage", handleStorage)
+  return () => {
+    themeListeners.delete(listener)
+    window.removeEventListener("storage", handleStorage)
+  }
+}
+
+function getThemeSnapshot() {
+  return themeSnapshot
+}
+
+function getServerThemeSnapshot() {
+  return serverThemeSnapshot
+}
+
+function toggleTheme() {
+  const isDarkMode = !themeSnapshot.isDarkMode
+  document.documentElement.classList.toggle("dark", isDarkMode)
+
+  let storageWarning = ""
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, isDarkMode ? "dark" : "light")
+  } catch {
+    storageWarning =
+      "Your browser could not save this theme preference. It may not be remembered after you leave."
+  }
+
+  themeSnapshot = { isDarkMode, storageWarning }
+  notifyThemeListeners()
+}
 
 /* =========================================================
    BLOG CATEGORIES
@@ -207,6 +286,12 @@ function Dropdown({
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const { isDarkMode, storageWarning: themeStorageWarning } =
+    useSyncExternalStore(
+      subscribeToTheme,
+      getThemeSnapshot,
+      getServerThemeSnapshot,
+    )
 
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
@@ -342,7 +427,7 @@ export function Header() {
   const navSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Social Security Guide Navigation",
+    name: "Social Security Guide Calc Navigation",
     itemListElement: navigationItems.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -382,6 +467,9 @@ export function Header() {
         className="sticky top-0 z-40 border-b border-[#dadce0] bg-white"
         aria-label="Main navigation"
       >
+        <span className="sr-only" role="status" aria-live="polite">
+          {themeStorageWarning}
+        </span>
         <div className="container-site mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
           {/* =================================================
               LOGO
@@ -396,7 +484,7 @@ export function Header() {
             }}
           >
             <span className="whitespace-nowrap text-base font-semibold tracking-tight text-[#202124] sm:text-lg">
-              Social Security Guide
+              Social Security Guide Calc
             </span>
           </Link>
 
@@ -460,6 +548,16 @@ export function Header() {
           <div className="hidden items-center gap-3 lg:flex">
             <button
               type="button"
+              onClick={toggleTheme}
+              className="rounded-full p-2 text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124]"
+              aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={isDarkMode}
+              title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {isDarkMode ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
+            <button
+              type="button"
               onClick={openSearch}
               className="rounded-full p-2 text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124]"
               aria-label="Search articles"
@@ -481,6 +579,16 @@ export function Header() {
           ================================================= */}
 
           <div className="flex items-center gap-1 lg:hidden">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="rounded-full p-2 text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124]"
+              aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={isDarkMode}
+              title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
             <button
               type="button"
               onClick={openSearch}
@@ -629,7 +737,7 @@ export function Header() {
           className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/60 px-4 pt-16 backdrop-blur-xs sm:pt-20"
           role="dialog"
           aria-modal="true"
-          aria-label="Search Social Security Guide"
+          aria-label="Search Social Security Guide Calc"
           onClick={closeSearch}
         >
           <div

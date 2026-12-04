@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Use official 2026 math to see exactly when delaying benefits starts paying off. High-precision comparison in real dollars. No registration required.",
     url: "https://www.socialsecurityguidecalc.com/calculators/break-even",
-    siteName: "Social Security Guide",
+    siteName: "Social Security Guide Calc",
     locale: "en_US",
     type: "website",
   },
@@ -76,7 +76,7 @@ export default function BreakEvenLayout({
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Social Security Guide",
+      "name": "Social Security Guide Calc",
       "url": "https://www.socialsecurityguidecalc.com/"
     }
   };

@@ -1,4 +1,4 @@
-﻿import { ArrowLeft, BookOpen, ShieldAlert, Sparkles, ChevronRight, FileCheck, Calendar, Clock, UserCheck } from "lucide-react"
+import { ArrowLeft, BookOpen, ShieldAlert, Sparkles, ChevronRight, FileCheck, Calendar, Clock, UserCheck } from "lucide-react"
 import Link from "next/link"
 import type { Metadata } from "next"
 import GuideResearchPanels from "@/components/content/GuideResearchPanels"
@@ -10,7 +10,7 @@ const LAST_REVIEWED = "2026-11-04"
 
 export const metadata: Metadata = {
   title: { absolute: "Social Security Disability (SSDI) Guide 2026" },
-  description: "Complete guide to Social Security Disability Insurance (SSDI) — eligibility requirements, monthly benefit amounts, application timeline, and appeal strategies.",
+  description: "Learn about Social Security Disability Insurance eligibility, benefit amounts, applications, and appeals.",
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/guides/disability",
   },
@@ -175,7 +175,7 @@ export default function DisabilityGuidePage() {
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Social Security Guide & Calculator",
+          "name": "Social Security Guide Calc & Calculator",
           "url": baseUrl
         },
         "datePublished": "2026-01-20",

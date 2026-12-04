@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildMetadata({
   title: "Editorial Standards & Trust",
   description:
-    "Learn how Social Security Guide evaluates sources, explains limitations, and helps readers make informed retirement and Medicare decisions.",
+    "Learn how Social Security Guide Calc evaluates sources, explains limitations, and helps readers make informed retirement and Medicare decisions.",
   path: "/editorial-standards",
 })
 
@@ -19,7 +19,7 @@ const jsonLd = {
     "Information about source quality, independence, transparency, and editorial standards for Social Security benefit information.",
   publisher: {
     "@type": "Organization",
-    name: "Social Security Guide",
+    name: "Social Security Guide Calc",
     url: "https://www.socialsecurityguidecalc.com",
   },
   mainEntity: {
@@ -48,7 +48,7 @@ export default function EditorialStandardsPage() {
 
       <div className="prose-article space-y-6 text-slate-700">
         <p>
-          Social Security Guide publishes educational information and calculators about Social Security,
+          Social Security Guide Calc publishes educational information and calculators about Social Security,
           Medicare, disability, survivor benefits, and retirement planning. Pages and estimates are not
           official benefit determinations or individualized professional advice.
         </p>
@@ -79,7 +79,7 @@ export default function EditorialStandardsPage() {
 
         <h2>Why independence matters</h2>
         <p>
-          Social Security Guide is an independent educational website, not a government agency or a
+          Social Security Guide Calc is an independent educational website, not a government agency or a
           substitute for individualized financial, legal, or tax advice. Where a page includes sources
           or assumptions, readers can use them to identify information to verify with the relevant agency.
         </p>
@@ -107,7 +107,7 @@ export default function EditorialStandardsPage() {
 
         <h2>How to use this site well</h2>
         <p>
-          The best way to use Social Security Guide is as a planning companion: use it to understand your
+          The best way to use Social Security Guide Calc is as a planning companion: use it to understand your
           options, compare scenarios, estimate likely outcomes, and identify the questions you should ask
           before acting. Use official sources for final decisions, especially with account-specific rules,
           disability decisions, or tax filing questions.

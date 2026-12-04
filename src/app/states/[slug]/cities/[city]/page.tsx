@@ -31,14 +31,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const cityInfo = getCityBySlug(slug, city);
 
   if (!state || !cityInfo) {
-    return { title: "City Guide Not Found | Social Security Guide" };
+    return { title: "City Guide Not Found | Social Security Guide Calc" };
   }
 
   const url = `https://www.socialsecurityguidecalc.com/states/${state.slug}/cities/${cityInfo.city}`;
+  const description = `Social Security, Medicare, retirement, and disability planning resources for ${cityInfo.metro}, ${state.name}.`;
 
   return {
     title: `Social Security in ${cityInfo.metro}, ${state.name} | Local Guide`,
-    description: `${cityInfo.description} Learn how local retirement, Medicare, and disability planning works for ${cityInfo.metro}, ${state.name}.`,
+    description,
     robots: { index: false, follow: true },
     alternates: { canonical: url },
   };

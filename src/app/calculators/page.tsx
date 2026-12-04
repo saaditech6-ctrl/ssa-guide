@@ -13,7 +13,7 @@ import {
 export const metadata = buildMetadata({
   title: "Free Social Security Calculators",
   description:
-    "Free educational tools for Social Security retirement estimates, full retirement age, break-even comparisons, Medicare costs, benefit taxes, earnings limits, and office visits.",
+    "Educational tools for Social Security benefits, retirement age, break-even comparisons, Medicare costs, benefit taxes, earnings limits, and office visits.",
   path: "/calculators",
 })
 
@@ -112,7 +112,7 @@ export default function CalculatorsPage() {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Social Security Guide",
+      "name": "Social Security Guide Calc",
       "url": "https://www.socialsecurityguidecalc.com"
     },
     "mainEntity": {

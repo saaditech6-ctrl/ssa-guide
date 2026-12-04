@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { BENEFITS_ESTIMATOR_FAQ } from "@/lib/benefits-estimator"
 
 export const metadata: Metadata = {
   // العنوان المطور: يركز على "الحساب الدقيق" و "عدم الحاجة للتسجيل" لجذب النقرات
   title: { absolute: "2026 Social Security Benefits Estimator" },
   description:
-    "Estimate a Social Security retirement benefit using the 2026 PIA formula and your estimated monthly earnings. Educational estimate; your official benefit depends on your full earnings record.",
+    "Estimate benefits from birth year and earnings, compare claiming ages, and review AIME, PIA, and break-even results.",
   
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/calculators/benefits-estimator",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     description:
       "Estimate your 2026 Social Security retirement benefit using official SSA bend points and your estimated earnings. Results are educational estimates, not an official SSA determination.",
     url: "https://www.socialsecurityguidecalc.com/calculators/benefits-estimator",
-    siteName: "Social Security Guide",
+    siteName: "Social Security Guide Calc",
     locale: "en_US",
     type: "website",
   },
@@ -56,36 +57,53 @@ export default function BenefitsEstimatorLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const baseUrl = "https://www.socialsecurityguidecalc.com"
+  const pageUrl = `${baseUrl}/calculators/benefits-estimator`
+  const description =
+    "Estimate Social Security retirement benefits from birth year and covered earnings, compare claiming ages, and review the assumptions behind the educational result."
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://www.socialsecurityguidecalc.com/calculators/benefits-estimator/#app",
-    "name": "Social Security Benefits Estimator Calculator",
-    "url": "https://www.socialsecurityguidecalc.com/calculators/benefits-estimator",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "@id": "https://www.socialsecurityguidecalc.com/#amine-saadi",
-      "name": "Amine Saadi"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Social Security Guide",
-      "url": "https://www.socialsecurityguidecalc.com/"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${pageUrl}/#app`,
+        "name": "Social Security Benefits Estimator",
+        "description": description,
+        "url": pageUrl,
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}/#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl },
+          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": `${baseUrl}/calculators` },
+          { "@type": "ListItem", "position": 3, "name": "Benefits Estimator", "item": pageUrl }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}/#faq`,
+        "mainEntity": BENEFITS_ESTIMATOR_FAQ.map((entry) => ({
+          "@type": "Question",
+          "name": entry.question,
+          "acceptedAnswer": { "@type": "Answer", "text": entry.answer }
+        }))
+      }
+    ]
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       {children}
     </>

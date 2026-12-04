@@ -1,4 +1,4 @@
-﻿import Link from "next/link"
+import Link from "next/link"
 import { Rss, Shield } from "lucide-react"
 
 interface FooterLink {
@@ -39,6 +39,14 @@ const footerLinks: Record<string, FooterLink[]> = {
   ],
 
   Guides: [
+    {
+      label: "2027 Social Security Numbers",
+      href: "/social-security-2027-numbers",
+    },
+    {
+      label: "2027 Full Retirement Age Chart",
+      href: "/social-security-full-retirement-age-chart",
+    },
     {
       label: "Getting Started",
       href: "/guides/getting-started",
@@ -164,12 +172,12 @@ export function Footer() {
             <Link
               href="/"
               className="inline-flex items-center gap-3 group"
-              aria-label="Social Security Guide Home"
+              aria-label="Social Security Guide Calc Home"
             >
 
               <div>
                 <span className="font-playfair font-bold text-white text-lg block leading-tight">
-                  Social Security Guide
+                  Social Security Guide Calc
                 </span>
               </div>
             </Link>
@@ -268,7 +276,7 @@ export function Footer() {
               <strong className="text-slate-300">
                 Important Disclaimer:
               </strong>{" "}
-              Social Security Guide is an independent educational
+              Social Security Guide Calc is an independent educational
               website and is not affiliated with, endorsed by, authorized by,
               or sponsored by the U.S. Social Security Administration (SSA),
               the Centers for Medicare & Medicaid Services (CMS), or any other
@@ -318,7 +326,7 @@ export function Footer() {
                 />
 
                 <span>
-                  © {currentYear} Social Security Guide.
+                  © {currentYear} Social Security Guide Calc.
                   All rights reserved.
                 </span>
               </div>
