@@ -310,9 +310,9 @@ export default function BenefitsEstimator() {
                   <p>Break-even: FRA vs age 70 — <strong>{formatAge(estimate.breakEvenFra70)}</strong></p>
                   <p>Break-even: age 62 vs 70 — <strong>{formatAge(estimate.breakEven6270)}</strong></p>
                 </div>
-                <Link href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 underline">
+               <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 underline">
                   Check your official record at my Social Security
-                </Link>
+                </a>
               </div>
             ) : (
               <div className="flex h-full min-h-56 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-slate-500">

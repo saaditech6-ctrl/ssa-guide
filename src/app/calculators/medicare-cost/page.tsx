@@ -8,19 +8,21 @@ import { MEDICARE_2026 } from "@/lib/data/2026"
 import { MEDICARE_2027 } from "@/lib/data/2027"
 import { RelatedGuides } from "@/components/RelatedTools"
 
-// 2026 CMS Part B / IRMAA data. Individual filing status is used by this tool.
+type FilingStatus = "individual" | "joint"
+
 const MEDICARE_2026_BRACKETS = MEDICARE_2026.irmmaaBrackets.map((b, index) => ({
   label: index === 0 ? "Standard Bracket" : `Bracket ${index}`,
-  minIncome: index === 0 ? 0 : MEDICARE_2026.irmmaaBrackets[index - 1].maxIndividual,
-  maxIncome: b.maxIndividual,
-  jointMax: b.maxJoint,
+  maxIndividual: b.maxIndividual,
+  maxJoint: b.maxJoint,
   partB: b.partB,
   surcharge: b.surcharge,
   irmaa: b.surcharge > 0,
 }))
 
 export default function MedicareCostPage() {
+  const [filingStatus, setFilingStatus] = useState<FilingStatus>("individual")
   const [income, setIncome] = useState<string>("75,000")
+
   const parsedIncome = useMemo(() => {
     const cleanIncome = income.replace(/,/g, "").trim()
     const inc = Number.parseFloat(cleanIncome)
@@ -31,9 +33,18 @@ export default function MedicareCostPage() {
   const error = parsedIncome === null ? "Please enter a valid annual income amount." : ""
   const result = useMemo(() => {
     const inc = parsedIncome ?? 0
-    const matchedBracket = MEDICARE_2026_BRACKETS.find((b) => inc <= b.maxIncome) || MEDICARE_2026_BRACKETS[MEDICARE_2026_BRACKETS.length - 1]
-    return { partB: matchedBracket.partB, irmaa: matchedBracket.irmaa, incomeValue: inc, bracketLabel: matchedBracket.label, surcharge: matchedBracket.surcharge }
-  }, [parsedIncome])
+    const matchedBracket =
+      MEDICARE_2026_BRACKETS.find((b) =>
+        filingStatus === "joint" ? inc <= b.maxJoint : inc <= b.maxIndividual,
+      ) || MEDICARE_2026_BRACKETS[MEDICARE_2026_BRACKETS.length - 1]
+    return {
+      partB: matchedBracket.partB,
+      irmaa: matchedBracket.irmaa,
+      incomeValue: inc,
+      bracketLabel: matchedBracket.label,
+      surcharge: matchedBracket.surcharge,
+    }
+  }, [parsedIncome, filingStatus])
 
   const formatNumber = (num: number) => {
     return new Intl.NumberFormat("en-US", {
@@ -45,9 +56,9 @@ export default function MedicareCostPage() {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawVal = e.target.value.replace(/[^0-9.]/g, "")
     const parts = rawVal.split(".")
-    
-    if (parts.length > 2) return // Prevent multiple decimals
-    
+
+    if (parts.length > 2) return
+
     if (parts[0]) {
       const formattedInt = Number(parts[0]).toLocaleString("en-US")
       const formattedVal = parts.length > 1 ? `${formattedInt}.${parts[1]}` : formattedInt
@@ -60,10 +71,10 @@ export default function MedicareCostPage() {
   return (
     <div className="bg-slate-50 min-h-screen py-12">
       <div className="container-site max-w-5xl mx-auto px-4">
-        
+
         {/* Navigation Link */}
-        <Link 
-          href="/calculators" 
+        <Link
+          href="/calculators"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors mb-6 group"
         >
           <ArrowLeft size={16} className="transform group-hover:-translate-x-1 transition-transform" /> Back to Calculators
@@ -74,7 +85,7 @@ export default function MedicareCostPage() {
           <div className="absolute right-6 bottom-0 top-0 my-auto h-40 w-40 text-white/5 pointer-events-none hidden md:flex items-center justify-center">
             <HeartPulse size={160} strokeWidth={1} />
           </div>
-          
+
           <div className="relative z-10 max-w-3xl text-left">
             <span className="bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-amber-500/20 inline-block mb-3">
               Premium Healthcare Planning Tool
@@ -95,17 +106,45 @@ export default function MedicareCostPage() {
 
         {/* Calculator Grid */}
         <div className="grid lg:grid-cols-12 gap-8 mb-12 items-start">
-          
+
           {/* Input Panel */}
           <div className="bg-white border border-slate-200/70 p-6 sm:p-8 rounded-3xl shadow-sm lg:col-span-5 flex flex-col gap-6">
             <h2 className="text-xl font-bold text-[#071530] border-b border-slate-100 pb-4 flex items-center gap-2">
-              <DollarSign size={20} className="text-amber-500 bg-amber-500/10 p-0.5 rounded-md" /> 
+              <DollarSign size={20} className="text-amber-500 bg-amber-500/10 p-0.5 rounded-md" />
               Your 2024 Income
             </h2>
 
+            <fieldset>
+              <legend className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Tax Filing Status
+              </legend>
+              <div className="grid grid-cols-2 gap-2">
+                {(
+                  [
+                    { value: "individual", label: "Single / Individual" },
+                    { value: "joint", label: "Married Jointly" },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setFilingStatus(opt.value)}
+                    aria-pressed={filingStatus === opt.value}
+                    className={`rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                      filingStatus === opt.value
+                        ? "border-amber-500 bg-amber-50 text-amber-900"
+                        : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
             <div>
               <label htmlFor="income-input" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
-                Annual Income (Individual)
+                Annual Income ({filingStatus === "joint" ? "Joint MAGI" : "Individual MAGI"})
                 <span className="group relative cursor-pointer text-slate-400 hover:text-slate-600" tabIndex={0} aria-label="MAGI info">
                   <HelpCircle size={14} />
                   <span role="tooltip" className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-52 bg-slate-900 text-white text-[10px] p-2 rounded shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-opacity font-normal normal-case z-30 leading-normal">
@@ -113,17 +152,17 @@ export default function MedicareCostPage() {
                   </span>
                 </span>
               </label>
-              
+
               <div className="relative mt-1 rounded-xl shadow-sm">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 font-medium">
                   $
                 </div>
                 <input
                   id="income-input"
-                  type="text" 
+                  type="text"
                   inputMode="decimal"
                   placeholder="75,000"
-                  value={income} 
+                  value={income}
                   onChange={handleInputChange}
                   onFocus={(e) => e.target.select()}
                   className="w-full bg-slate-50/50 border border-slate-200 rounded-xl pl-9 pr-4 py-3.5 text-base font-semibold text-slate-800 focus:outline-none focus:ring-4 focus:ring-amber-500/10 focus:border-amber-500 transition-all font-mono"
@@ -144,20 +183,20 @@ export default function MedicareCostPage() {
           {/* Results Output Panel */}
           <div className="lg:col-span-7 flex flex-col gap-6 h-full">
             <div className="bg-white border border-slate-200 p-6 sm:p-8 rounded-3xl shadow-sm flex flex-col justify-between h-full min-h-[380px]">
-              
+
               <div className="space-y-6">
-                
+
                 {/* Result Summary */}
                 <div className="text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-100 pb-5">
                   <div className="flex flex-col sm:flex-row items-center gap-4">
-                    <div className={`p-3 rounded-2xl ${result.irmaa ? 'bg-amber-50 text-amber-500' : 'bg-emerald-50 text-emerald-500'}`}>
+                    <div className={`p-3 rounded-2xl ${result.irmaa ? "bg-amber-50 text-amber-500" : "bg-emerald-50 text-emerald-500"}`}>
                       {result.irmaa ? <ShieldAlert size={32} /> : <ShieldCheck size={32} />}
                     </div>
                     <div className="text-center sm:text-left">
                       <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
                         Part B Monthly Premium ({result.bracketLabel})
                       </span>
-                      <div className={`text-4xl font-black font-mono tracking-tight ${result.irmaa ? 'text-amber-600' : 'text-emerald-600'}`}>
+                      <div className={`text-4xl font-black font-mono tracking-tight ${result.irmaa ? "text-amber-600" : "text-emerald-600"}`}>
                         ${formatNumber(result.partB)}
                       </div>
                     </div>
@@ -202,14 +241,14 @@ export default function MedicareCostPage() {
                   {[
                     { label: "Part A (Hospital)", value: "$0 for most people", sub: "Requires 40+ work quarters", isNumeric: false },
                     { label: "Part B Annual Total", value: `$${formatNumber(result.partB * 12)}`, sub: "Calculated for the full year", isNumeric: true },
-                    { label: "Part B Annual Deductible", value: "$283.00", sub: "Required before coverage starts", isNumeric: true },
+                    { label: "Part B Annual Deductible", value: `$${formatNumber(MEDICARE_2026.partBDeductible)}`, sub: "Required before coverage starts", isNumeric: true },
                   ].map((item, i) => (
                     <div key={i} className="flex justify-between items-center bg-slate-50/50 px-4 py-3 rounded-xl border border-slate-100">
                       <div className="text-left">
                         <span className="font-bold text-slate-700 text-xs sm:text-sm block">{item.label}</span>
                         <span className="text-[11px] text-slate-400 block mt-0.5">{item.sub}</span>
                       </div>
-                      <span className={`font-black text-[#071530] ${item.isNumeric ? 'font-mono text-sm sm:text-base' : 'text-xs sm:text-sm'}`}>
+                      <span className={`font-black text-[#071530] ${item.isNumeric ? "font-mono text-sm sm:text-base" : "text-xs sm:text-sm"}`}>
                         {item.value}
                       </span>
                     </div>
@@ -278,7 +317,7 @@ export default function MedicareCostPage() {
           </p>
 
           <div className="bg-[#071530]/5 text-[#071530] font-mono p-4 rounded-xl border border-[#071530]/10 text-xs sm:text-sm mb-6 overflow-x-auto">
-            Total Premium = Base Rate ($202.90) + IRMAA Surcharge Component
+            Total Premium = Base Rate (${formatNumber(MEDICARE_2026.partBStandardPremium)}) + IRMAA Surcharge Component
           </div>
 
           <h3 className="text-xl font-bold text-[#071530] mb-3">Why Does Medicare Look Back 2 Years?</h3>
@@ -291,9 +330,27 @@ export default function MedicareCostPage() {
           </div>
 
           <h3 className="text-xl font-bold text-[#071530] mb-3">How to Ensure Medicare Financial Security</h3>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
             Staying updated with federal healthcare and social security changes is critical. Legislative changes and annual adjustments can shift these brackets unexpectedly. For Social Security cost-of-living adjustments, see our <Link href="/blog/cola-updates" className="text-amber-600 font-semibold underline hover:text-amber-800">COLA updates</Link>.
           </p>
+
+          <section aria-labelledby="medicare-cost-faq" className="mb-6">
+            <h3 id="medicare-cost-faq" className="text-xl font-bold text-[#071530] mb-3">Frequently Asked Questions</h3>
+            <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+              <div>
+                <h4 className="font-bold text-slate-900">Why does Medicare use my 2024 income for 2026 premiums?</h4>
+                <p>SSA uses your most recent verified federal tax return from the IRS, which is generally from two years prior (2024 for 2026 premiums).</p>
+              </div>
+              <div>
+                <h4 className="font-bold text-slate-900">Can I lower my IRMAA surcharge if I retired?</h4>
+                <p>Yes. If you experienced a qualifying life-changing event such as retirement, marriage, divorce, or loss of income, you can file Form SSA-44 to ask SSA to recalculate your Part B and Part D premiums.</p>
+              </div>
+              <div>
+                <h4 className="font-bold text-slate-900">Does everyone pay $0 for Medicare Part A?</h4>
+                <p>Most people pay $0 for Part A if they or their spouse paid Medicare payroll taxes for at least 40 quarters (about 10 years). Those with fewer quarters may pay a monthly Part A premium.</p>
+              </div>
+            </div>
+          </section>
 
           <p className="text-[11px] text-slate-400 mt-6 pt-4 border-t border-slate-100 flex items-center gap-1">
             Source: <a href="https://www.medicare.gov" target="_blank" rel="noopener noreferrer" className="underline hover:text-amber-600 inline-flex items-center gap-0.5">Medicare Official Site — Premium Rules <ExternalLink size={10} /></a>

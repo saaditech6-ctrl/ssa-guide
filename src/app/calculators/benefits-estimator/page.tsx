@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import { RelatedGuides } from "@/components/RelatedTools"
 import { BENEFITS_ESTIMATOR_FAQ, calculateBenefitEstimate } from "@/lib/benefits-estimator"
@@ -8,15 +7,6 @@ import {
 } from "@/lib/data/calculator-examples"
 import { createQuickEarningsRecord } from "@/lib/ssa/aime"
 import BenefitsEstimator from "./BenefitsEstimator"
-
-export const metadata: Metadata = {
-  title: "Social Security Benefits Estimator",
-  description:
-    "Estimate benefits from birth year and earnings, use quick mode for an illustration, and compare claiming ages.",
-  alternates: {
-    canonical: "/calculators/benefits-estimator",
-  },
-}
 
 const exampleEarnings = createQuickEarningsRecord(
   BENEFITS_ESTIMATOR_EXAMPLE.birthYear,
@@ -63,7 +53,7 @@ export default function BenefitsEstimatorPage() {
             </p>
           </section>
           <p className="mb-4 text-sm leading-relaxed text-slate-700">
-            Actual benefits can differ because this estimate does not import your complete earnings record, model future work, forecast COLAs, account for taxes or Medicare premiums, or cover every family-benefit or individual adjustment. Detailed mode only uses the years entered, so review gaps and amounts carefully. For a step-by-step explanation of the formula and its parts, read <Link href="/blog/how-social-security-benefits-are-calculated" className="font-semibold text-[#0b7357] underline underline-offset-2">how Social Security benefits are calculated</Link>. For an official record and personalized estimate, sign in to <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0b7357] underline underline-offset-2">my Social Security</a>.
+            Actual benefits can differ because this estimate does not import your complete earnings record, model future work, forecast COLAs, account for taxes or Medicare premiums, or cover every family-benefit or individual adjustment. To see how federal taxes may affect your net check, use our <Link href="/calculators/tax-calculator" className="font-semibold text-[#0b7357] underline underline-offset-2">Social Security tax calculator</Link>, or compare lifetime payouts with the <Link href="/calculators/break-even" className="font-semibold text-[#0b7357] underline underline-offset-2">break-even calculator</Link>. For a step-by-step explanation of the formula and its parts, read <Link href="/blog/how-social-security-benefits-are-calculated" className="font-semibold text-[#0b7357] underline underline-offset-2">how Social Security benefits are calculated</Link>. For an official record and personalized estimate, sign in to <a href="https://www.ssa.gov/myaccount/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0b7357] underline underline-offset-2">my Social Security</a>.
           </p>
           <p className="mb-2 text-xs font-semibold text-slate-600">Last reviewed: December 2026</p>
           <h3 className="mb-2 text-sm font-bold text-[#071530]">Sources</h3>

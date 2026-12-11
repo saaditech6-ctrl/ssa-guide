@@ -1,5 +1,6 @@
 import {
-  IRS_SOCIAL_SECURITY_TAX_THRESHOLDS,
+  SOCIAL_SECURITY_TAX_DATA,
+  type SocialSecurityTaxYear,
 } from "./data/social-security-tax"
 
 export type TaxFilingStatus = "single" | "marriedJoint"
@@ -8,11 +9,13 @@ export function calculateTaxableSocialSecurity(
   annualBenefits: number,
   adjustedGrossIncomeAndTaxExemptInterest: number,
   filingStatus: TaxFilingStatus,
+  taxYear: SocialSecurityTaxYear,
 ) {
-  const thresholds = IRS_SOCIAL_SECURITY_TAX_THRESHOLDS[filingStatus]
+  const parameters = SOCIAL_SECURITY_TAX_DATA[taxYear]
+  const thresholds = parameters[filingStatus]
   const combinedIncome =
     adjustedGrossIncomeAndTaxExemptInterest +
-    annualBenefits * IRS_SOCIAL_SECURITY_TAX_THRESHOLDS.combinedIncomeBenefitRate
+    annualBenefits * parameters.combinedIncomeBenefitRate
 
   let taxableBenefits = 0
   if (combinedIncome > thresholds.upper) {

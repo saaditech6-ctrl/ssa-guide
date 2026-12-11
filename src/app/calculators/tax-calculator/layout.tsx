@@ -1,10 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  // العنوان المطور: يركز على "حساب المبلغ" وعام 2026 لجذب النقرات
-  title: { absolute: "2026 Social Security Tax Calculator" },
+  title: { absolute: "Social Security Tax Calculator 2026–2027" },
   description:
-    "Estimate how much of your Social Security benefits may be taxable using the IRS combined-income method.",
+    "Estimate how much of your Social Security benefits may be taxable in 2026 or 2027. Enter your benefits, income, and filing status.",
   
   // تحديث الرابط ليكون مطلقاً (Absolute) ومتوافقاً مع بنية الموقع الرسمية
   alternates: {

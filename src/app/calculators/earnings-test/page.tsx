@@ -38,10 +38,13 @@ const earningsExample = calculateEarningsTest(
 
 export default function EarningsTestCalculator() {
   // Input states
+  const [selectedYear, setSelectedYear] = useState<2026 | 2027>(2027)
   const [annualEarnings, setAnnualEarnings] = useState<string>(
     String(EARNINGS_TEST_EXAMPLE.annualEarnings),
   )
   const [reachedFraThisYear, setReachedFraThisYear] = useState<boolean>(false)
+
+  const activeParams = selectedYear === 2027 ? SSA_2027 : SSA_2026
 
   // Calculated results
   const result = useMemo(() => {
@@ -49,19 +52,19 @@ export default function EarningsTestCalculator() {
     return calculateEarningsTest(
       earnings,
       reachedFraThisYear,
-      SSA_2026.earningsTest,
+      activeParams.earningsTest,
     )
-  }, [annualEarnings, reachedFraThisYear])
+  }, [annualEarnings, reachedFraThisYear, activeParams])
 
   const safePercentage = Math.max(0, Math.round((100 - result.percentageWithheld) * 10) / 10)
 
   return (
     <div className="bg-slate-50 min-h-screen py-12">
       <div className="container-site max-w-5xl mx-auto px-4">
-        
+
         {/* Navigation Link */}
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors mb-6 group"
         >
           <ArrowLeft size={16} className="transform group-hover:-translate-x-1 transition-transform" /> Back to Dashboard
@@ -81,7 +84,7 @@ export default function EarningsTestCalculator() {
           <div className="absolute right-6 bottom-0 top-0 my-auto h-40 w-40 text-white/5 pointer-events-none hidden md:flex items-center justify-center">
             <TrendingUp size={160} strokeWidth={1} />
           </div>
-          
+
           <div className="relative z-10 max-w-3xl text-left">
             <span className="bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-amber-500/20 inline-block mb-3">
               Premium Financial Tool
@@ -90,7 +93,7 @@ export default function EarningsTestCalculator() {
               Social Security Earnings Test Calculator
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Estimate how covered wages and net self-employment income may affect retirement benefits before full retirement age. The calculator uses the published 2026 limits.
+              Estimate how covered wages and net self-employment income may affect retirement benefits before full retirement age using the official 2026 and 2027 SSA limits.
             </p>
           </div>
         </div>
@@ -99,13 +102,37 @@ export default function EarningsTestCalculator() {
 
         {/* Calculator Grid */}
         <div className="grid lg:grid-cols-12 gap-8 mb-12 items-start">
-          
+
           {/* User Input Section */}
           <div className="bg-white border border-slate-200/70 p-6 sm:p-8 rounded-3xl shadow-sm lg:col-span-5 flex flex-col gap-6">
             <h2 className="text-xl font-bold text-[#071530] border-b border-slate-100 pb-4 flex items-center gap-2">
-              <DollarSign size={20} className="text-amber-500 bg-amber-500/10 p-0.5 rounded-md" /> 
+              <DollarSign size={20} className="text-amber-500 bg-amber-500/10 p-0.5 rounded-md" />
               1. Your Financial Input
             </h2>
+
+            {/* Year Selector */}
+            <fieldset>
+              <legend className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Select SSA Limit Year
+              </legend>
+              <div className="grid grid-cols-2 gap-2">
+                {([2026, 2027] as const).map((yr) => (
+                  <button
+                    key={yr}
+                    type="button"
+                    onClick={() => setSelectedYear(yr)}
+                    aria-pressed={selectedYear === yr}
+                    className={`rounded-xl border px-3 py-2.5 text-sm font-bold transition-colors cursor-pointer ${
+                      selectedYear === yr
+                        ? "border-amber-500 bg-amber-50 text-amber-900"
+                        : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    {yr} Limits
+                  </button>
+                ))}
+              </div>
+            </fieldset>
 
             {/* Annual Income Input */}
             <div>
@@ -122,9 +149,9 @@ export default function EarningsTestCalculator() {
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 font-medium">
                   $
                 </div>
-                <input 
+                <input
                   id="wages-input"
-                  type="number" 
+                  type="number"
                   min="0"
                   value={annualEarnings}
                   onChange={e => setAnnualEarnings(e.target.value)}
@@ -143,32 +170,32 @@ export default function EarningsTestCalculator() {
               </label>
               <div className="space-y-3">
                 <label htmlFor="fra-under" className="flex items-start gap-3 p-3.5 border border-slate-100 rounded-xl bg-slate-50/30 hover:bg-slate-50 cursor-pointer transition-colors group">
-                  <input 
+                  <input
                     id="fra-under"
-                    type="radio" 
+                    type="radio"
                     name="fraStatusGroup"
-                    checked={!reachedFraThisYear} 
+                    checked={!reachedFraThisYear}
                     onChange={() => setReachedFraThisYear(false)}
                     className="accent-[#071530] mt-0.5 h-4 w-4"
                   />
                   <div>
                     <span className="block text-sm font-semibold text-slate-800 group-hover:text-[#071530]">Under FRA All Year</span>
-                    <span className="block text-xs text-slate-400 mt-0.5">Subject to the ${SSA_2026.earningsTest.beforeFRA.toLocaleString()} annual limit.</span>
+                    <span className="block text-xs text-slate-400 mt-0.5">Subject to the ${activeParams.earningsTest.beforeFRA.toLocaleString()} annual limit ({selectedYear}).</span>
                   </div>
                 </label>
-                
+
                 <label htmlFor="fra-reached" className="flex items-start gap-3 p-3.5 border border-slate-100 rounded-xl bg-slate-50/30 hover:bg-slate-50 cursor-pointer transition-colors group">
-                  <input 
+                  <input
                     id="fra-reached"
-                    type="radio" 
+                    type="radio"
                     name="fraStatusGroup"
-                    checked={reachedFraThisYear} 
+                    checked={reachedFraThisYear}
                     onChange={() => setReachedFraThisYear(true)}
                     className="accent-[#071530] mt-0.5 h-4 w-4"
                   />
                   <div>
                     <span className="block text-sm font-semibold text-slate-800 group-hover:text-[#071530]">Reaching FRA This Year</span>
-                    <span className="block text-xs text-slate-400 mt-0.5">Subject to the ${SSA_2026.earningsTest.yearOfFRA.toLocaleString()} annual limit.</span>
+                    <span className="block text-xs text-slate-400 mt-0.5">Subject to the ${activeParams.earningsTest.yearOfFRA.toLocaleString()} annual limit ({selectedYear}).</span>
                   </div>
                 </label>
               </div>
@@ -178,7 +205,7 @@ export default function EarningsTestCalculator() {
           {/* Dynamic Results Card */}
           <div className="lg:col-span-7 flex flex-col gap-6 h-full">
             <div className="bg-white border border-slate-200 p-6 sm:p-8 rounded-3xl shadow-sm flex flex-col justify-between h-full min-h-[420px]">
-              
+
               {result.withheld > 0 ? (
                 <div className="space-y-6">
                   <div className="text-center sm:text-left flex flex-col sm:flex-row items-center gap-4 border-b border-slate-100 pb-5">
@@ -187,7 +214,7 @@ export default function EarningsTestCalculator() {
                     </div>
                     <div className="text-center sm:text-left">
                       <span className="text-xs font-bold text-rose-500 uppercase tracking-widest block mb-0.5">
-                        Estimated Annual Benefit Withheld
+                        Estimated {selectedYear} Annual Benefit Withheld
                       </span>
                       <div className="text-4xl font-black text-rose-600 font-mono tracking-tight">
                         ${result.withheld.toLocaleString()}
@@ -199,11 +226,11 @@ export default function EarningsTestCalculator() {
                   <div>
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Visualizing Income Breakdown</h3>
                     <div className="h-7 w-full rounded-full bg-slate-100 overflow-hidden flex border border-slate-200/50 p-0.5">
-                      <div 
+                      <div
                         style={{ width: `${Math.max(0, safePercentage)}%` }}
                         className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-l-full transition-all duration-500 shadow-inner"
                       />
-                      <div 
+                      <div
                         style={{ width: `${result.percentageWithheld}%` }}
                         className="h-full bg-gradient-to-r from-rose-500 to-pink-500 rounded-r-full transition-all duration-500 shadow-inner"
                       />
@@ -219,11 +246,11 @@ export default function EarningsTestCalculator() {
                       </div>
                     </div>
                   </div>
-                  
+
                   {/* Detailed Numbers */}
                   <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-5">
                     <div className="bg-slate-50/70 p-4 rounded-xl border border-slate-100">
-                      <span className="text-xs text-slate-400 block mb-1">Allowed Limit:</span>
+                      <span className="text-xs text-slate-400 block mb-1">Allowed {selectedYear} Limit:</span>
                       <span className="font-bold text-slate-800 font-mono text-sm sm:text-base">${result.limit.toLocaleString()}</span>
                     </div>
                     <div className="bg-rose-50/30 p-4 rounded-xl border border-rose-100/50">
@@ -243,13 +270,13 @@ export default function EarningsTestCalculator() {
                     🎉
                   </div>
                   <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest block mb-1">
-                    No Payouts Withheld
+                    No Payouts Withheld ({selectedYear})
                   </span>
                   <div className="text-3xl font-black text-[#071530] tracking-tight mb-3">
                     Statutory Safe Zone
                   </div>
                   <p className="text-sm text-slate-500 leading-relaxed max-w-sm px-2">
-                    Your projected income is safely under the regulatory limit of <strong className="font-mono text-[#071530] font-bold">${result.limit.toLocaleString()}</strong>. You will retain {safePercentage}% of your Social Security checks.
+                    Your projected income is safely under the {selectedYear} regulatory limit of <strong className="font-mono text-[#071530] font-bold">${result.limit.toLocaleString()}</strong>. You will retain {safePercentage}% of your Social Security checks.
                   </p>
                 </div>
               )}

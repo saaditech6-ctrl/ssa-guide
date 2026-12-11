@@ -5,7 +5,7 @@ import { faqs } from "./faq"
 import { RelatedGuides } from "@/components/RelatedTools"
 
 // Update only after re-checking the SSA pages linked at the bottom.
-const LAST_REVIEWED = "October 2026"
+const LAST_REVIEWED = "December 2026"
 
 const services: [string, string, string][] = [
   [
@@ -90,7 +90,7 @@ export default function OfficeVisitGuidePage() {
         <section className="space-y-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
             <h2 className="font-playfair text-2xl font-bold text-[#071530]">
-              1. Find your office
+              1. Find your local SSA office by ZIP code
             </h2>
             <p className="mt-3 leading-7 text-slate-700">
               Enter your ZIP code in the{" "}
@@ -226,12 +226,16 @@ export default function OfficeVisitGuidePage() {
         <RelatedGuides
           guides={[
             {
-              href: "/blog/how-to-apply-for-supplemental-security-income",
-              label: "How to apply for Supplemental Security Income",
+              href: "/blog/how-to-get-a-replacement-social-security-card",
+              label: "How to get a replacement Social Security card",
             },
             {
-              href: "/blog/supplemental-security-income",
-              label: "Supplemental Security Income eligibility and resources",
+              href: "/blog/my-social-security-account-complete-guide",
+              label: "Set up my Social Security to skip the office visit",
+            },
+            {
+              href: "/blog/how-to-apply-for-supplemental-security-income",
+              label: "How to apply for Supplemental Security Income",
             },
           ]}
         />

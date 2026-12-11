@@ -1,109 +1,145 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next"
+
+const BASE_URL = "https://www.socialsecurityguidecalc.com"
+const PAGE_URL = `${BASE_URL}/calculators/earnings-test`
+const TITLE = "2026–2027 Social Security Earnings Test Calculator"
+const DESCRIPTION =
+  "Estimate how working before Full Retirement Age affects your Social Security check using official 2026 ($24,480) and 2027 ($25,560) SSA earnings limits."
 
 export const metadata: Metadata = {
-  // العنوان المطور: يركز على "تجنب العقوبات" والحساب الفوري لجذب النقرات
-  title: { absolute: "2026 Social Security Earnings Test Calculator" },
-  description:
-    "Estimate how the 2026 Social Security retirement earnings test may affect benefits if you continue working before Full Retirement Age.",
-  
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   alternates: {
-    canonical: "https://www.socialsecurityguidecalc.com/calculators/earnings-test",
+    canonical: PAGE_URL,
   },
-
-  // إضافة كلمات مفتاحية دقيقة لرفع مستوى الأرشفة
   keywords: [
     "Social Security earnings limit 2026",
+    "Social Security earnings test 2027",
     "working while on Social Security calculator",
     "Social Security retirement earnings test",
-    "benefit withholding calculator",
-    "SSA income limits for seniors",
+    "SSA earnings test calculator",
   ],
-
-  // توحيد الهوية البصرية لوسائل التواصل الاجتماعي لضمان احترافية المشاركة
   openGraph: {
-    title: "2026 Social Security Earnings Test Calculator | Free Tool",
-    description:
-      "Estimate potential benefit withholding under the 2026 Social Security earnings test using official SSA limits.",
-    url: "https://www.socialsecurityguidecalc.com/calculators/earnings-test",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
     siteName: "Social Security Guide Calc",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Social Security Earnings Test Calculator",
+      },
+    ],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Social Security Earnings Test: Calculate Your 2026 Limit",
-    description:
-      "Check the 2026 Social Security earnings-test limits and estimate potential benefit withholding.",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.png"],
   },
-
-  // إعدادات Robots المتقدمة لتعزيز الظهور في نتائج جوجل الغنية
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
-};
+}
+
+const EARNINGS_TEST_FAQ = [
+  {
+    question: "What earnings count?",
+    answer:
+      "Wages from employment and net earnings from self-employment count. Pensions, investment income, interest, and other unearned income are not included in this retirement earnings-test estimate.",
+  },
+  {
+    question: "Which limit should I use?",
+    answer:
+      "Choose the under-FRA option if you remain below FRA for the entire year. Choose the year-of-FRA option if you reach FRA during that calendar year; the higher limit applies to earnings before the FRA month.",
+  },
+  {
+    question: "Are withheld benefits lost?",
+    answer:
+      "No. SSA may adjust the benefit at FRA to credit months when benefits were withheld. The calculator does not estimate the timing or amount of that later adjustment.",
+  },
+  {
+    question: "Does this estimate show my exact payment schedule?",
+    answer:
+      "No. It estimates annual withholding from your inputs. SSA determines the actual withholding schedule and benefit amount using your record.",
+  },
+]
 
 export default function EarningsTestLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
-  const baseUrl = "https://www.socialsecurityguidecalc.com"
-  const pageUrl = `${baseUrl}/calculators/earnings-test`
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebApplication",
-        "@id": `${pageUrl}/#app`,
-        "name": "Social Security Earnings Test Calculator",
-        "description": "Estimate how annual wages or self-employment income may affect Social Security retirement benefits before full retirement age.",
-        "url": pageUrl,
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Web",
-        "offers": {
+        "@id": `${PAGE_URL}/#app`,
+        name: "Social Security Earnings Test Calculator",
+        description: DESCRIPTION,
+        url: PAGE_URL,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Web",
+        offers: {
           "@type": "Offer",
-          "price": 0,
-          "priceCurrency": "USD"
+          price: 0,
+          priceCurrency: "USD",
         },
-        "author": {
+        author: {
           "@type": "Person",
-          "@id": `${baseUrl}/#amine-saadi`,
-          "name": "Amine Saadi"
+          "@id": `${BASE_URL}/#amine-saadi`,
+          name: "Amine Saadi",
         },
-        "publisher": {
+        publisher: {
           "@type": "Organization",
-          "name": "Social Security Guide Calc",
-          "url": `${baseUrl}/`
-        }
+          "@id": `${BASE_URL}/#organization`,
+          name: "Social Security Guide Calc",
+          url: `${BASE_URL}/`,
+        },
       },
       {
         "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl },
-          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": `${baseUrl}/calculators` },
-          { "@type": "ListItem", "position": 3, "name": "Earnings Test", "item": pageUrl }
-        ]
-      }
-    ]
-  };
+        "@id": `${PAGE_URL}/#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+          { "@type": "ListItem", position: 2, name: "Calculators", item: `${BASE_URL}/calculators` },
+          { "@type": "ListItem", position: 3, name: "Earnings Test", item: PAGE_URL },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${PAGE_URL}/#faq`,
+        mainEntity: EARNINGS_TEST_FAQ.map((entry) => ({
+          "@type": "Question",
+          name: entry.question,
+          acceptedAnswer: { "@type": "Answer", text: entry.answer },
+        })),
+      },
+    ],
+  }
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       {children}
     </>
-  );
+  )
 }

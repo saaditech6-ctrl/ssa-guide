@@ -12,18 +12,18 @@ interface ChartDataPoint {
 }
 
 export default function BreakEvenCalculator() {
-  // المدخلات
+  // Inputs
   const [earlyAge, setEarlyAge] = useState<number>(62)
   const [earlyAmount, setEarlyAmount] = useState<string>("1500")
   const [delayedAge, setDelayedAge] = useState<number>(67)
   const [delayedAmount, setDelayedAmount] = useState<string>("2100")
 
-  // النتائج
+  // Results
   const [breakEvenAge, setBreakEvenAge] = useState<number | null>(null)
   const [months, setMonths] = useState<number>(0)
   const [totalAtBreakEven, setTotalAtBreakEven] = useState<number | null>(null)
-  
-  // المصفوفة الديناميكية للرسم البياني
+
+  // Dynamic chart array
   const [chartData, setChartData] = useState<ChartDataPoint[] | null>(null)
 
   const handleCalculate = (e: React.FormEvent) => {
@@ -44,11 +44,10 @@ export default function BreakEvenCalculator() {
 
     setBreakEvenAge(finalAgeYears)
     setMonths(finalAgeMonths)
-    
+
     const totalWages = p1 * (breakEvenTotalMonths - (earlyAge * 12))
     setTotalAtBreakEven(Math.round(totalWages))
 
-    // توليد بيانات المنحنى البياني التراكمي من سن الـ 62 حتى سن 90
     const dataPoints: ChartDataPoint[] = []
     let cumulativeEarly = 0
     let cumulativeDelayed = 0
@@ -73,18 +72,18 @@ export default function BreakEvenCalculator() {
   return (
     <div className="bg-slate-50 min-h-screen py-12">
       <div className="container-site max-w-6xl mx-auto px-4">
-        
-        {/* زر العودة */}
+
+        {/* Back link */}
         <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors mb-6">
           <ArrowLeft size={16} /> Back to Dashboard
         </Link>
 
-        {/* كارت هيدر اللوحة */}
+        {/* Header card */}
         <div className="relative bg-[#071530] text-white p-6 sm:p-8 rounded-2xl shadow-sm mb-8 overflow-hidden">
           <div className="absolute right-4 bottom-0 top-0 my-auto h-32 w-32 text-white/5 pointer-events-none hidden md:flex items-center justify-center">
             <Scale size={128} strokeWidth={1} />
           </div>
-          
+
           <div className="relative z-10 max-w-2xl text-left">
             <span className="text-amber-400 text-xs font-bold uppercase tracking-wider block mb-2">
               Advanced Strategy Tool
@@ -100,18 +99,18 @@ export default function BreakEvenCalculator() {
 
         <WhyTrustCalculator />
 
-        {/* جسم الحاسبة والمخطط البياني */}
+        {/* Calculator and chart */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-12">
-          
-          {/* لوحة تحكم المدخلات */}
+
+          {/* Input controls */}
           <div className="lg:col-span-2 space-y-6">
             <form onSubmit={handleCalculate} className="bg-white border border-slate-200/60 p-6 rounded-2xl shadow-sm flex flex-col gap-5">
               <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
                 <TrendingUp className="text-amber-500" size={18} />
                 <h2 className="font-bold text-sm text-[#071530] uppercase tracking-wider">Adjustment Parameters</h2>
               </div>
-              
-              {/* خيار التقاعد المبكر */}
+
+              {/* Option 1 */}
               <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
                 <h2 className="text-xs font-bold text-rose-600 uppercase tracking-wider mb-3">
                   Option 1: Claim Early
@@ -128,7 +127,7 @@ export default function BreakEvenCalculator() {
                 </div>
               </div>
 
-              {/* خيار التقاعد المتأخر */}
+              {/* Option 2 */}
               <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
                 <h2 className="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-3">
                   Option 2: Delay Claiming
@@ -159,11 +158,11 @@ export default function BreakEvenCalculator() {
             </div>
           </div>
 
-          {/* مساحة المخطط البياني والنتائج */}
+          {/* Chart & results */}
           <div className="lg:col-span-3 flex flex-col">
             {breakEvenAge !== null && chartData ? (
               <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm flex-1 flex flex-col justify-between gap-6">
-                
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 bg-amber-50/60 border border-amber-200/70 rounded-xl text-left">
                     <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider block mb-0.5">Intersection Threshold</span>
@@ -180,30 +179,30 @@ export default function BreakEvenCalculator() {
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={chartData} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-                      <XAxis 
-                        dataKey="age" 
-                        stroke="#64748b" 
-                        fontSize={10} 
-                        tickLine={false} 
+                      <XAxis
+                        dataKey="age"
+                        stroke="#64748b"
+                        fontSize={10}
+                        tickLine={false}
                         label={{ value: "Age Profile", position: "insideBottom", offset: -5, fill: "#64748b" }}
                       />
-                      <YAxis 
-                        stroke="#64748b" 
-                        fontSize={10} 
-                        tickLine={false} 
-                        tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`} 
+                      <YAxis
+                        stroke="#64748b"
+                        fontSize={10}
+                        tickLine={false}
+                        tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
                       />
-                      <Tooltip 
+                      <Tooltip
                         formatter={(value: unknown) => [`$${Number(value).toLocaleString()}`, ""]}
                         labelFormatter={(label) => `Beneficiary Age: ${label}`}
                         contentStyle={{ backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: "12px", fontSize: "11px" }}
                       />
                       <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "10px" }} />
-                      <ReferenceLine 
-                        x={breakEvenAge} 
-                        stroke="#b45309" 
-                        strokeDasharray="4 4" 
-                        label={{ value: "Break-Even Point", fill: "#b45309", fontSize: 10, position: "top" }} 
+                      <ReferenceLine
+                        x={breakEvenAge}
+                        stroke="#b45309"
+                        strokeDasharray="4 4"
+                        label={{ value: "Break-Even Point", fill: "#b45309", fontSize: 10, position: "top" }}
                       />
                       <Line type="monotone" dataKey={`Claim at ${earlyAge} ($)`} stroke="#ef4444" strokeWidth={2} dot={false} activeDot={{ r: 5 }} />
                       <Line type="monotone" dataKey={`Claim at ${delayedAge} ($)`} stroke="#10b981" strokeWidth={2} dot={false} activeDot={{ r: 5 }} />
@@ -244,7 +243,7 @@ export default function BreakEvenCalculator() {
 
         </div>
 
-        {/* قسم المقال والتحليل Math Framework */}
+        {/* Math Framework Article */}
         <article className="prose prose-slate max-w-none bg-white border border-slate-200/60 p-6 sm:p-10 rounded-2xl shadow-sm text-left mt-12">
           <div className="flex items-center gap-2 mb-4">
             <BookOpen className="text-amber-500" size={24} />
@@ -261,33 +260,31 @@ export default function BreakEvenCalculator() {
 
           <h3 className="text-lg font-bold text-[#071530] mb-3">How the Break-Even Algorithm Works</h3>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            Our calculator determines the exact intersection point by solving for the total elapsed months $M$ required for cumulative delayed benefits $C_d(M)$ to surpass cumulative early benefits $C_e(M)$:
+            Our calculator determines the exact intersection point by solving for the total elapsed months <strong>M</strong> required for cumulative delayed benefits <strong>C<sub>d</sub>(M)</strong> to surpass cumulative early benefits <strong>C<sub>e</sub>(M)</strong>:
           </p>
-          
+
           <div className="bg-slate-50 p-5 rounded-xl border border-slate-200/60 text-sm mb-6 space-y-4 font-sans">
             <div>
-              <strong>1. Early Start Advantage ($A_e$):</strong>
-              <p className="text-slate-600 mt-1">Calculates the total payout accumulated before the delayed claiming age begins, where $P_1$ is the early monthly payment and $\Delta A$ is the difference in claiming ages in years:</p>
+              <strong>1. Early Start Advantage (A<sub>e</sub>):</strong>
+              <p className="text-slate-600 mt-1">Calculates the total payout accumulated before the delayed claiming age begins, where <strong>P<sub>1</sub></strong> is the early monthly payment and <strong>ΔA</strong> is the difference in claiming ages in years:</p>
               <div className="bg-white p-2 border border-slate-200 rounded font-mono text-center my-2 text-slate-800">
-                $$A_e = P_1 \times (\Delta A \times 12)$$
-              </div>
-            </div>
-
-<div>
-              <strong>2. Monthly Delta Catch-Up ($\Delta P$):</strong>
-              <p className="text-slate-600 mt-1">The additional amount gained each month by waiting:</p>
-              <div className="bg-white p-2 border border-slate-200 rounded font-mono text-center my-2 text-slate-800">
-                {"$$\\Delta P = P_2 - P_1$$"}
+                A<sub>e</sub> = P<sub>1</sub> × (ΔA × 12)
               </div>
             </div>
 
             <div>
-              <strong>3. Months to Intersection ($M_{"_{catchup}"}$):</strong>
+              <strong>2. Monthly Delta Catch-Up (ΔP):</strong>
+              <p className="text-slate-600 mt-1">The additional amount gained each month by waiting:</p>
+              <div className="bg-white p-2 border border-slate-200 rounded font-mono text-center my-2 text-slate-800">
+                ΔP = P<sub>2</sub> − P<sub>1</sub>
+              </div>
+            </div>
+
+            <div>
+              <strong>3. Months to Intersection (M<sub>catchup</sub>):</strong>
               <p className="text-slate-600 mt-1">Dividing the total head-start amount by the monthly difference determines the exact number of months needed to balance both lifetime totals:</p>
               <div className="bg-white p-2 border border-slate-200 rounded font-mono text-center my-2 text-slate-800">
-                <span>
-                  M<sub>catchup</sub> = A<sub>e</sub> / ΔP
-                </span>
+                M<sub>catchup</sub> = A<sub>e</sub> / ΔP
               </div>
             </div>
           </div>
@@ -296,7 +293,7 @@ export default function BreakEvenCalculator() {
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
             If your computed break-even age is 79 and you live to age 85, you will have pocketed significantly more lifetime wealth by waiting. However, longevity is only one piece of the puzzle. You must also factor in:
           </p>
-          
+
           <ul className="list-disc pl-6 text-slate-600 text-sm mb-6 space-y-2">
             <li><strong>Health and Ancestral Longevity:</strong> If you are in good health and have a family history of long lives, delaying is mathematically favored. For deep strategies based on age brackets, see our comprehensive guide on <Link href="/blog/social-security-age-62-vs-67-vs-70" className="text-amber-600 font-semibold underline hover:text-amber-800">Social Security at 62 vs. 67 vs. 70</Link>.</li>
             <li><strong>Planning Goals:</strong> Understanding whether you need the income immediately or can bridge the gap is vital. We encourage you to plan early using our <Link href="/guides/retirement" className="text-amber-600 font-semibold underline hover:text-amber-800">Complete Retirement Planning Guide</Link>.</li>
@@ -305,7 +302,7 @@ export default function BreakEvenCalculator() {
 
           <h3 className="text-lg font-bold text-[#071530] mb-3">Actuarial Reality and Breakeven Benchmarks</h3>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-            Actuarially, the Social Security Administration designs benefit reductions and delayed credits to be &ldquo;revenue neutral&rdquo; for a person with average life expectancy. Historically, the typical break-even point for most claimants comparing age 62 to Full Retirement Age sits between <strong>77 and 83 years of age</strong>. 
+            Actuarially, the Social Security Administration designs benefit reductions and delayed credits to be &ldquo;revenue neutral&rdquo; for a person with average life expectancy. Historically, the typical break-even point for most claimants comparing age 62 to Full Retirement Age sits between <strong>77 and 83 years of age</strong>.
           </p>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
             If your personal calculation yields a threshold well below your expected lifespan, waiting should be highly prioritized to secure a robust safety net for your late retirement.

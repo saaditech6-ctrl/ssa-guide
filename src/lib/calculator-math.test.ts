@@ -11,23 +11,27 @@ import { createQuickEarningsRecord } from "./ssa/aime"
 import { calculateTaxableSocialSecurity } from "./social-security-tax"
 
 describe("calculator example calculations", () => {
-  it("calculates both taxable-benefit examples with the shared IRS method", () => {
+  it("matches the Social Security example in IRS Publication 915 (2026), page 8, Example 1", () => {
     const [singleExample, jointExample] = SOCIAL_SECURITY_TAX_EXAMPLES
     const single = calculateTaxableSocialSecurity(
       singleExample.annualBenefits,
       singleExample.adjustedGrossIncomeAndTaxExemptInterest,
       singleExample.filingStatus,
+      singleExample.taxYear,
     )
     const joint = calculateTaxableSocialSecurity(
       jointExample.annualBenefits,
       jointExample.adjustedGrossIncomeAndTaxExemptInterest,
       jointExample.filingStatus,
+      jointExample.taxYear,
     )
 
-    expect(single.combinedIncome).toBe(35000)
-    expect(single.taxableBenefits).toBe(5350)
+    expect(single.combinedIncome).toBe(31980)
+    expect(single.taxableBenefits).toBe(2990)
     expect(joint.combinedIncome).toBe(55000)
     expect(joint.taxableBenefits).toBe(15350)
+    expect(singleExample.citation).toContain("page 8")
+    expect(jointExample.citation).toContain("Illustrative")
   })
 
   it("calculates the earnings-test example using the selected SSA limit and ratio", () => {
