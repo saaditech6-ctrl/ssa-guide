@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next"
+import { SITE_BASE_URL } from "@/lib/site-index"
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://www.socialsecurityguidecalc.com"
+  const baseUrl = SITE_BASE_URL.replace(/\/+$/, "")
 
   return {
     rules: [
@@ -17,5 +18,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   }
 }

@@ -1,31 +1,37 @@
 import type { MetadataRoute } from "next"
 import { getIndexablePages, SITE_BASE_URL } from "@/lib/site-index"
 
-const baseUrl = SITE_BASE_URL
+const baseUrl = SITE_BASE_URL.replace(/\/+$/, "")
 
-/** Accepts article dates without substituting a made-up fallback. */
-function toDate(value: string | undefined): Date {
+function parseStrictDate(value: string | undefined, path: string): Date {
   if (!value) {
-    throw new Error("Every indexable article needs a publication or update date for the sitemap.")
+    throw new Error(`Missing lastModified date for indexable route: ${path}`)
   }
 
-  const hasDayPrecision =
-    /^\d{4}-\d{2}-\d{2}$/.test(value) || /^[A-Za-z]+ \d{1,2}, \d{4}$/.test(value)
-  if (!hasDayPrecision) {
-    throw new Error(`Sitemap date must include a calendar day: ${value}`)
+  const trimmed = value.trim()
+  const isIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+  const isUsLongDate = /^[A-Za-z]+ \d{1,2}, \d{4}$/.test(trimmed)
+
+  if (!isIsoDate && !isUsLongDate) {
+    throw new Error(`Invalid date format ("${value}") for route: ${path}`)
   }
 
-  const parsed = new Date(value)
+  const parsed = new Date(trimmed)
   if (Number.isNaN(parsed.getTime())) {
-    throw new Error(`Invalid sitemap date: ${value}`)
+    throw new Error(`Unparseable date ("${value}") for route: ${path}`)
   }
 
   return parsed
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return getIndexablePages().map((page) => ({
-    url: `${baseUrl}${page.path === "/" ? "" : page.path}`,
-    lastModified: toDate(page.lastModified),
-  }))
+  const pages = getIndexablePages()
+
+  return pages.map((page) => {
+    const normalizedPath = page.path === "/" ? "" : page.path.startsWith("/") ? page.path : `/${page.path}`
+    return {
+      url: `${baseUrl}${normalizedPath}`,
+      lastModified: parseStrictDate(page.lastModified, page.path),
+    }
+  })
 }

@@ -1,5 +1,6 @@
 import { COLA_SERIES, firstPaidYear } from "./data/cola-history"
 import { IRS_SOCIAL_SECURITY_TAX_THRESHOLDS } from "./data/social-security-tax"
+import { renderPaymentSchedule2027Table } from "./article-tables"
 
 const colaHistoryRows = COLA_SERIES.map((row) => {
   const benefitsFirstPaid =
@@ -3975,22 +3976,30 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
   },
 
   {
-    slug: "social-security-spousal-benefits-complete-rules-chart",
-    title: "Social Security Spousal Benefits: 2027 Rules, Ages & Chart",
-    metaTitle: "Social Security Spousal Benefits: Rules & Chart",
-    metaDescription: "Learn Social Security spousal benefits, payout percentages by age from 32.5% to 50%, divorced spouse rules, and why waiting past 67 adds nothing.",
-    excerpt: "Learn how Social Security spousal benefits work, the exact payout percentage by age (32.5% to 50%), divorced spouse rules, and why waiting past 67 won't pay more.",
-    category: "Spousal Benefits",
-    author: "Amine Saadi",
-    date: "2026-11-18",
-    lastUpdated: "2026-11-18",
-    readTime: "7 min read",
-    image: "/images/social-security-spousal-benefits-complete-rules-chart.webp",
-    imageAlt: "Guide to Social Security spousal benefits rules and claiming ages",
-    primaryKeyword: "what is social security spousal benefit",
-    secondaryKeywords: ["spousal benefit percentage by age", "social security spousal benefits rules", "delayed retirement credits spousal benefit", "divorced spouse social security rules"],
-    searchIntent: "Find Social Security spousal benefit eligibility, payout percentages, and divorced-spouse rules.",
-    content: `<p><strong>A Social Security spousal benefit allows a lower-earning or non-working spouse to receive up to 50% of the higher-earning spouse's Full Retirement Age benefit—even if they never paid into Social Security themselves.</strong> For millions of married and divorced couples, coordinating when each partner files is the difference between leaving tens of thousands of dollars on the table and maximizing household retirement income.</p>
+  slug: "social-security-spousal-benefits-complete-rules-chart",
+  title: "Social Security Spousal Benefits: 2027 Rules, Ages & Chart",
+  metaTitle: "Social Security Spousal Benefits: 2027 Rules, Ages & Chart",
+  metaDescription:
+    "Learn Social Security spousal benefits, payout percentages by age from 32.5% to 50%, divorced spouse rules, and why waiting past 67 adds nothing.",
+  excerpt:
+    "Learn how Social Security spousal benefits work, the exact payout percentage by age (32.5% to 50%), divorced spouse rules, and why waiting past 67 won't pay more.",
+  category: "Spousal Benefits",
+  author: "Amine Saadi",
+  date: "2026-11-18",
+  lastUpdated: "2026-12-11",
+  readTime: "7 min read",
+  image: "/images/social-security-spousal-benefits-complete-rules-chart.webp",
+  imageAlt: "Guide to Social Security spousal benefits rules and claiming ages",
+  primaryKeyword: "what is social security spousal benefit",
+  secondaryKeywords: [
+    "spousal benefit percentage by age",
+    "social security spousal benefits rules",
+    "delayed retirement credits spousal benefit",
+    "divorced spouse social security rules",
+  ],
+  searchIntent:
+    "Find Social Security spousal benefit eligibility, payout percentages, and divorced-spouse rules.",
+  content: `<p><strong>A Social Security spousal benefit allows a lower-earning or non-working spouse to receive up to 50% of the higher-earning spouse's Full Retirement Age benefit—even if they never paid into Social Security themselves.</strong> For millions of married and divorced couples, coordinating when each partner files is the difference between leaving tens of thousands of dollars on the table and maximizing household retirement income.</p>
 
 <p>Review our <a href="/guides/spousal-benefits">spousal and divorced benefits guide</a>, or use the rules and age-reduction chart below to plan your claim.</p>
 
@@ -4003,7 +4012,7 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 </ol>
 
 <h2>Spousal Benefit Percentage by Age (For 1960+ Birth Cohort)</h2>
-<p>Just like your own retirement benefit, claiming a spousal benefit before your Full Retirement Age (age 67 for anyone born in 1960 or later) results in a <strong>permanent reduction</strong>. However, the reduction formula is steeper for spousal benefits: <strong>25/36 of 1%</strong> per month for the first 36 months, and <strong>5/12 of 1%</strong> for each month beyond 36.</p>
+<p>Just like your own retirement benefit, claiming a spousal benefit before your Full Retirement Age (age 67 for anyone born in 1960 or later) results in a <strong>permanent reduction</strong>. For spousal benefits, the 50% maximum spousal amount is reduced by <strong>25/36 of 1%</strong> per month for the first 36 months and <strong>5/12 of 1%</strong> per month beyond 36 months (a total 35% reduction at age 62, bringing the spousal share from 50% to 32.5% of the worker's PIA).</p>
 
 <table>
 <thead><tr><th>Age You Claim Spousal Benefit</th><th>Months Before FRA (Age 67)</th><th>Percentage of Spouse's Full Benefit (PIA)</th><th>Monthly Payout (If Spouse's PIA = $3,000)</th></tr></thead>
@@ -4038,10 +4047,108 @@ metaDescription: "Spouses can claim up to 50% of a partner's benefit at FRA. Lea
 
 <h2>Frequently Asked Questions</h2>
 <h3>What happens to my spousal benefit if my spouse passes away?</h3>
-<p>Your spousal benefit automatically converts into a <strong>Survivor Benefit</strong> (see our <a href="/blog/social-security-survivor-benefits-guide">Survivor Benefits Guide</a>). Instead of being capped at 50% of your spouse's age-67 PIA, a survivor benefit jumps to <strong>100% of what your spouse was receiving (or entitled to receive) at death</strong>—including any Delayed Retirement Credits they earned by waiting until age 70.</p>
+<p>Your spousal benefit can transition into a <strong>Survivor Benefit</strong> (see our <a href="/blog/social-security-survivor-benefits-guide">Survivor Benefits Guide</a>), which can reach up to <strong>100%</strong> of the deceased spouse's benefit amount (including applicable Delayed Retirement Credits, subject to SSA survivor reduction and limit rules).</p>
 
 <h3>Can I collect a spousal benefit if my spouse is receiving SSDI?</h3>
-<p><strong>Yes.</strong> If your spouse receives Social Security Disability Insurance (SSDI), you can claim a spousal benefit at age 62 or older (or at any age if caring for their child under age 16), subject to the Family Maximum Benefit cap.</p>`
+<p><strong>Yes.</strong> If your spouse receives Social Security Disability Insurance (SSDI), you can claim a spousal benefit at age 62 or older (or at any age if caring for their child under age 16), subject to the Family Maximum Benefit cap.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html" target="_blank" rel="noopener noreferrer">SSA — Retirement Age and Benefit Reduction</a></li>
+<li><a href="https://www.ssa.gov/oact/quickcalc/spouse.html" target="_blank" rel="noopener noreferrer">SSA — Benefits for Spouses</a></li>
+</ul>
+<p><strong>Last reviewed:</strong> December 11, 2026.</p>`,
+  relatedTools: [
+    {
+      href: "/calculators/benefits-estimator",
+      label: "Social Security Benefits Estimator",
+      description: "Estimate retirement benefits and compare claiming ages.",
+    },
+    {
+      href: "/calculators/break-even",
+      label: "Break-Even Age Calculator",
+      description: "Compare cumulative benefits across different claiming ages.",
+    },
+  ],
+},
+
+  {
+  slug: "social-security-payment-schedule-2027",
+  title: "Social Security Payment Schedule 2027: Dates by Birthday",
+  metaTitle: "Social Security Payment Schedule 2027: Dates by Birthday",
+  metaDescription:
+    "When Social Security and SSI are paid in 2027 by birthday, with every month's dates, holiday exceptions and the early payment on December 31, 2026.",
+  excerpt:
+    "Find 2027 Social Security payment dates by birthday, plus payment dates for those paid on the 3rd and SSI recipients, adjusted for weekends and federal holidays.",
+  content: `<div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+<p class="m-0 text-sm leading-6 text-emerald-950"><strong>Quick answer:</strong> Most Social Security retirement payments in 2027 arrive on the second, third, or fourth Wednesday based on your birth date (1–10, 11–20, or 21–31). Some recipients are paid on the 3rd, while SSI is scheduled for the 1st. When a date falls on a weekend or federal holiday, payment moves to the preceding business day; January 2027 SSI is scheduled for December 31, 2026.</p>
+</div>
+<p>This calendar lays out the 2027 payment dates month by month so you can identify your payment group and exact calendar date. Dates shown reflect standard scheduling rules and federal holiday shifts, and show calendar dates rather than benefit amounts.</p>
+
+<h2>Payment dates by birthday</h2>
+<p>For recipients on the Wednesday schedule, your birth day of the month sets your group: birth dates 1–10 use the second Wednesday, birth dates 11–20 use the third Wednesday, and birth dates 21–31 use the fourth Wednesday.</p>
+<p>Select the column matching your birthday range and read across to the month you need. If a payment date falls on a weekend or federal holiday, it shifts to the preceding business day.</p>
+<p>This birthday-based schedule does not apply to everyone. People who began receiving Social Security before May 1997, or who receive both Social Security and SSI, follow the 3rd-of-the-month schedule instead.</p>
+
+<h3>2027 dates in one table</h3>
+<p>Dates are formatted as year-month-day. The Wednesday columns match the birth-date ranges above, while “Payment on the 3rd” and “SSI payment” reflect weekend and federal-holiday adjustments.</p>
+${renderPaymentSchedule2027Table()}
+<p>When a scheduled date falls on a weekend or federal holiday, the payment date can appear in the prior month. For example, the January 2027 SSI payment is dated December 31, 2026—it is the January benefit payment arriving early, not an extra December payment.</p>
+
+<h2>Who is paid on the 3rd</h2>
+<p>People who started receiving Social Security before May 1997, as well as those receiving both Social Security and SSI, use the monthly 3rd schedule, adjusted to the preceding business day when needed.</p>
+<p>Always check the full year and month when a date shifts across year-end or month boundaries, as the payment still belongs to the upcoming benefit month.</p>
+
+<h2>SSI payment dates</h2>
+<p>SSI payments are normally scheduled for the 1st of each month, moving earlier to the preceding business day when the 1st falls on a weekend or federal holiday.</p>
+<p>Because January 1, 2027 is a federal holiday and precedes a weekend, the January 2027 SSI payment is scheduled for December 31, 2026. Keep the benefit month separate from the deposit date when budgeting across year-end.</p>
+<p>For benefit amounts and program details, see <a href="/blog/ssi-payment-amounts-2027" class="font-semibold underline">SSI payment amounts for 2027</a> and our guide to <a href="/blog/supplemental-security-income" class="font-semibold underline">Supplemental Security Income</a>.</p>
+
+<h2>Estimate benefits and check related rules</h2>
+<p>Payment dates show when funds are scheduled, not how much you receive. To estimate a retirement benefit, use the <a href="/calculators/benefits-estimator" class="font-semibold underline">Social Security benefits estimator</a>, and review <a href="/blog/cola-updates" class="font-semibold underline">the 2027 COLA update</a> for annual cost-of-living changes.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which Wednesday do I use for my birthday?</h3>
+<p>Use the second Wednesday for birth dates 1–10, the third Wednesday for 11–20, and the fourth Wednesday for 21–31, unless you are on the 3rd-of-the-month schedule.</p>
+<h3>What if I started benefits before May 1997?</h3>
+<p>You follow the monthly 3rd schedule (adjusted to the preceding business day when a weekend or federal holiday applies), rather than the birthday-based Wednesday schedule.</p>
+<h3>When is SSI paid in January 2027?</h3>
+<p>The January 2027 SSI payment is scheduled for December 31, 2026, and represents your January benefit payment.</p>
+<h3>Why is a date shown in the previous month?</h3>
+<p>When a scheduled payment date lands on a weekend or federal holiday, it moves to the preceding business day, which can place it in the prior calendar month.</p>
+<h3>Does this table tell me how much I will receive?</h3>
+<p>No. It covers payment dates only; use our benefit estimator and SSI resources to check benefit amounts.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.ssa.gov/pubs/calendar.htm" target="_blank" rel="noopener noreferrer" class="underline">SSA — Benefits payment calendar</a></li>
+<li><a href="https://www.ssa.gov/news/en/press/releases/2026-10-14.html" target="_blank" rel="noopener noreferrer" class="underline">SSA — 2027 COLA announcement and early SSI payment date</a></li>
+<li><a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noopener noreferrer" class="underline">OPM — 2027 Federal Holiday Schedule</a></li>
+</ul>
+<p><strong>Last reviewed:</strong> December 11, 2026.</p>`,
+  category: "Retirement Planning",
+  author: "Amine Saadi",
+  date: "2026-12-11",
+  lastUpdated: "2026-12-11",
+  readTime: "6 min read",
+  noindex: true,
+  image: "/images/social-security-payment-schedule-2027.webp",
+  imageAlt: "2027 Social Security and SSI payment schedule by month",
+  primaryKeyword: "social security payment schedule 2027",
+  secondaryKeywords: [
+    "social security payment dates 2027",
+    "when is social security paid",
+    "ssi payment dates 2027",
+    "social security payment by birthday",
+  ],
+  searchIntent: "Find the exact date my Social Security or SSI payment arrives in each month of 2027.",
+  relatedTools: [
+    {
+      href: "/calculators/benefits-estimator",
+      label: "Social Security Benefits Estimator",
+      description: "Estimate a retirement benefit; this tool does not calculate payment dates.",
+    },
+  ],
   },
 ];
 
