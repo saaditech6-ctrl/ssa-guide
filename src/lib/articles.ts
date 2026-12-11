@@ -4131,7 +4131,6 @@ ${renderPaymentSchedule2027Table()}
   date: "2026-12-11",
   lastUpdated: "2026-12-11",
   readTime: "6 min read",
-  noindex: true,
   image: "/images/social-security-payment-schedule-2027.webp",
   imageAlt: "2027 Social Security and SSI payment schedule by month",
   primaryKeyword: "social security payment schedule 2027",
