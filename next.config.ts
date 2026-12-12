@@ -54,6 +54,10 @@ const nextConfig: NextConfig = {
       { source: "/blog/social-security-office-locator", destination: "/calculators/office-locator", statusCode: 301 },
       { source: "/blog/wep-gpo-calculator-for-teachers-pension", destination: "/blog/social-security-fairness-act-wep-gpo-repeal-explained", statusCode: 301 },
       { source: "/blog/social-security-benefit-guide-2026", destination: "/guides/retirement", statusCode: 301 },
+      { source: "/blog/social-security-spousal-benefits-rules", destination: "/blog/social-security-spousal-benefits-complete-rules-chart", statusCode: 301 },
+      { source: "/blog/social-security-spousal-and-divorced-benefits-maximizing-payouts-2026", destination: "/blog/social-security-spousal-benefits-complete-rules-chart", statusCode: 301 },
+      { source: "/blog/2027-social-security-full-retirement-age-chart", destination: "/blog/social-security-full-retirement-age-2027", statusCode: 301 },
+      { source: "/blog/prepare-social-security-benefits", destination: "/guides/getting-started", statusCode: 301 },
     ];
   },
 };

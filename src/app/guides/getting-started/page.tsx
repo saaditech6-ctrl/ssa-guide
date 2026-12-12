@@ -2,19 +2,21 @@ import { ArrowLeft, BookOpen, Calculator, ChevronRight, GraduationCap, Calendar,
 import Link from "next/link"
 import type { Metadata } from "next"
 
+const LAST_REVIEWED = "2026-12-12"
+
 export const metadata: Metadata = {
-  title: { absolute: "Social Security Basics: Getting Started Guide 2026" },
-  description: "Learn how Social Security works, who qualifies, how benefits are calculated, and how to apply. Complete beginner guide by Amine Saadi.",
+  title: { absolute: "Social Security Basics: Getting Started Guide (2026–2027)" },
+  description: "Learn how Social Security works, work credit requirements ($1,890 in 2026; $1,970 in 2027), how benefits are calculated, and how to apply.",
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/guides/getting-started",
   },
   openGraph: {
-    title: "Social Security Basics: The Complete Getting Started Guide 2026",
+    title: "Social Security Basics: The Complete Getting Started Guide",
     description: "Understand Social Security credits, PIA calculations, Full Retirement Age (FRA), and application procedures.",
     url: "https://www.socialsecurityguidecalc.com/guides/getting-started",
     type: "article",
     publishedTime: "2026-01-10T00:00:00.000Z",
-    modifiedTime: "2026-06-01T00:00:00.000Z",
+    modifiedTime: `${LAST_REVIEWED}T00:00:00.000Z`,
     authors: ["Amine Saadi"],
   },
 }
@@ -23,39 +25,38 @@ const sections = [
   {
     id: "what-is-social-security",
     title: "What Is Social Security?",
-    content: "Social Security is a federal program created in 1935 that provides financial support to retired workers, disabled individuals, and the families of deceased workers. It is funded by payroll taxes paid by workers and employers throughout their careers. In 2026, over 73 million Americans receive some form of Social Security benefit."
+    content: "Social Security is a federal program created in 1935 that provides financial support to retired workers, disabled individuals, and the families of deceased workers. It is funded by payroll taxes paid by workers and employers throughout their careers. More than 71 million Americans receive monthly Social Security benefits."
   },
   {
     id: "earning-credits",
     title: "How Do You Earn Social Security Credits?",
-    content: "To qualify for Social Security benefits, you need to earn work credits by paying Social Security taxes. In 2026, you earn one credit for every $1,730 in wages or self-employment income, up to a maximum of four credits per year. Most benefit types require 40 credits, which equals about 10 years of work."
+    content: "To qualify for Social Security benefits, you need to earn work credits by paying Social Security taxes. In 2026, you earn one credit for every $1,890 in wages or self-employment income, up to four credits per year ($7,560). In 2027, one credit requires $1,970 in covered earnings ($7,880 for the maximum four credits). Most retirement benefits require 40 credits, equal to about 10 years of work."
   },
   {
     id: "calculating-benefits",
     title: "How Is Your Benefit Calculated?",
-    content: "The SSA calculates your benefit using your highest 35 years of earnings, adjusted for inflation. This produces your Average Indexed Monthly Earnings (AIME). The AIME is then run through a progressive formula using bend points to produce your Primary Insurance Amount (PIA) — the benefit you receive at your Full Retirement Age."
+    content: "The SSA calculates your benefit using your highest 35 years of earnings, adjusted for wage growth. This produces your Average Indexed Monthly Earnings (AIME). The AIME is then run through a progressive formula using bend points to produce your Primary Insurance Amount (PIA) — the benefit you receive at your Full Retirement Age."
   },
   {
     id: "when-to-claim",
     title: "When Can You Start Receiving Benefits?",
-    content: "You can begin receiving retirement benefits as early as age 62, but your benefit will be permanently reduced. Claiming at your Full Retirement Age (66 or 67 depending on birth year) gives you 100% of your PIA. Delaying until age 70 earns Delayed Retirement Credits of 8% per year, giving you up to 32% more per month for life."
+    content: "You can begin receiving retirement benefits as early as age 62, though your monthly payment is permanently reduced. Claiming at your Full Retirement Age (66 to 67 depending on birth year; 67 for anyone born in 1960 or later) gives you 100% of your PIA. Delaying past full retirement age earns Delayed Retirement Credits of 8% per year up to age 70 — giving people with an FRA of 67 up to 24% more per month (or up to 32% for earlier birth cohorts with an FRA of 66)."
   },
   {
     id: "how-to-apply",
     title: "How to Apply for Social Security",
-    content: "You can apply online at SSA.gov, by calling 1-800-772-1213, or by visiting your local SSA office. The SSA recommends applying three months before you want benefits to start. You will need your Social Security number, birth certificate, W-2 forms or self-employment tax returns, and bank account information for direct deposit."
+    content: "You can apply online at SSA.gov, by calling 1-800-772-1213, or by visiting your local SSA office by appointment. The SSA recommends applying up to four months before you want benefits to start. You will need your Social Security number, proof of age, W-2 forms or self-employment tax returns, and bank account information for direct deposit."
   },
   {
     id: "key-takeaways",
     title: "Key Takeaways",
-    content: "Social Security is the foundation of retirement income for most Americans. Understanding your Full Retirement Age, your PIA, and the impact of claiming age is essential to making the most of your benefits. Use our free calculators to estimate your benefit at any age."
+    content: "Social Security is a core pillar of retirement income for most Americans. Understanding your Full Retirement Age, your PIA, and the impact of claiming age is essential to making the most of your benefits. Use our free calculators to estimate your benefit at any claiming age."
   }
 ]
 
 export default function GettingStartedPage() {
   const baseUrl = "https://www.socialsecurityguidecalc.com"
 
-  // Comprehensive Structured Data (Article + FAQPage + BreadcrumbList)
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -66,7 +67,7 @@ export default function GettingStartedPage() {
           "@type": "WebPage",
           "@id": `${baseUrl}/guides/getting-started`
         },
-        "headline": "Social Security Basics: The Complete Getting Started Guide 2026",
+        "headline": "Social Security Basics: The Complete Getting Started Guide",
         "description": "Comprehensive beginner guide explaining Social Security eligibility, credits, PIA formula, and claiming strategies.",
         "author": {
           "@type": "Person",
@@ -75,11 +76,11 @@ export default function GettingStartedPage() {
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Social Security Guide Calc & Calculator",
+          "name": "Social Security Guide Calc",
           "url": baseUrl
         },
         "datePublished": "2026-01-10",
-        "dateModified": "2026-06-01",
+        "dateModified": LAST_REVIEWED,
         "mainEntityOfPage": `${baseUrl}/guides/getting-started`
       },
       {
@@ -88,10 +89,10 @@ export default function GettingStartedPage() {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do you earn Social Security credits in 2026?",
+            "name": "How do you earn Social Security credits in 2026 and 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In 2026, you earn one work credit for every $1,730 in covered earnings, up to a maximum of 4 credits per year ($6,920 total earnings)."
+              "text": "In 2026, you earn one work credit for every $1,890 in covered earnings, up to 4 credits per year ($7,560). In 2027, one credit requires $1,970 in covered earnings ($7,880 for 4 credits)."
             }
           },
           {
@@ -107,7 +108,7 @@ export default function GettingStartedPage() {
             "name": "How does delaying Social Security until age 70 affect benefits?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Delaying benefits past your Full Retirement Age earns Delayed Retirement Credits of 8% per year up to age 70, resulting in up to a 32% permanent increase in monthly payments."
+              "text": "Delaying benefits past your Full Retirement Age earns Delayed Retirement Credits of 8% per year up to age 70 — up to a 24% increase for those born in 1960 or later (FRA 67), and up to 32% for earlier cohorts with an FRA of 66."
             }
           }
         ]
@@ -141,13 +142,11 @@ export default function GettingStartedPage() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Schema Markup for SEO */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero Header Zone */}
       <header className="bg-gradient-to-br from-[#071530] via-[#0b2045] to-[#102e60] py-14 text-white">
         <div className="container-site max-w-5xl mx-auto px-4">
           <Link href="/guides" className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors mb-6 group">
@@ -167,7 +166,7 @@ export default function GettingStartedPage() {
               <UserCheck size={14} className="text-amber-400" /> By Amine Saadi
             </span>
             <span className="flex items-center gap-1">
-              <Calendar size={13} className="text-slate-400" /> Updated June 2026
+              <Calendar size={13} className="text-slate-400" /> Updated December 2026
             </span>
             <span className="flex items-center gap-1">
               <Clock size={13} className="text-slate-400" /> 10 min read
@@ -176,25 +175,19 @@ export default function GettingStartedPage() {
         </div>
       </header>
 
-      {/* Main Content & Responsive Sidebar */}
       <div className="container-site max-w-5xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          
-          {/* Main Article Body */}
           <article className="lg:col-span-2 space-y-6">
             <div className="bg-white border border-slate-200/60 rounded-2xl p-6 sm:p-8 shadow-sm">
-              
-              {/* Educational Highlight Box */}
               <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-8 flex gap-3 items-start">
                 <div className="text-amber-600 mt-0.5 flex-shrink-0">
                   <GraduationCap size={18} />
                 </div>
                 <p className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium m-0">
-                  Welcome to Social Security! This foundational guide breaks down the essential terms, calculation rules, and timelines you need to know to establish your retirement security.
+                  Welcome to Social Security! This foundational guide breaks down the essential terms, 2026–2027 credit thresholds, calculation rules, and timelines you need to know.
                 </p>
               </div>
 
-              {/* Guide Content Sections */}
               <div className="space-y-8">
                 {sections.map((section) => (
                   <section key={section.id} id={section.id} className="space-y-3">
@@ -207,14 +200,10 @@ export default function GettingStartedPage() {
                   </section>
                 ))}
               </div>
-
             </div>
           </article>
 
-          {/* Sticky Sidebar */}
           <aside className="space-y-6 lg:sticky lg:top-24">
-            
-            {/* Free Calculators Widget */}
             <div className="bg-[#071530] text-white rounded-2xl p-5 shadow-sm border border-white/5">
               <h3 className="font-bold text-xs tracking-wider uppercase text-amber-400 flex items-center gap-2 mb-4 font-sans">
                 <Calculator size={15} /> Free Calculators
@@ -225,9 +214,9 @@ export default function GettingStartedPage() {
                   { label: "Retirement Age", href: "/calculators/retirement-age" },
                   { label: "Break-Even Calculator", href: "/calculators/break-even" },
                 ].map((l, i) => (
-                  <Link 
-                    key={i} 
-                    href={l.href} 
+                  <Link
+                    key={i}
+                    href={l.href}
                     className="text-xs sm:text-sm font-semibold text-slate-200 hover:text-amber-400 transition-colors py-3 border-b border-white/5 last:border-none flex justify-between items-center group"
                   >
                     <span>{l.label}</span>
@@ -237,7 +226,6 @@ export default function GettingStartedPage() {
               </div>
             </div>
 
-            {/* Recommended Guides Navigation Widget */}
             <div className="bg-white border border-slate-200/60 rounded-2xl p-5 shadow-sm">
               <h3 className="font-bold text-xs text-[#071530] uppercase tracking-wider flex items-center gap-2 mb-4 font-sans">
                 <BookOpen size={15} className="text-amber-500" /> Recommended Guides
@@ -249,9 +237,9 @@ export default function GettingStartedPage() {
                   { label: "Medicare Guide", href: "/guides/medicare" },
                   { label: "Spousal Benefits", href: "/guides/spousal-benefits" },
                 ].map((l, i) => (
-                  <Link 
-                    key={i} 
-                    href={l.href} 
+                  <Link
+                    key={i}
+                    href={l.href}
                     className="text-xs sm:text-sm text-slate-600 hover:text-amber-600 transition-colors py-2.5 border-b border-slate-100 last:border-none flex items-center justify-between group"
                   >
                     <span className="font-semibold">{l.label}</span>
@@ -260,9 +248,7 @@ export default function GettingStartedPage() {
                 ))}
               </div>
             </div>
-
           </aside>
-
         </div>
       </div>
     </div>

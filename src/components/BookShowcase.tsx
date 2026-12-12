@@ -11,7 +11,7 @@ export function BookShowcase() {
       price: '$12.58',
       format: 'Paperback & Kindle',
       coverUrl: '/images/handbook-cover.webp',
-      amazonUrl: 'https://www.amazon.com/dp/YOUR_ASIN_1',
+      amazonUrl: 'https://www.amazon.com/author/aminesaadi',
     },
     {
       title: 'The Social Security Decision',
@@ -20,7 +20,7 @@ export function BookShowcase() {
       price: '$11.48',
       format: 'Paperback, Hardcover & Kindle',
       coverUrl: '/images/decision-cover.webp',
-      amazonUrl: 'https://www.amazon.com/dp/YOUR_ASIN_2',
+      amazonUrl: 'https://www.amazon.com/author/aminesaadi',
     },
   ]
 
@@ -80,7 +80,7 @@ export function BookShowcase() {
               rel="noopener noreferrer"
               className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 py-2 text-[11px] font-semibold text-slate-100 transition-colors hover:border-amber-500 hover:bg-amber-600 hover:text-white"
             >
-              <span>Buy on Amazon</span>
+              <span>View on Amazon</span>
               <ExternalLink size={12} />
             </a>
           </div>

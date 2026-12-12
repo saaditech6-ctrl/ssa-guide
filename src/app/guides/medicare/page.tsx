@@ -6,17 +6,17 @@ import { MEDICARE_2026 } from "@/lib/data/2026"
 import { MEDICARE_2027 } from "@/lib/data/2027"
 import { benefitAtAge, calcPia } from "@/lib/benefit-math"
 
-const LAST_REVIEWED = "2026-11-03"
+const LAST_REVIEWED = "2026-12-12"
 
 export const metadata: Metadata = {
-  title: { absolute: "Medicare Complete Guide 2026 — Parts A, B, C, D Explained" },
-  description: "Everything you need to know about Medicare in 2026. Parts A, B, C, and D explained in plain English — enrollment windows, costs, and coverage.",
+  title: { absolute: "Medicare Complete Guide (2026–2027) — Parts A, B, C, D" },
+  description: "Everything you need to know about Medicare in 2026 and 2027. Parts A, B, C, and D explained — enrollment windows, official CMS costs ($209.40 Part B in 2027), and coverage.",
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/guides/medicare",
   },
   openGraph: {
-    title: "Medicare Complete Guide 2026: Parts A, B, C, and D Explained",
-    description: "Detailed breakdown of Medicare coverage, deductibles, premiums, and enrollment rules for 2026.",
+    title: "Medicare Complete Guide (2026–2027): Parts A, B, C, and D Explained",
+    description: "Detailed breakdown of Medicare coverage, deductibles, premiums, and enrollment rules for 2026 and 2027.",
     url: "https://www.socialsecurityguidecalc.com/guides/medicare",
     type: "article",
     publishedTime: "2026-01-15T00:00:00.000Z",
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 }
 
 const medicareParts = [
-  { part: "Part A", name: "Hospital Insurance", color: "bg-blue-50/80 border-blue-100", textColor: "text-blue-900", desc: "Inpatient hospital stays, skilled nursing, hospice", cost: "Premium-free for many beneficiaries" },
-  { part: "Part B", name: "Medical Insurance", color: "bg-amber-50/80 border-amber-100", textColor: "text-amber-900", desc: "Doctor visits, outpatient care, preventive services", cost: `$${MEDICARE_2026.partBStandardPremium.toFixed(2)}/month standard premium (${MEDICARE_2026.year})` },
+  { part: "Part A", name: "Hospital Insurance", color: "bg-blue-50/80 border-blue-100", textColor: "text-blue-900", desc: "Inpatient hospital stays, skilled nursing, hospice", cost: "Premium-free for most beneficiaries" },
+  { part: "Part B", name: "Medical Insurance", color: "bg-amber-50/80 border-amber-100", textColor: "text-amber-900", desc: "Doctor visits, outpatient care, preventive services", cost: `$${MEDICARE_2027.partBStandardPremium.toFixed(2)}/mo in 2027 ($${MEDICARE_2026.partBStandardPremium.toFixed(2)} in 2026)` },
   { part: "Part C", name: "Medicare Advantage", color: "bg-emerald-50/80 border-emerald-100", textColor: "text-emerald-900", desc: "All-in-one alternative offered by private insurers", cost: "Varies by plan" },
   { part: "Part D", name: "Drug Coverage", color: "bg-purple-50/80 border-purple-100", textColor: "text-purple-900", desc: "Prescription drug coverage", cost: "Varies by plan" },
 ]
@@ -41,12 +41,12 @@ const sections = [
   {
     id: "medicare-part-a",
     title: "Medicare Part A — Hospital Insurance",
-    content: "Part A helps cover inpatient hospital care, skilled nursing facility care under Medicare's conditions, hospice, and some home health services. Many beneficiaries qualify for premium-free Part A through their own or a spouse's Medicare-covered work history; people who do not may be able to buy coverage. The deductible and cost sharing apply by benefit period, not as one annual deductible. See the table for the published 2026 deductible."
+    content: "Part A helps cover inpatient hospital care, skilled nursing facility care under Medicare's conditions, hospice, and some home health services. Many beneficiaries qualify for premium-free Part A through their own or a spouse's Medicare-covered work history; people who do not may be able to buy coverage. The deductible ($1,736 in 2026; $1,776 in 2027) and cost sharing apply by benefit period, not as one annual deductible."
   },
   {
     id: "medicare-part-b",
     title: "Medicare Part B — Medical Insurance",
-    content: "Part B covers physician services, outpatient care, preventive services, and durable medical equipment, among other services. Most people pay a monthly premium and an annual deductible; higher-income beneficiaries may owe an income-related adjustment. After the deductible, coinsurance and other cost-sharing rules depend on the service. Original Medicare does not cap all out-of-pocket spending, so consider how supplemental coverage or Medicare Advantage changes exposure."
+    content: "Part B covers physician services, outpatient care, preventive services, and durable medical equipment, among other services. Most people pay a monthly premium ($202.90 in 2026; $209.40 in 2027) and an annual deductible ($283 in 2026; $292 in 2027); higher-income beneficiaries may owe an income-related adjustment (IRMAA). Original Medicare does not cap all out-of-pocket spending, so consider how supplemental coverage or Medicare Advantage changes exposure."
   },
   {
     id: "medicare-part-c",
@@ -56,7 +56,7 @@ const sections = [
   {
     id: "medicare-part-d",
     title: "Medicare Part D — Prescription Drug Coverage",
-    content: "Part D prescription coverage is offered through private plans, either as a stand-alone plan with Original Medicare or as part of some Medicare Advantage plans. Formularies, pharmacies, premiums, deductibles, and cost sharing differ. Check each medication and pharmacy in the plan finder. Delaying enrollment without creditable prescription coverage may lead to a late enrollment penalty under program rules."
+    content: "Part D prescription coverage is offered through private plans, either as a stand-alone plan with Original Medicare or as part of some Medicare Advantage plans. Formularies, pharmacies, premiums, deductibles (capped at $615 in 2026 and $700 in 2027), and out-of-pocket caps ($2,100 in 2026; $2,400 in 2027) differ. Check each medication and pharmacy in the plan finder. Delaying enrollment without creditable prescription coverage may lead to a late enrollment penalty under program rules."
   },
   {
     id: "medicare-savings-programs",
@@ -65,8 +65,8 @@ const sections = [
   },
   {
     id: "costs-at-a-glance",
-    title: "2026 Medicare Costs at a Glance",
-    content: "Medicare costs can include premiums, deductibles, coinsurance, copayments, and prescription drug costs. The key published Part A, Part B, and Part D amounts for 2026 appear in the sourced table below. Actual spending depends on plan choice, income-related adjustments, services received, and whether providers accept the coverage."
+    title: "2026 and 2027 Medicare Costs at a Glance",
+    content: "Medicare costs can include premiums, deductibles, coinsurance, copayments, and prescription drug costs. The official CMS Part A, Part B, and Part D amounts for 2026 and 2027 appear in the sourced table below. Actual spending depends on plan choice, income-related adjustments, services received, and whether providers accept the coverage."
   },
   {
     id: "key-takeaways",
@@ -87,8 +87,8 @@ const expandedSections = [
   {
     title: "Understand premiums, deductibles, and income adjustments",
     paragraphs: [
-      "A premium is a recurring payment for coverage; a deductible is an amount paid before specified coverage begins; coinsurance and copayments are cost sharing for covered services. These terms apply differently across Parts A, B, C, and D. The 2026 figures in the table come from the centralized CMS-backed data module, while 2027 Medicare amounts that CMS has not announced are shown as not yet announced.",
-      "The standard Part B premium is not necessarily every beneficiary's premium. Income-related monthly adjustment amounts can raise Part B and Part D costs, generally using tax-return information from a prior year. If income has fallen because of a qualifying life-changing event, SSA has a process for requesting a new determination. Keep tax documents and evidence of the event, and confirm the applicable appeal or request procedure with SSA.",
+      "A premium is a recurring payment for coverage; a deductible is an amount paid before specified coverage begins; coinsurance and copayments are cost sharing for covered services. These terms apply differently across Parts A, B, C, and D. Both the 2026 and 2027 figures in the table come directly from CMS fact sheets.",
+      "The standard Part B premium is not necessarily every beneficiary's premium. Income-related monthly adjustment amounts (IRMAA) can raise Part B and Part D costs, generally using tax-return information from two years prior. If income has fallen because of a qualifying life-changing event, SSA has a process (Form SSA-44) for requesting a new determination. Keep tax documents and evidence of the event, and confirm the applicable request procedure with SSA.",
       "The Part A inpatient deductible applies per benefit period, not per calendar year. That distinction can affect a person with multiple covered inpatient stays separated by a period outside inpatient care. Part B cost sharing is service-dependent. Part D costs depend on the selected plan and the year's drug coverage rules. Do not treat a table of standard amounts as a personalized out-of-pocket estimate."
     ],
   },
@@ -121,7 +121,7 @@ const expandedSections = [
 const assumedPia = calcPia(3000)
 const claimAt65 = benefitAtAge(assumedPia, 65 * 12, 67 * 12)
 const claimAt67 = benefitAtAge(assumedPia, 67 * 12, 67 * 12)
-const partBPremium = MEDICARE_2026.partBStandardPremium
+const partBPremium = MEDICARE_2027.partBStandardPremium
 const netAt65 = claimAt65 - partBPremium
 const netAt67 = claimAt67 - partBPremium
 const higherPia = calcPia(5000)
@@ -143,15 +143,15 @@ const figures = [
 
 const examples = [
   {
-    title: "Assumed benefit beginning before FRA",
-    inputs: `Assumed AIME ${money(3000)}, FRA 67, claim at 65, and the 2026 standard Part B premium.`,
-    result: `calcPia gives ${money(assumedPia)}; benefitAtAge estimates ${money(claimAt65)} gross. Subtracting the standard Part B premium of ${moneyCents(partBPremium)} leaves ${moneyCents(netAt65)} before all other deductions or costs.`,
+    title: "Assumed benefit beginning before FRA (2027 Part B deduction)",
+    inputs: `Assumed AIME ${money(3000)}, FRA 67, claim at 65, and the 2027 standard Part B premium.`,
+    result: `calcPia gives ${money(assumedPia)}; benefitAtAge estimates ${money(claimAt65)} gross. Subtracting the 2027 standard Part B premium of ${moneyCents(partBPremium)} leaves ${moneyCents(netAt65)} before all other deductions or costs.`,
     limitation: "This is not a Medicare cost estimate or personalized Social Security quote. It assumes standard Part B only and excludes IRMAA, Part D, taxes, and other costs.",
   },
   {
-    title: "Same assumed record at FRA",
-    inputs: `Assumed AIME ${money(3000)}, FRA 67, claim at 67, and the same 2026 standard Part B premium.`,
-    result: `benefitAtAge estimates ${money(claimAt67)} gross; after subtracting the standard Part B premium of ${moneyCents(partBPremium)}, the illustrative remainder is ${moneyCents(netAt67)}.`,
+    title: "Same assumed record at FRA (2027 Part B deduction)",
+    inputs: `Assumed AIME ${money(3000)}, FRA 67, claim at 67, and the same 2027 standard Part B premium.`,
+    result: `benefitAtAge estimates ${money(claimAt67)} gross; after subtracting the 2027 standard Part B premium of ${moneyCents(partBPremium)}, the illustrative remainder is ${moneyCents(netAt67)}.`,
     limitation: `With a separate assumed AIME of ${money(5000)}, the helper estimates ${money(higherClaimAt65)} at 65 and ${money(higherClaimAt67)} at 67 before premium deductions. These remain illustrations, not official benefit amounts.`,
   },
 ]
@@ -160,7 +160,7 @@ const officialSources = [
   { label: "SSA: PIA formula and bend points", href: "https://www.ssa.gov/OACT/COLA/piaformula.html" },
   { label: "SSA: Retirement benefit reductions before FRA", href: "https://www.ssa.gov/benefits/retirement/planner/agereduction.html" },
   { label: "CMS: 2026 Medicare premiums and deductibles", href: MEDICARE_2026.source },
-  { label: "CMS: Medicare Part B premiums and enrollment information", href: MEDICARE_2027.source },
+  { label: "CMS: 2027 Medicare premiums and deductibles", href: MEDICARE_2027.source },
   { label: "Medicare.gov: Current Medicare costs", href: "https://www.medicare.gov/basics/costs/medicare-costs" },
   { label: "Medicare.gov: Programs that help with Medicare costs", href: "https://www.medicare.gov/basics/costs/help" },
   { label: "Medicare.gov: Contact Medicare", href: "https://www.medicare.gov/talk-to-someone" },
@@ -171,7 +171,6 @@ const officialSources = [
 export default function MedicareGuidePage() {
   const baseUrl = "https://www.socialsecurityguidecalc.com"
 
-  // Article and breadcrumb structured data; FAQs remain visible in the article.
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -179,8 +178,8 @@ export default function MedicareGuidePage() {
         "@type": "Article",
         "@id": `${baseUrl}/guides/medicare#article`,
         "url": `${baseUrl}/guides/medicare`,
-        "headline": "Medicare Complete Guide 2026: Parts A, B, C, and D Explained",
-        "description": "Comprehensive guide covering Medicare Part A, Part B, Part C, and Part D costs, deductibles, and enrollment windows for 2026.",
+        "headline": "Medicare Complete Guide (2026–2027): Parts A, B, C, and D Explained",
+        "description": "Comprehensive guide covering Medicare Part A, Part B, Part C, and Part D costs, deductibles, and enrollment windows for 2026 and 2027.",
         "author": {
           "@type": "Person",
           "name": "Amine Saadi",
@@ -188,7 +187,7 @@ export default function MedicareGuidePage() {
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Social Security Guide Calc & Calculator",
+          "name": "Social Security Guide Calc",
           "url": baseUrl
         },
         "datePublished": "2026-01-15",
@@ -224,13 +223,11 @@ export default function MedicareGuidePage() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Schema Markup for Search Engines */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero Header Zone */}
       <header className="bg-gradient-to-br from-[#071530] via-[#0b2045] to-[#102e60] py-14 text-white">
         <div className="container-site max-w-5xl mx-auto px-4">
           <Link href="/guides" className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors mb-6 group">
@@ -240,10 +237,10 @@ export default function MedicareGuidePage() {
             Intermediate
           </span>
           <h1 className="text-2xl sm:text-4xl font-bold font-playfair mb-4 leading-tight max-w-3xl text-white">
-            Medicare Complete Guide 2026: Parts A, B, C, and D Explained
+            Medicare Complete Guide (2026–2027): Parts A, B, C, and D Explained
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Medicare combines hospital, medical, private-plan, and prescription coverage, each with different enrollment and cost rules. Start by confirming your eligibility and enrollment dates, then compare Original Medicare with available Medicare Advantage and drug plans. Use official plan documents and current CMS figures because premiums, deductibles, networks, and coverage can change each year.
+            Medicare combines hospital, medical, private-plan, and prescription coverage, each with different enrollment and cost rules. Start by confirming your eligibility and enrollment dates, then compare Original Medicare with available Medicare Advantage and drug plans using official 2026 and 2027 CMS figures.
           </p>
           <div className="flex flex-wrap items-center gap-4 text-slate-400 text-[11px] sm:text-xs font-medium tracking-wide mt-6 border-t border-white/10 pt-4">
             <span className="flex items-center gap-1.5 text-slate-200 font-semibold">
@@ -259,15 +256,10 @@ export default function MedicareGuidePage() {
         </div>
       </header>
 
-      {/* Main Content & Responsive Sidebar */}
       <div className="container-site max-w-5xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          
-          {/* Main Article Body */}
           <article className="lg:col-span-2 space-y-6">
             <div className="bg-white border border-slate-200/60 rounded-2xl p-6 sm:p-8 shadow-sm">
-              
-              {/* Four Medicare Parts Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                 {medicareParts.map((item, i) => (
                   <div key={i} className={`${item.color} border rounded-xl p-4 flex flex-col justify-between`}>
@@ -283,7 +275,6 @@ export default function MedicareGuidePage() {
                 ))}
               </div>
 
-              {/* Guide Content Sections */}
               <div className="space-y-8">
                 {sections.map((section) => (
                   <section key={section.id} id={section.id} className="space-y-3">
@@ -309,36 +300,31 @@ export default function MedicareGuidePage() {
                   <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
                     <div><h3 className="font-semibold text-slate-900">Can I delay Part B while I keep working?</h3><p>Sometimes. Confirm that your coverage is based on current employment and ask the employer and Medicare how the enrollment rules apply before delaying.</p></div>
                     <div><h3 className="font-semibold text-slate-900">Does Medicare cover all my healthcare costs?</h3><p>No. Premiums, deductibles, coinsurance, and uncovered services may leave costs. Review the official coverage and the exact plan terms.</p></div>
-                    <div><h3 className="font-semibold text-slate-900">Are 2027 Medicare costs known?</h3><p>Only values published in official CMS data are shown. Amounts that remain null in the data module are displayed as not yet announced.</p></div>
+                    <div><h3 className="font-semibold text-slate-900">What are the official 2027 Medicare Part B and Part A costs?</h3><p>CMS announced on November 17, 2026 that the 2027 standard Part B premium is $209.40 per month (up from $202.90 in 2026), the Part B deductible is $292, and the Part A inpatient hospital deductible is $1,776 per benefit period.</p></div>
                   </div>
                 </section>
               </div>
-
             </div>
           </article>
 
-          {/* Sticky Sidebar */}
           <aside className="space-y-6 lg:sticky lg:top-24">
-            
-            {/* Medicare Calculator CTA Widget */}
             <div className="bg-[#071530] text-white rounded-2xl p-5 shadow-sm border border-white/5 space-y-4">
               <div className="space-y-1">
                 <h3 className="font-bold text-xs tracking-wider uppercase text-amber-400 flex items-center gap-2 font-sans">
                   <Calculator size={15} /> Medicare Calculator
                 </h3>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Estimate your Part B premium based on your income.
+                  Estimate your 2026 or 2027 Part B premium and IRMAA surcharge based on your income.
                 </p>
               </div>
-              <Link 
-                href="/calculators/medicare-cost" 
+              <Link
+                href="/calculators/medicare-cost"
                 className="block text-center bg-amber-500 hover:bg-amber-600 text-[#071530] font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-xs transition-colors"
               >
                 Estimate My Costs
               </Link>
             </div>
 
-            {/* Deadline & Penalty Warning Box */}
             <div className="bg-rose-50 border border-rose-200/60 rounded-2xl p-5">
               <h3 className="font-bold text-rose-800 text-xs flex items-center gap-2 mb-2 font-sans uppercase tracking-wide">
                 <ShieldAlert size={15} className="text-rose-600" /> Enrollment Deadline
@@ -348,7 +334,6 @@ export default function MedicareGuidePage() {
               </p>
             </div>
 
-            {/* Recommended Guides Navigation Widget */}
             <div className="bg-white border border-slate-200/60 rounded-2xl p-5 shadow-sm">
               <h3 className="font-bold text-xs text-[#071530] uppercase tracking-wider flex items-center gap-2 mb-4 font-sans">
                 <BookOpen size={15} className="text-amber-500" /> Recommended Guides
@@ -361,9 +346,9 @@ export default function MedicareGuidePage() {
                   { label: "Disability (SSDI)", href: "/guides/disability" },
                   { label: "Spousal Benefits", href: "/guides/spousal-benefits" },
                 ].map((l, i) => (
-                  <Link 
-                    key={i} 
-                    href={l.href} 
+                  <Link
+                    key={i}
+                    href={l.href}
                     className="text-xs sm:text-sm text-slate-600 hover:text-amber-600 transition-colors py-2.5 border-b border-slate-100 last:border-none flex items-center justify-between group"
                   >
                     <span className="font-semibold">{l.label}</span>
@@ -373,7 +358,6 @@ export default function MedicareGuidePage() {
               </div>
             </div>
 
-            {/* Official Medicare Resources Box */}
             <div className="bg-blue-50/50 border border-blue-100 rounded-2xl p-5 space-y-3">
               <div>
                 <h3 className="font-bold text-blue-950 text-xs uppercase tracking-wider flex items-center gap-1.5 font-sans">
@@ -382,10 +366,10 @@ export default function MedicareGuidePage() {
                 <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">For plan comparison and enrollment:</p>
               </div>
               <div className="space-y-1.5 pt-0.5">
-                <a 
-                  href="https://medicare.gov" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://medicare.gov"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-800 transition-colors group"
                 >
                   medicare.gov <ExternalLink size={12} className="text-blue-600/70" />
@@ -395,9 +379,7 @@ export default function MedicareGuidePage() {
                 </div>
               </div>
             </div>
-
           </aside>
-
         </div>
       </div>
     </div>

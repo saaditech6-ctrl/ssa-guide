@@ -1,10 +1,8 @@
 import { Article } from "@/lib/articles";
+import { getArticleLastModified } from "@/lib/article-date";
 
 const BASE_URL = "https://www.socialsecurityguidecalc.com";
 
-/**
- * يستخرج تلقائياً الأسئلة والأجوبة المحصورة داخل قسم الـ FAQ فقط
- */
 export function generateFAQSchema(content: string) {
   const faqSectionMatch = content.match(
     /<h2\b[^>]*>[\s\S]*?(Frequently Asked Questions|FAQ)[\s\S]*?<\/h2>([\s\S]*)/i,
@@ -24,7 +22,7 @@ export function generateFAQSchema(content: string) {
     const answer = stripHtml(match[2]);
     return {
       "@type": "Question",
-        name: question,
+      name: question,
       acceptedAnswer: {
         "@type": "Answer",
         text: answer,
@@ -38,16 +36,12 @@ export function generateFAQSchema(content: string) {
     mainEntity,
   };
 }
-
-/**
- * يبني Article schema كامل ومطابق لشروط Google Rich Results
- */
 export function generateArticleSchema(article: Article, url: string) {
   const imageUrl = article.image
     ? article.image.startsWith("http")
       ? article.image
       : `${BASE_URL}${article.image}`
-    : `${BASE_URL}/og-image.png`
+    : `${BASE_URL}/og-image.png`;
 
   return {
     "@context": "https://schema.org",
@@ -79,9 +73,9 @@ export function generateArticleSchema(article: Article, url: string) {
       },
     },
     datePublished: article.date,
-    dateModified: article.lastUpdated,
+    dateModified: getArticleLastModified(article),
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-  }
+  };
 }
 
 function stripHtml(html: string): string {

@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 
 const BASE_URL = "https://www.socialsecurityguidecalc.com"
 const PAGE_URL = `${BASE_URL}/calculators/medicare-cost`
-const TITLE = "2026 Medicare Cost & IRMAA Calculator (Single & Joint)"
+const TITLE = "2026–2027 Medicare Cost & IRMAA Calculator"
 const DESCRIPTION =
-  "Estimate 2026 Medicare Part B premiums ($202.90 standard) and IRMAA surcharges for single or married joint filers using official CMS income brackets."
+  "Estimate 2026 ($202.90) and 2027 ($209.40) Medicare Part B premiums, deductibles, and IRMAA surcharges for single or joint filers using official CMS brackets."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
     canonical: PAGE_URL,
   },
   keywords: [
-    "Medicare cost calculator 2026",
-    "Medicare Part B premium 2026",
-    "IRMAA calculator 2026",
+    "Medicare cost calculator 2027",
+    "Medicare Part B premium 2027",
+    "IRMAA calculator 2027",
     "Medicare surcharge estimator",
     "calculate Medicare premiums by income",
   ],
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "2026 Medicare Cost & IRMAA Calculator",
+        alt: "2026–2027 Medicare Cost & IRMAA Calculator",
       },
     ],
   },
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
 
 const MEDICARE_COST_FAQ = [
   {
-    question: "Why does Medicare use my 2024 income for 2026 premiums?",
+    question: "Why does Medicare use my tax return from two years ago?",
     answer:
-      "SSA uses your most recent verified federal tax return from the IRS, which is generally from two years prior (2024 for 2026 premiums).",
+      "SSA uses your most recent verified federal tax return from the IRS, which is generally from two years prior (2024 income for 2026 premiums, and 2025 income for 2027 premiums).",
   },
   {
     question: "Can I lower my IRMAA surcharge if I retired?",
@@ -68,7 +68,7 @@ const MEDICARE_COST_FAQ = [
   {
     question: "Does everyone pay $0 for Medicare Part A?",
     answer:
-      "Most people pay $0 for Part A if they or their spouse paid Medicare payroll taxes for at least 40 quarters (about 10 years). Those with fewer quarters may pay a monthly Part A premium.",
+      "Most people pay $0 for Part A if they or their spouse paid Medicare payroll taxes for at least 40 quarters (about 10 years). Those with fewer quarters may pay a monthly Part A premium ($328 or $597/month in 2027).",
   },
 ]
 

@@ -28,7 +28,7 @@ const datasetJsonLd = {
     "Social Security full retirement ages and claiming percentages for the 2027 chart.",
   "url":
     "https://www.socialsecurityguidecalc.com/social-security-full-retirement-age-chart",
-  "dateModified": "2026-12-04",
+  "dateModified": "2026-12-12",
   "creator": {
     "@type": "Organization",
     "name": "Social Security Guide Calc",
@@ -59,7 +59,7 @@ export default function SocialSecurityFullRetirementAgeChartPage() {
           each birth-year group shown in the 2027 chart.
         </p>
         <p className="mt-3 text-sm text-slate-600">
-          Last reviewed: December 4, 2026
+          Last reviewed: December 12, 2026
         </p>
       </header>
 
@@ -127,10 +127,10 @@ export default function SocialSecurityFullRetirementAgeChartPage() {
         <p className="mt-3 leading-7 text-slate-700">
           “2027 Social Security Full Retirement Age Chart,” Social Security Guide
           Calc, https://www.socialsecurityguidecalc.com/social-security-full-retirement-age-chart,
-          reviewed December 4, 2026.
+          reviewed December 12, 2026.
         </p>
         <p className="mt-4">
-          <Link href="/blog/2027-social-security-full-retirement-age-chart" className="font-semibold text-blue-700 underline">
+          <Link href="/blog/social-security-full-retirement-age-2027" className="font-semibold text-blue-700 underline">
             Read the full 2027 full retirement age guide
           </Link>
         </p>

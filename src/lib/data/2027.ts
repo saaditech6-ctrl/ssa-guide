@@ -9,7 +9,7 @@ export const COLA_2027 = {
   summary:
     "SSA announced the official 2027 Cost-of-Living Adjustment. Multiply your current monthly benefit by this percentage to see your gross increase.",
   announcementWindow:
-    "The increase begins with benefits paid in January 2027. Medicare Part B premiums may reduce the net change.",
+    "The increase begins with benefits paid in January 2027. Medicare Part B premiums ($209.40/month standard in 2027) may reduce the net change.",
   source: "https://www.ssa.gov/oact/cola/",
   sourceLabel: "SSA — Cost-of-Living Adjustment",
 } as const
@@ -112,11 +112,23 @@ export const FRA_SOURCE =
 
 export const MEDICARE_2027 = {
   year: 2027,
-  partBStandardPremium: null, // CMS has not published it yet
-  partBDeductible: null,
-  partADeductible: null,
-  partDDeductible: null,
-  partDOOPThreshold: null,
-  irmmaaBrackets: [],
-  source: "https://www.cms.gov/medicare/eligibility-and-enrollment/medicare-part-b-premiums",
+  partBStandardPremium: 209.4,
+  partBDeductible: 292,
+  partADeductible: 1776,
+  partACoinsurance: {
+    days61To90: 444,
+    lifetimeReserve: 888,
+    snfDays21To100: 222,
+  },
+  partDDeductible: 700,
+  partDOOPThreshold: 2400,
+  irmmaaBrackets: [
+    { maxIndividual: 112000, maxJoint: 224000, partB: 209.4, surcharge: 0 },
+    { maxIndividual: 141000, maxJoint: 282000, partB: 293.1, surcharge: 83.7 },
+    { maxIndividual: 177000, maxJoint: 354000, partB: 418.8, surcharge: 209.4 },
+    { maxIndividual: 212000, maxJoint: 424000, partB: 544.4, surcharge: 335.0 },
+    { maxIndividual: 500000, maxJoint: 750000, partB: 670.0, surcharge: 460.6 },
+    { maxIndividual: Infinity, maxJoint: Infinity, partB: 711.8, surcharge: 502.4 },
+  ],
+  source: "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
 } as const
