@@ -6,7 +6,7 @@ export async function GET(request: NextRequest) {
     const rawQuery = request.nextUrl.searchParams.get("q") || ""
     const query = decodeURIComponent(rawQuery).toLowerCase().trim()
 
-    // إذا كان نص البحث فارغاً أو أقل من حرفين، نرجع مصفوفة فارغة فوراً
+    
     if (!query || query.length < 2) {
       return NextResponse.json([], {
         headers: {
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
       })
     }
 
-    // تصفية وحساب درجة المطابقة (Scoring)
+    
     const matchedArticles = articles
       .filter((article) => !article.noindex)
       .map((article) => {
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
         const categoryMatch = article.category.toLowerCase().includes(query)
         const excerptMatch = article.excerpt.toLowerCase().includes(query)
 
-        // إعطاء أولوية أعلى للمطابقة في العنوان
+        
         let score = 0
         if (titleMatch) score += 3
         if (categoryMatch) score += 2
@@ -35,20 +35,20 @@ export async function GET(request: NextRequest) {
             title: article.title,
             excerpt: article.excerpt,
             category: article.category,
-            image: article.image || null, // خياري: لإظهار صورة مصغرة سريعة في البحث
+            image: article.image || null,
           },
           score,
         }
       })
       .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score) // ترتيب النتائج حسب الأهمية
+      .sort((a, b) => b.score - a.score)
       .map((item) => item.article)
-      .slice(0, 8) // إرجاع أول 8 نتائج ممتازة
+      .slice(0, 8)
 
     return NextResponse.json(matchedArticles, {
       status: 200,
       headers: {
-        // Cache بسيط لتحسين استجابة المتصفح وتقليل الاستهلاك
+        
         "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
       },
     })

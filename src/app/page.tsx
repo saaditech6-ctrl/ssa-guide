@@ -34,7 +34,7 @@ export const metadata: Metadata = buildMetadata({
   absoluteTitle: true,
 })
 
-/* ---------- Content (all links point to pages that exist) ---------- */
+
 
 const calculators = [
   { title: "Retirement Benefits Calculator", text: "Estimate your monthly benefit at different claiming ages.", href: "/calculators/benefits-estimator", icon: Calculator, tone: "bg-blue-100 text-blue-600" },
@@ -132,7 +132,7 @@ const faqs = [
   },
 ]
 
-/* ---------- Helpers ---------- */
+
 
 function parseDate(value?: string): Date | null {
   if (!value) return null
@@ -159,10 +159,10 @@ function SectionHeader({ icon: Icon, title, text, href, linkLabel }: { icon: Rea
   )
 }
 
-/* ---------- Page ---------- */
+
 
 export default function HomePage() {
-  // Optional hero photo: drop a licensed image at public/images/home-hero.webp and it appears automatically.
+  
   const hasHeroPhoto = fs.existsSync(path.join(process.cwd(), "public", "images", "home-hero.webp"))
 
   const latest = articles
@@ -194,7 +194,7 @@ export default function HomePage() {
   return (
     <div className="bg-gradient-to-b from-[#eef3fb] via-[#f7f9fd] to-white text-slate-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      {/* Hero */}
+      
       <section className="relative overflow-hidden">
         {hasHeroPhoto && (
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 lg:block">
@@ -229,7 +229,7 @@ export default function HomePage() {
       <div className="mx-auto max-w-7xl space-y-16 px-4 pb-16 sm:px-6 lg:px-8">
         <HomeColaBanner />
 
-        {/* Popular calculators */}
+        
         <section aria-labelledby="calculators-heading">
           <SectionHeader icon={LayoutGrid} title="Popular Calculators" text="Use our free calculators to explore your options." href="/calculators" linkLabel="View all calculators" />
           <h3 id="calculators-heading" className="sr-only">Calculators</h3>
@@ -319,7 +319,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Featured guides */}
+        
         <section>
           <SectionHeader icon={BookOpen} title="Featured Guides" text="Plain-language guides to help you make informed decisions." href="/guides" linkLabel="View all guides" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -340,7 +340,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Compare */}
+        
         <section>
           <SectionHeader icon={Scale} title="Compare Your Options" text="Side-by-side comparisons to help you choose." href="/blog" linkLabel="View all articles" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -356,7 +356,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Latest articles */}
+        
         <section>
           <SectionHeader icon={FileText} title="Latest Articles" text="Stay updated with the latest news and insights." href="/blog" linkLabel="View all articles" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -379,7 +379,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* FAQ */}
+        
         <section aria-labelledby="faq-heading">
           <div className="mb-6 flex items-start gap-3">
             <CircleHelp size={26} className="mt-1 shrink-0 text-blue-600" aria-hidden="true" />

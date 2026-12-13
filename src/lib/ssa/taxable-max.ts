@@ -1,4 +1,4 @@
-// Source: SSA Office of the Chief Actuary, https://www.ssa.gov/oact/COLA/cbb.html
+
 export const TAXABLE_MAX: Readonly<Record<number, number>> = {
   1951: 3600, 1952: 3600, 1953: 3600, 1954: 3600, 1955: 4200, 1956: 4200,
   1957: 4200, 1958: 4200, 1959: 4800, 1960: 4800, 1961: 4800, 1962: 4800,

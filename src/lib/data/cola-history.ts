@@ -1,14 +1,14 @@
-// Social Security cost-of-living adjustments (COLAs), 1975-2026 (SSA labels).
-// Source: SSA Office of the Chief Actuary, https://www.ssa.gov/oact/COLA/colaseries.html
-// SSA's "Year" is the year the COLA took effect: 1975-1982 COLAs were effective with benefits
-// payable for June; from 1983 on they are effective with benefits payable for December and
-// received in January of the following year. So SSA's 2026 row (3.6%) is the increase people
-// receive starting January 2027, and SSA's 2025 row (2.8%) is the 2026 increase.
-// Note (SSA): the December 1999 COLA was originally 2.4% and is effectively 2.5% under P.L. 106-554.
+
+
+
+
+
+
+
 export interface ColaRow {
-  /** SSA "Year": the year the COLA took effect */
+  
   year: number;
-  /** COLA in percent */
+  
   percent: number;
 }
 
@@ -67,7 +67,7 @@ export const COLA_SERIES: readonly ColaRow[] = [
   { year: 2026, percent: 3.6 },
 ];
 
-/** Calendar year when the adjusted benefits are first paid: July through 1982, then January. */
+
 export function firstPaidYear(row: ColaRow): number {
   return row.year <= 1982 ? row.year : row.year + 1;
 }

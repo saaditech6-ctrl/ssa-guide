@@ -1,6 +1,6 @@
 ﻿import { NextResponse } from "next/server"
 
-// Regex بسيط وفعال للتحقق من تنسيق البريد الإلكتروني
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export async function POST(req: Request) {
@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     const body = await req.json()
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : ""
 
-    // 1. التحقق من وجود وصحة الإيميل
+    
     if (!email) {
       return NextResponse.json({ error: "Email address is required" }, { status: 400 })
     }
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Server configuration error" }, { status: 500 })
     }
 
-    // 2. إرسال الطلب لـ Brevo API
+    
     const res = await fetch("https://api.brevo.com/v3/contacts", {
       method: "POST",
       headers: {
@@ -43,15 +43,15 @@ export async function POST(req: Request) {
       }),
     })
 
-    // 3. نجاح العملية (201 Created أو 204 No Content أو 200 OK)
+    
     if (res.ok || res.status === 201 || res.status === 204) {
       return NextResponse.json({ success: true }, { status: 200 })
     }
 
-    // 4. معالجة استجابة الخطأ
+    
     const data = await res.json().catch(() => ({}))
 
-    // إذا كان البريد مسجلاً مسبقاً، نرجّع نجاح حتى لا يُكشف للمستخدم أوتومبرياً
+    
     if (data.code === "duplicate_parameter") {
       return NextResponse.json({ success: true }, { status: 200 })
     }

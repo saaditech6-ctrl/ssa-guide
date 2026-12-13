@@ -1,8 +1,8 @@
 export const COLA_2027 = {
   year: 2027,
-  /** Official percent announced by SSA. */
+  
   colaPercent: 3.6 as number | null,
-  /** ISO date SSA announced it. */
+  
   announcedOn: "2026-10-14" as string | null,
   status: "official",
   label: "Official 2027 COLA announced",

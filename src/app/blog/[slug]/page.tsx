@@ -196,7 +196,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
   return (
     <div className="bg-slate-50 min-h-screen py-10">
-      {/* Article Structural Schema Injection (Server Side) */}
+      
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -204,7 +204,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         }}
       />
       
-      {/* Dynamic FAQ Schema (Calculated if FAQs exist in the post) */}
+      
       {faqSchema && (
         <script
           type="application/ld+json"
@@ -220,7 +220,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
         </div>
       )}
 
-      {/* Main Interactive Client Component */}
+      
       <ArticleContent article={article} />
       <div className="container-site mx-auto max-w-3xl px-4 pb-8">
         <RelatedTools

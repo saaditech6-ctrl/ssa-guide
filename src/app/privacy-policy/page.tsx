@@ -127,7 +127,7 @@ export default function PrivacyPolicyPage() {
               <li><strong>Formspree</strong> receives the name, email address, subject and message you submit through our contact form so we can reply.</li>
               <li><strong>YouTube and Pinterest</strong> may set cookies when you play an embedded video or use a Pinterest save button.</li>
             </ul>
-            {/* TODO(legal): have a lawyer review this section and add any state-specific privacy rights language that applies. */}
+            
 
             <h2>Children&apos;s and Minors&apos; Privacy</h2>
             <p>The Service is not directed to, and We do not knowingly collect Personal Information from, anyone under the age of 16. If You are a parent or guardian and believe Your child has provided Personal Information, please contact Us. If We become aware of such collection, We will take steps to remove it from Our servers as soon as reasonably possible.</p>

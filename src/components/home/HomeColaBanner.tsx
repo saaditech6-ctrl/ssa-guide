@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowRight, TrendingUp } from "lucide-react"
 import { COLA_2027 } from "@/lib/data/2027"
 
-/** Home-page COLA banner. Switches from "pending" to the official figure when COLA_2027.colaPercent is set. */
+
 export function HomeColaBanner() {
   const official = COLA_2027.colaPercent !== null
   return (

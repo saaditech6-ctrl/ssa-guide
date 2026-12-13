@@ -7,7 +7,7 @@ function formatDate(iso: string) {
     : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
 }
 
-/** Shows the pending message until COLA_2027.colaPercent is set; then shows the official figure. */
+
 export function ColaStatus() {
   const official = COLA_2027.colaPercent !== null
   return (

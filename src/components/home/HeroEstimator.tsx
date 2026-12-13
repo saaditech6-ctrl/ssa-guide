@@ -7,7 +7,7 @@ import { benefitAtAge, formatFra, fraMonthsForBirthYear } from "@/lib/benefit-ma
 import { computeAime, computePia, createQuickEarningsRecord, indexEarnings } from "@/lib/ssa/aime"
 
 const BIRTH_YEARS = Array.from({ length: 23 }, (_, i) => 1965 - i)
-const CLAIM_AGES = Array.from({ length: 9 }, (_, i) => 62 + i) // 62-70
+const CLAIM_AGES = Array.from({ length: 9 }, (_, i) => 62 + i) 
 
 type Result = {
   claimAge: number

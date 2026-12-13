@@ -155,7 +155,7 @@ const officialSources = [
 export default function DisabilityGuidePage() {
   const baseUrl = "https://www.socialsecurityguidecalc.com"
 
-  // Article and breadcrumb structured data; FAQs remain visible in the article.
+  
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -211,13 +211,13 @@ export default function DisabilityGuidePage() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Schema Markup for SEO */}
+      
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero Header Zone */}
+      
       <header className="bg-gradient-to-br from-[#071530] via-[#0b2045] to-[#102e60] py-14 text-white">
         <div className="container-site max-w-5xl mx-auto px-4">
           <Link href="/guides" className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors mb-6 group">
@@ -246,15 +246,15 @@ export default function DisabilityGuidePage() {
         </div>
       </header>
 
-      {/* Main Content & Responsive Sidebar */}
+      
       <div className="container-site max-w-5xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           
-          {/* Main Article Body */}
+          
           <article className="lg:col-span-2 space-y-6">
             <div className="bg-white border border-slate-200/60 rounded-2xl p-6 sm:p-8 shadow-sm">
 
-              {/* Initial Callout Box */}
+              
               <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-8 flex gap-3 items-start">
                 <div className="text-amber-600 mt-0.5 flex-shrink-0">
                   <Sparkles size={18} />
@@ -264,7 +264,7 @@ export default function DisabilityGuidePage() {
                 </p>
               </div>
 
-              {/* Guide Content Sections */}
+              
               <div className="space-y-8">
                 {sections.map((section) => (
                   <section key={section.id} id={section.id} className="space-y-3">
@@ -298,10 +298,10 @@ export default function DisabilityGuidePage() {
             </div>
           </article>
 
-          {/* Sticky Sidebar */}
+          
           <aside className="space-y-6 lg:sticky lg:top-24">
             
-            {/* Official eligibility information */}
+            
             <div className="bg-[#071530] text-white rounded-2xl p-5 shadow-sm border border-white/5 space-y-4">
               <div className="space-y-1">
                 <h3 className="font-bold text-xs tracking-wider uppercase text-amber-400 flex items-center gap-2 font-sans">
@@ -321,7 +321,7 @@ export default function DisabilityGuidePage() {
               </a>
             </div>
 
-            {/* Waiting Period Warning Box */}
+            
             <div className="bg-rose-50 border border-rose-200/60 rounded-2xl p-5">
               <h3 className="font-bold text-rose-800 text-xs flex items-center gap-2 mb-2 font-sans uppercase tracking-wide">
                 <ShieldAlert size={15} className="text-rose-600" /> Apply Immediately
@@ -331,7 +331,7 @@ export default function DisabilityGuidePage() {
               </p>
             </div>
 
-            {/* Recommended Guides Navigation Widget */}
+            
             <div className="bg-white border border-slate-200/60 rounded-2xl p-5 shadow-sm">
               <h3 className="font-bold text-xs text-[#071530] uppercase tracking-wider flex items-center gap-2 mb-4 font-sans">
                 <BookOpen size={15} className="text-amber-500" /> Recommended Guides

@@ -12,7 +12,7 @@ interface FRAResult {
   yearCalculated: number
 }
 
-// Statutory FRA Schedule mapping for birth years 1938-1959
+
 const fraMonthTable: Record<number, number> = {
   1938: 2,
   1939: 4,
@@ -46,7 +46,7 @@ export default function FullRetirementAge() {
     <div className="bg-slate-50 min-h-screen py-12">
       <div className="container-site max-w-5xl mx-auto px-4">
         
-        {/* Back Navigation */}
+        
         <Link
           href="/calculators"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors mb-6 group"
@@ -54,7 +54,7 @@ export default function FullRetirementAge() {
           <ArrowLeft size={16} className="transform group-hover:-translate-x-1 transition-transform" /> Back to Calculators
         </Link>
 
-        {/* Hero Banner */}
+        
         <div className="relative bg-[#071530] text-white p-6 sm:p-10 rounded-3xl shadow-md mb-8 overflow-hidden">
           <div className="absolute right-6 bottom-0 top-0 my-auto h-40 w-40 text-white/5 pointer-events-none hidden md:flex items-center justify-center">
             <Milestone size={160} strokeWidth={1} />
@@ -73,13 +73,13 @@ export default function FullRetirementAge() {
           </div>
         </div>
 
-        {/* Trust Card */}
+        
         <WhyTrustCalculator />
 
-        {/* Calculator Inputs & Dynamic Output */}
+        
         <div className="grid md:grid-cols-12 gap-8 mb-12 items-start mt-8">
           
-          {/* Input Controls */}
+          
           <div className="bg-white border border-slate-200/70 p-6 sm:p-8 rounded-3xl shadow-sm md:col-span-5 flex flex-col gap-6">
             <h2 className="text-xl font-bold text-[#071530] border-b border-slate-100 pb-4 flex items-center gap-2">
               <Calendar size={20} className="text-amber-500 bg-amber-500/10 p-0.5 rounded-md" />
@@ -117,7 +117,7 @@ export default function FullRetirementAge() {
             </div>
           </div>
 
-          {/* Results Display Panel */}
+          
           <div className="md:col-span-7 flex flex-col h-full">
             <div className="bg-white border border-slate-200 p-6 sm:p-8 rounded-3xl shadow-sm text-center flex-1 flex flex-col justify-between min-h-[260px]">
               <div>
@@ -158,7 +158,7 @@ export default function FullRetirementAge() {
 
         </div>
 
-        {/* Legislative Schedule Summary Table */}
+        
         <div className="bg-white border border-slate-200/70 p-6 sm:p-8 rounded-3xl shadow-sm mb-12">
           <h2 className="text-xl font-bold text-[#071530] font-playfair mb-5 text-left">
             Federal Full Retirement Age Schedule Summary
@@ -196,7 +196,7 @@ export default function FullRetirementAge() {
           </div>
         </div>
 
-        {/* SEO & Educational Article */}
+        
         <div className="bg-white border border-slate-200/60 rounded-3xl p-6 sm:p-10 shadow-sm">
           <article className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm sm:text-base text-left">
             <header>

@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  // العنوان المطور: يركز على عام 2026 وعلى "العقوبات" لجذب الباحثين القلقين على مستحقاتهم
+  
   title: { absolute: "2026 Full Retirement Age Calculator" },
   description:
     "Find your Social Security full retirement age by birth year and compare early or delayed claiming.",
   
-  // إضافة رابط Canonical لتعزيز قوة الأرشفة (ممارسة أساسية في المواقع الكبرى)
+  
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/calculators/retirement-age",
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "SSA retirement age chart",
   ],
 
-  // توحيد وتحسين بيانات وسائل التواصل الاجتماعي
+  
   openGraph: {
     title: "2026 Full Retirement Age Calculator | Find Your FRA Instantly",
     description:
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
       "Don't lose 30% of your benefits. Calculate your exact FRA and optimize your filing strategy with our free 2026 toolkit.",
   },
 
-  // إعدادات Robots المتقدمة لضمان أفضل ظهور بصري في نتائج البحث
+  
   robots: {
     index: true,
     follow: true,

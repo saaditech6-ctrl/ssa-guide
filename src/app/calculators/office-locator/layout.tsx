@@ -9,7 +9,7 @@ const DESCRIPTION =
   "Find your local Social Security office by ZIP code with SSA's official locator, book an appointment, and print your document checklist."
 
 export const metadata: Metadata = {
-  // `absolute` skips the root template so the title is not doubled.
+  
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "Social Security Guide Calc",
     locale: "en_US",
     type: "website",
-    // A page-level openGraph replaces the root one, so images are repeated here.
+    
     images: [
       {
         url: "/og-image.png",

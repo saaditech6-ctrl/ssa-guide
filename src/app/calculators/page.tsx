@@ -129,13 +129,13 @@ export default function CalculatorsPage() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Schema.org Structured Data */}
+      
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
       />
 
-      {/* Header Banner */}
+      
       <div className="bg-gradient-to-br from-[#071530] via-[#0b2045] to-[#102e60] pt-28 pb-16 text-white">
         <div className="container-site max-w-6xl mx-auto px-4">
           <span className="text-amber-400 font-bold uppercase tracking-wider text-xs block mb-3">
@@ -159,7 +159,7 @@ export default function CalculatorsPage() {
         </div>
       </div>
 
-      {/* Calculators Grid Section */}
+      
       <div className="container-site max-w-6xl mx-auto px-4 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {calculators.map((calc) => {
@@ -171,7 +171,7 @@ export default function CalculatorsPage() {
                 className="group bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between"
               >
                 <div>
-                  {/* Top Row: Icon + Badge/Time */}
+                  
                   <div className="flex items-start justify-between mb-5">
                     <div className={`w-12 h-12 rounded-xl ${calc.bgColor} border ${calc.borderColor} flex items-center justify-center shrink-0`}>
                       <Icon size={22} className={calc.iconColor} />
@@ -190,7 +190,7 @@ export default function CalculatorsPage() {
                     </div>
                   </div>
 
-                  {/* Content */}
+                  
                   <h2 className="text-lg font-bold text-[#071530] mb-2 group-hover:text-amber-600 transition-colors">
                     {calc.title}
                   </h2>
@@ -199,7 +199,7 @@ export default function CalculatorsPage() {
                   </p>
                 </div>
 
-                {/* Footer Link Action */}
+                
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                   <span className={`text-xs font-bold ${calc.iconColor}`}>
                     Open calculator →
@@ -211,7 +211,7 @@ export default function CalculatorsPage() {
           })}
         </div>
 
-        {/* CTA Banner */}
+        
         <div className="mt-12 sm:mt-16 bg-[#071530] rounded-2xl p-8 text-center border border-white/10 shadow-sm">
           <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">
             Not sure where to begin?

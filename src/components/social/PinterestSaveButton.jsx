@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 export function PinterestSaveButton({ url, media, description }) {
   useEffect(() => {
-    // تحميل السكريبت الخاص بـ Pinterest مرة واحدة فقط
+    
     const script = document.createElement('script')
     script.src = '//assets.pinterest.com/js/pinit.js'
     script.async = true
@@ -12,12 +12,12 @@ export function PinterestSaveButton({ url, media, description }) {
     document.body.appendChild(script)
 
     return () => {
-      // التنظيف عند إلغاء تحميل المكون
+      
       document.body.removeChild(script)
     }
   }, [])
 
-  // ترميز البيانات لضمان سلامة الـ URLs
+  
   const encodedUrl = encodeURIComponent(url)
   const encodedMedia = encodeURIComponent(media)
   const encodedDesc = encodeURIComponent(description)
@@ -33,7 +33,7 @@ export function PinterestSaveButton({ url, media, description }) {
       rel="noopener noreferrer"
       className="inline-flex items-center gap-2 px-4 py-2 bg-[#e60023] hover:bg-[#ad001a] text-white font-semibold rounded-full shadow-md transition-all duration-200 text-sm"
     >
-      {/* أيقونة Pinterest SVG */}
+      
       <svg
         className="w-4 h-4 fill-current"
         viewBox="0 0 24 24"

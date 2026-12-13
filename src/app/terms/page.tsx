@@ -53,7 +53,7 @@ const termsSections = [
 ]
 
 export default function TermsPage() {
-  // كود Structured Data لصفحات الشروط والبيانات القانونية
+  
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -69,13 +69,13 @@ export default function TermsPage() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Structured Data for SEO */}
+      
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero Header Section */}
+      
       <section className="bg-[#071530] py-14 text-white border-b border-white/10">
         <div className="container-site max-w-3xl mx-auto px-4">
           <Link 
@@ -93,11 +93,11 @@ export default function TermsPage() {
         </div>
       </section>
 
-      {/* Main Legal Content */}
+      
       <div className="container-site max-w-3xl mx-auto px-4 py-12">
         <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 shadow-xs">
           
-          {/* Top Legal Notice Banner */}
+          
           <div className="bg-blue-50/80 border border-blue-100 rounded-xl p-4 mb-8 flex gap-3 items-start">
             <Info size={18} className="text-blue-700 mt-0.5 flex-shrink-0" />
             <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium m-0">
@@ -105,7 +105,7 @@ export default function TermsPage() {
             </p>
           </div>
 
-          {/* Terms Sections List */}
+          
           <div className="space-y-6">
             {termsSections.map((section, i) => (
               <section 
@@ -125,7 +125,7 @@ export default function TermsPage() {
             ))}
           </div>
 
-          {/* Contact Box Footer */}
+          
           <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-5 mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <Mail size={18} className="text-slate-500 flex-shrink-0" />

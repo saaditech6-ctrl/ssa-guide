@@ -1,8 +1,4 @@
-/**
- * Official 2026 program parameters used by calculators.
- * Values are maintained centrally so individual tools do not drift between years.
- * Sources: SSA and CMS (see each source URL below).
- */
+
 export const SSA_2026 = {
   year: 2026,
   colaPercent: 2.8,
@@ -18,7 +14,7 @@ export const SSA_2026 = {
     beforeFRAWithholdingRatio: 2,
     yearOfFRAWithholdingRatio: 3,
   },
-  /** Maximum annual earnings subject to Social Security tax (SSA contribution and benefit base). */
+  
   taxableMaximum: 184500,
   quarterOfCoverageAmount: 1890,
   substantialGainfulActivity: {
@@ -55,11 +51,7 @@ export const MEDICARE_2026 = {
   source: 'https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles',
 } as const
 
-/**
- * Whole-age survivor percentages for a survivor whose FRA is 67.
- * SSA's POMS table provides monthly percentages; this first-pass calculator
- * uses whole ages until the UI collects claimant DOB/month of entitlement.
- */
+
 export const SURVIVOR_AGE_PERCENTAGES_FRA_67: Record<number, number> = {
   60: 71.5,
   61: 75.6,

@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   description:
     "Estimate how much of your Social Security benefits may be taxable in 2026 or 2027. Enter your benefits, income, and filing status.",
   
-  // تحديث الرابط ليكون مطلقاً (Absolute) ومتوافقاً مع بنية الموقع الرسمية
+  
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/calculators/tax-calculator",
   },
 
-  // إضافة كلمات مفتاحية استراتيجية لرفع سلطة الصفحة
+  
   keywords: [
     "Social Security tax calculator 2026",
     "is Social Security taxable calculator",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "how to avoid tax on Social Security benefits",
   ],
 
-  // توحيد الهوية البصرية لوسائل التواصل الاجتماعي مع وعود واضحة بالخصوصية
+  
   openGraph: {
     title: "2026 Social Security Tax Calculator | Free & Private Tool",
     description:
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
       "Protect your retirement income. Use our free 2026 calculator to see if your benefits are subject to federal income tax.",
   },
 
-  // إعدادات Robots المتقدمة لضمان أفضل ظهور بصري في جوجل
+  
   robots: {
     index: true,
     follow: true,

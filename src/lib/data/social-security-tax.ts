@@ -25,7 +25,7 @@ export const SOCIAL_SECURITY_TAX_DATA: Record<
 > = {
   2026: {
     year: 2026,
-    // IRS Publication 915 (2026), "Base amount," "Maximum taxable part," and Worksheet 1.
+    
     combinedIncomeBenefitRate: 0.5,
     single: {
       lower: 25000,
@@ -46,8 +46,8 @@ export const SOCIAL_SECURITY_TAX_DATA: Record<
   },
   2027: {
     year: 2027,
-    // TODO(verify): Reconfirm these fixed thresholds when IRS Publication 915 for 2027 returns is published.
-    // Until then, these use the latest published thresholds from IRS Publication 915 (2026).
+    
+    
     combinedIncomeBenefitRate: 0.5,
     single: {
       lower: 25000,
@@ -68,7 +68,7 @@ export const SOCIAL_SECURITY_TAX_DATA: Record<
   },
 }
 
-// Keep existing article data tied to the latest IRS-verified tax-year figures.
+
 export const IRS_SOCIAL_SECURITY_TAX_THRESHOLDS = SOCIAL_SECURITY_TAX_DATA[2026]
 
 export const SOCIAL_SECURITY_TAX_EXAMPLES = [

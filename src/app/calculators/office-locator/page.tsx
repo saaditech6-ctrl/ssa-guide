@@ -4,7 +4,7 @@ import { VisitChecklist } from "./Visitchecklist"
 import { faqs } from "./faq"
 import { RelatedGuides } from "@/components/RelatedTools"
 
-// Update only after re-checking the SSA pages linked at the bottom.
+
 const LAST_REVIEWED = "December 2026"
 
 const services: [string, string, string][] = [
@@ -50,7 +50,7 @@ const linkClass = "font-semibold text-[#0b7357] underline"
 export default function OfficeVisitGuidePage() {
   return (
     <div className="bg-slate-50 pb-16">
-      {/* Header */}
+      
       <section className="bg-[#071530] text-white">
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
           <h1 className="font-playfair text-3xl font-bold leading-tight sm:text-4xl">
@@ -86,7 +86,7 @@ export default function OfficeVisitGuidePage() {
       </section>
 
       <div className="mx-auto max-w-4xl space-y-12 px-4 pt-10 sm:px-6">
-        {/* Steps */}
+        
         <section className="space-y-6">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
             <h2 className="font-playfair text-2xl font-bold text-[#071530]">
@@ -131,7 +131,7 @@ export default function OfficeVisitGuidePage() {
           </div>
         </section>
 
-        {/* Online vs office */}
+        
         <section>
           <h2 className="font-playfair text-2xl font-bold text-[#071530]">
             Can you skip the trip?
@@ -177,7 +177,7 @@ export default function OfficeVisitGuidePage() {
           </p>
         </section>
 
-        {/* Checklist */}
+        
         <section>
           <h2 className="mb-5 font-playfair text-2xl font-bold text-[#071530]">
             3. Documents to bring
@@ -185,7 +185,7 @@ export default function OfficeVisitGuidePage() {
           <VisitChecklist />
         </section>
 
-        {/* Scam note */}
+        
         <section className="flex gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-6">
           <ShieldAlert className="mt-0.5 shrink-0 text-amber-700" size={22} aria-hidden="true" />
           <div className="text-sm leading-6 text-amber-950">
@@ -203,7 +203,7 @@ export default function OfficeVisitGuidePage() {
           </div>
         </section>
 
-        {/* FAQ */}
+        
         <section>
           <h2 className="font-playfair text-2xl font-bold text-[#071530]">
             Common questions

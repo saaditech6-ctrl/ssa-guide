@@ -21,6 +21,6 @@ describe("2027 Social Security payment schedule", () => {
     expect(schedule[7].ssiPayment).toBe("2027-07-30")
   })
 
-  // TODO(verify): compare against SSA's official 2027 schedule when it is provided.
+  
   it.todo("matches SSA's official 2027 payment schedule")
 })

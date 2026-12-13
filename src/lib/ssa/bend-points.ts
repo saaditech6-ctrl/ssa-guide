@@ -1,5 +1,5 @@
-// Source: SSA, https://www.ssa.gov/oact/cola/bendpoints.html
-// The published POMS table is at https://secure.ssa.gov/poms.Nsf/lnx/0300605900
+
+
 export const BEND_POINTS: Readonly<Record<number, readonly [first: number, second: number]>> = {
   1979: [180, 1085], 1980: [194, 1171], 1981: [211, 1274], 1982: [230, 1388],
   1983: [254, 1528], 1984: [267, 1612], 1985: [280, 1691], 1986: [297, 1790],

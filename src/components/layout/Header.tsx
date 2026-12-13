@@ -15,9 +15,7 @@ import {
 
 import { categories } from "@/lib/articles"
 
-/* =========================================================
-   TYPES
-========================================================= */
+
 
 type SearchResult = {
   slug: string
@@ -36,9 +34,7 @@ type ThemeSnapshot = {
   storageWarning: string
 }
 
-/* =========================================================
-   CONSTANTS
-========================================================= */
+
 
 const BASE_URL = "https://www.socialsecurityguidecalc.com"
 const THEME_STORAGE_KEY = "ssa-guide-theme"
@@ -114,9 +110,7 @@ function toggleTheme() {
   notifyThemeListeners()
 }
 
-/* =========================================================
-   BLOG CATEGORIES
-========================================================= */
+
 
 const blogCategories: NavItem[] = categories
   .filter((category) => category !== "All")
@@ -125,9 +119,7 @@ const blogCategories: NavItem[] = categories
     href: `/blog?category=${encodeURIComponent(category)}`,
   }))
 
-/* =========================================================
-   CALCULATOR LINKS
-========================================================= */
+
 
 const calculatorLinks: NavItem[] = [
   {
@@ -160,9 +152,7 @@ const calculatorLinks: NavItem[] = [
   },
 ]
 
-/* =========================================================
-   GUIDE LINKS
-========================================================= */
+
 
 const guideLinks: NavItem[] = [
   {
@@ -199,9 +189,7 @@ const guideLinks: NavItem[] = [
   },
 ]
 
-/* =========================================================
-   LEGAL LINKS
-========================================================= */
+
 
 const legalLinks: NavItem[] = [
   {
@@ -218,9 +206,7 @@ const legalLinks: NavItem[] = [
   },
 ]
 
-/* =========================================================
-   SOCIAL LINKS
-========================================================= */
+
 
 const socialLinks: NavItem[] = [
   {
@@ -241,9 +227,7 @@ const socialLinks: NavItem[] = [
   },
 ]
 
-/* =========================================================
-   COMPONENT
-========================================================= */
+
 
 
 function Dropdown({
@@ -300,9 +284,7 @@ export function Header() {
 
   const searchInputRef = useRef<HTMLInputElement>(null)
 
-  /* =======================================================
-     NAVIGATION HELPERS
-  ======================================================= */
+  
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false)
@@ -322,9 +304,7 @@ export function Header() {
     setIsSearchOpen(true)
   }
 
-  /* =======================================================
-     SEARCH BODY LOCK
-  ======================================================= */
+  
 
   useEffect(() => {
     if (isSearchOpen) {
@@ -344,9 +324,7 @@ export function Header() {
     }
   }, [isSearchOpen])
 
-  /* =======================================================
-     ESCAPE KEY
-  ======================================================= */
+  
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -363,9 +341,7 @@ export function Header() {
     }
   }, [])
 
-  /* =======================================================
-     LIVE SEARCH
-  ======================================================= */
+  
 
   useEffect(() => {
     const query = searchQuery.trim()
@@ -406,9 +382,7 @@ export function Header() {
     }
   }, [searchQuery])
 
-  /* =======================================================
-     JSON-LD NAVIGATION SCHEMA
-  ======================================================= */
+  
 
   const navigationItems = [
     ...calculatorLinks,
@@ -436,21 +410,15 @@ export function Header() {
     })),
   }
 
-  /* =======================================================
-     DROPDOWN COMPONENT
-  ======================================================= */
+  
 
 
 
-  /* =======================================================
-     RETURN
-  ======================================================= */
+  
 
   return (
     <>
-      {/* =====================================================
-          JSON-LD
-      ===================================================== */}
+      
 
       <script
         type="application/ld+json"
@@ -459,9 +427,7 @@ export function Header() {
         }}
       />
 
-      {/* =====================================================
-          HEADER / NAVIGATION
-      ===================================================== */}
+      
 
       <nav
         className="sticky top-0 z-40 border-b border-[#dadce0] bg-white"
@@ -471,9 +437,7 @@ export function Header() {
           {themeStorageWarning}
         </span>
         <div className="container-site mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
-          {/* =================================================
-              LOGO
-          ================================================= */}
+          
 
           <Link
             href="/"
@@ -488,9 +452,7 @@ export function Header() {
             </span>
           </Link>
 
-          {/* =================================================
-              DESKTOP NAVIGATION
-          ================================================= */}
+          
 
           <div className="hidden items-center gap-5 lg:flex">
             <Dropdown
@@ -529,7 +491,7 @@ export function Header() {
               closeDropdown={closeDropdown}
             />
 
-            {/* About */}
+            
 
             <Link
               href="/about"
@@ -541,9 +503,7 @@ export function Header() {
 
           </div>
 
-          {/* =================================================
-              DESKTOP ACTIONS
-          ================================================= */}
+          
 
           <div className="hidden items-center gap-3 lg:flex">
             <button
@@ -574,9 +534,7 @@ export function Header() {
             </Link>
           </div>
 
-          {/* =================================================
-              MOBILE ACTIONS
-          ================================================= */}
+          
 
           <div className="flex items-center gap-1 lg:hidden">
             <button
@@ -620,13 +578,11 @@ export function Header() {
           </div>
         </div>
 
-        {/* =====================================================
-            MOBILE MENU
-        ===================================================== */}
+        
 
         {isMobileMenuOpen && (
           <div className="max-h-[85vh] overflow-y-auto border-t border-slate-100 bg-white px-4 pb-6 pt-2 shadow-inner md:hidden">
-            {/* Calculators */}
+            
 
             <MobileSection title="Calculators">
               {calculatorLinks.map((item) => (
@@ -638,7 +594,7 @@ export function Header() {
               ))}
             </MobileSection>
 
-            {/* Guides */}
+            
 
             <MobileSection title="Guides & Insights">
               {guideLinks.map((item) => (
@@ -650,7 +606,7 @@ export function Header() {
               ))}
             </MobileSection>
 
-            {/* Blog */}
+            
 
             <MobileSection title="Blog">
               <MobileLink
@@ -671,7 +627,7 @@ export function Header() {
               ))}
             </MobileSection>
 
-            {/* About */}
+            
 
             <div className="border-t border-slate-100 pt-2">
               <Link
@@ -683,7 +639,7 @@ export function Header() {
               </Link>
             </div>
 
-            {/* Legal */}
+            
 
             <MobileSection title="Legal">
               {legalLinks.map((item) => (
@@ -695,7 +651,7 @@ export function Header() {
               ))}
             </MobileSection>
 
-            {/* Social */}
+            
 
             <MobileSection title="Social">
               {socialLinks.map((item) => (
@@ -712,7 +668,7 @@ export function Header() {
               ))}
             </MobileSection>
 
-            {/* Free Calculator */}
+            
 
             <div className="px-1 pt-4">
               <Link
@@ -728,9 +684,7 @@ export function Header() {
         )}
       </nav>
 
-      {/* =====================================================
-          SEARCH MODAL
-      ===================================================== */}
+      
 
       {isSearchOpen && (
         <div
@@ -744,7 +698,7 @@ export function Header() {
             className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            {/* Search Header */}
+            
 
             <div className="flex h-14 items-center gap-3 border-b border-slate-100 px-4">
               <Search
@@ -780,7 +734,7 @@ export function Header() {
               </button>
             </div>
 
-            {/* Search Results */}
+            
 
             <div className="max-h-80 overflow-y-auto p-2">
               {isSearching ? (
@@ -827,7 +781,7 @@ export function Header() {
               )}
             </div>
 
-            {/* Search Footer */}
+            
 
             <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-[10px] font-medium text-slate-500">
               <span>
@@ -849,9 +803,7 @@ export function Header() {
   )
 }
 
-/* =========================================================
-   MOBILE SECTION
-========================================================= */
+
 
 function MobileSection({
   title,
@@ -871,9 +823,7 @@ function MobileSection({
   )
 }
 
-/* =========================================================
-   MOBILE LINK
-========================================================= */
+
 
 function MobileLink({
   item,

@@ -1,4 +1,4 @@
-// Single source for the visible FAQ and the FAQPage JSON-LD, so they always match.
+
 export const faqs: { q: string; a: string }[] = [
   {
     q: "Do I need an appointment to visit a Social Security office?",

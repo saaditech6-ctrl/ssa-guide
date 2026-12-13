@@ -157,16 +157,12 @@ export function Footer() {
         </div>
       )}
 
-      {/* =========================================================
-          MAIN FOOTER
-      ========================================================= */}
+      
       <div className="container-site max-w-7xl mx-auto px-4 py-12 sm:py-16">
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10">
 
-          {/* =====================================================
-              BRAND
-          ===================================================== */}
+          
           <div className="lg:col-span-2">
 
             <Link
@@ -182,9 +178,7 @@ export function Footer() {
               </div>
             </Link>
 
-            {/* =================================================
-                SOCIAL MEDIA
-            ================================================= */}
+            
             <div className="mt-6">
 
               <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">
@@ -216,7 +210,7 @@ export function Footer() {
                 ))}
 
 
-                {/* Blog */}
+                
                 <Link
                   href="/blog"
                   aria-label="Visit our blog"
@@ -231,9 +225,7 @@ export function Footer() {
 
           </div>
 
-          {/* =====================================================
-              FOOTER LINK COLUMNS
-          ===================================================== */}
+          
           {Object.entries(footerLinks).map(([section, links]) => (
             <div
               key={section}
@@ -263,9 +255,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* =========================================================
-          DISCLAIMER / TRUST SECTION
-      ========================================================= */}
+      
       <div className="border-t border-white/10 bg-black/20">
 
         <div className="container-site max-w-7xl mx-auto px-4 py-8">
@@ -312,9 +302,7 @@ export function Footer() {
 
           </div>
 
-          {/* =====================================================
-              COPYRIGHT + LEGAL LINKS
-          ===================================================== */}
+          
           <div className="mt-7 pt-6 border-t border-white/5">
 
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">

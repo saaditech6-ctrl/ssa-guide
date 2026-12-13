@@ -198,7 +198,7 @@ export default function SocialSecurity2027NumbersPage() {
         <h2 className="text-xl font-bold text-slate-900">How to cite this page</h2>
         <p className="mt-3 leading-7 text-slate-700">
           “2027 Social Security Numbers,” Social Security Guide Calc,
-          https://www.socialsecurityguidecalc.com/social-security-2027-numbers,
+          https://www.socialsecurityguidecalc.com/social-security-2027-numbers
           reviewed December 4, 2026.
         </p>
       </section>

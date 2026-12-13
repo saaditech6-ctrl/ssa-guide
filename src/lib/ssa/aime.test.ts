@@ -126,7 +126,7 @@ describe("breakEvenAge", () => {
     expect(breakEvenAge(66 * 12, 1000, 70 * 12, 1320)).toBeGreaterThanOrEqual(70)
   })
 
-  // Focused Vitest run: 36 passed; no-COLA crossovers are 78y8m, 82y6m, and 80y5m.
+  
   it("computes no-COLA crossovers for FRA 67", () => {
     const pia = 2000
     const fraMonths = 67 * 12

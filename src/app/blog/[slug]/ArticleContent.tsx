@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, Clock, User, Calendar, Headphones, PlayCircle, Share2 } from "lucide-react"
+import { ArrowLeft, Clock, User, Calendar, PlayCircle, Share2 } from "lucide-react"
 import { Article } from "@/lib/articles"
 import { formatArticleDate } from "@/lib/article-date"
 import Image from "next/image"
@@ -14,7 +14,7 @@ function calculateReadTime(content: string) {
   return `${minutes} min read`
 }
 
-// 📌 مكون أزرار المشاركة المخصص (Social Share Bar)
+
 function ShareBar({ title, slug, image }: { title: string; slug: string; image?: string }) {
   const baseUrl = "https://www.socialsecurityguidecalc.com"
   const articleUrl = encodeURIComponent(`${baseUrl}/blog/${slug}`)
@@ -33,7 +33,7 @@ function ShareBar({ title, slug, image }: { title: string; slug: string; image?:
       </div>
 
       <div className="flex items-center gap-2">
-        {/* Pinterest Save Button */}
+        
         <a
           href={pinUrl}
           target="_blank"
@@ -47,7 +47,7 @@ function ShareBar({ title, slug, image }: { title: string; slug: string; image?:
           <span>Save</span>
         </a>
 
-        {/* Facebook Button */}
+        
         <a
           href={fbUrl}
           target="_blank"
@@ -57,7 +57,7 @@ function ShareBar({ title, slug, image }: { title: string; slug: string; image?:
           <span>Facebook</span>
         </a>
 
-        {/* X / Twitter Button */}
+        
         <a
           href={xUrl}
           target="_blank"
@@ -74,7 +74,7 @@ function ShareBar({ title, slug, image }: { title: string; slug: string; image?:
 export default function ArticleContent({ article }: { article: Article }) {
   const router = useRouter()
 
-  // تحميل سكريبت Pinterest التفاعلي
+  
   useEffect(() => {
     const script = document.createElement("script")
     script.src = "//assets.pinterest.com/js/pinit.js"
@@ -89,32 +89,11 @@ export default function ArticleContent({ article }: { article: Article }) {
     }
   }, [])
 
-  // 🎯 دالة معالجة الـ HTML لحقن الأوديو والفيديو في أماكنهما المحددة تلقائياً
+  
   const renderStructuredContent = () => {
     const content = article.content
 
-    // مكون الأوديو
-    const AudioComponent = article.audioUrl ? (
-      <section className="my-8 bg-[#0f172a] text-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-800">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="p-2 bg-slate-800 rounded-lg text-slate-200">
-            <Headphones className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="font-bold text-sm sm:text-base leading-none text-slate-100">
-              Listen to the Article Overview
-            </h3>
-            <p className="text-xs text-slate-400 mt-1">{article.title}</p>
-          </div>
-        </div>
-        <audio controls className="w-full h-10 accent-[#e4b325]">
-          <source src={article.audioUrl} type="audio/mpeg" />
-          Your browser does not support the audio element.
-        </audio>
-      </section>
-    ) : null
-
-    // مكون الفيديو
+    
     const VideoComponent = article.videoUrl ? (
       <section className="my-8 bg-[#0f172a] text-white p-4 sm:p-6 rounded-2xl shadow-md border border-slate-800">
         <div className="flex items-center gap-3 mb-4">
@@ -157,8 +136,7 @@ export default function ArticleContent({ article }: { article: Article }) {
 
     return (
       <>
-        {/* Keep article markup intact so wrappers cannot be split across DOM nodes. */}
-        {AudioComponent}
+        
         <div className={proseClasses} dangerouslySetInnerHTML={{ __html: content }} />
         {VideoComponent}
       </>
@@ -167,7 +145,7 @@ export default function ArticleContent({ article }: { article: Article }) {
 
   return (
     <article className="max-w-3xl mx-auto px-4 py-6">
-      {/* Navigation Button */}
+      
       <button
         type="button"
         onClick={() => router.back()}
@@ -176,7 +154,7 @@ export default function ArticleContent({ article }: { article: Article }) {
         <ArrowLeft size={16} className="group-hover:-translate-x-0.5 transition-transform" /> Back to feed
       </button>
 
-      {/* Article Header */}
+      
       <header className="space-y-4 mb-6">
         <span className="inline-block text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-slate-200/80 text-[#163d7d]">
           {article.category}
@@ -212,7 +190,7 @@ export default function ArticleContent({ article }: { article: Article }) {
         </div>
       </header>
 
-      {/* Featured Cover Image مع زر Pinterest العائم */}
+      
       {article.image && (
         <div className="relative w-full aspect-video mb-6 overflow-hidden rounded-2xl border border-slate-200/80 shadow-xs bg-slate-100 group">
           <Image
@@ -224,7 +202,7 @@ export default function ArticleContent({ article }: { article: Article }) {
             className="object-cover"
           />
 
-          {/* زر Pinterest يظهر أعلى يسار الصورة المباشرة */}
+          
           <div className="absolute top-3 left-3 z-20">
             <a
               href={`https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(`https://www.socialsecurityguidecalc.com/blog/${article.slug}`)}&media=${encodeURIComponent(`https://www.socialsecurityguidecalc.com${article.image}`)}&description=${encodeURIComponent(article.title)}`}
@@ -241,15 +219,15 @@ export default function ArticleContent({ article }: { article: Article }) {
         </div>
       )}
 
-      {/* شريط المشاركة والحفظ (Share Bar) أعلى المقال */}
+      
       <ShareBar title={article.title} slug={article.slug} image={article.image} />
 
-      {/* Main Body Content Block */}
+      
       <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 shadow-xs">
         {renderStructuredContent()}
       </div>
 
-      {/* شريط المشاركة والحفظ أسفل المقال للختام */}
+      
       <div className="mt-8">
         <ShareBar title={article.title} slug={article.slug} image={article.image} />
       </div>

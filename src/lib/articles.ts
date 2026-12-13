@@ -49,8 +49,6 @@ export interface Article {
   relatedTools?: { href: string; label: string; description: string }[];
   videoUrl?: string;
   videoTitle?: string;
-  audioUrl?: string;
-  audioDescription?: string;
 }
 
 export const articles: Article[] = [
@@ -2106,10 +2104,6 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "8 min read",
     featured: false,
-    audioUrl: "/audio/highest-social-security-benefit-per-month.mp3",
-    audioDescription: "Audio overview covering 2026 benefit caps ($5,181 at 70); article text below is updated for official 2027 caps ($5,358 at 70).",
-    videoUrl: "https://www.youtube.com/embed/VUlMYIIAyVQ",
-    videoTitle: "How to Get the Maximum Social Security Benefit",
     content: `<p>The highest possible <strong>Social Security</strong> retirement benefit is <strong>$5,358 per month</strong> in 2027, up from $5,181 in 2026. Reaching that ceiling requires delaying your claim until age 70 and earning at or above the annual Social Security taxable maximum for at least 35 years. Most retirees receive far less — SSA estimates the average retired-worker benefit in January 2027 is roughly <strong>$2,170 per month</strong> after the 3.6% COLA.</p>
 
 <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4">

@@ -17,13 +17,13 @@ export async function sendContactForm(
   const subject = (formData.get("subject") as string)?.trim()
   const message = (formData.get("message") as string)?.trim()
 
-  // 1. حقل الحماية الخفي للروبوتات (Honeypot)
+  
   const honeypot = formData.get("_gotcha") as string
   if (honeypot) {
     return { success: true }
   }
 
-  // 2. التحقق من صحة المدخلات على مستوى الخادم
+  
   if (!name || !email || !message) {
     return { success: false, error: true, message: "Please fill in all required fields." }
   }

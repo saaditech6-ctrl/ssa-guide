@@ -37,7 +37,7 @@ const earningsExample = calculateEarningsTest(
 )
 
 export default function EarningsTestCalculator() {
-  // Input states
+  
   const [selectedYear, setSelectedYear] = useState<2026 | 2027>(2027)
   const [annualEarnings, setAnnualEarnings] = useState<string>(
     String(EARNINGS_TEST_EXAMPLE.annualEarnings),
@@ -46,7 +46,7 @@ export default function EarningsTestCalculator() {
 
   const activeParams = selectedYear === 2027 ? SSA_2027 : SSA_2026
 
-  // Calculated results
+  
   const result = useMemo(() => {
     const earnings = Math.max(0, Number.parseFloat(annualEarnings) || 0)
     return calculateEarningsTest(
@@ -62,7 +62,7 @@ export default function EarningsTestCalculator() {
     <div className="bg-slate-50 min-h-screen py-12">
       <div className="container-site max-w-5xl mx-auto px-4">
 
-        {/* Navigation Link */}
+        
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors mb-6 group"
@@ -79,7 +79,7 @@ export default function EarningsTestCalculator() {
           </ol>
         </nav>
 
-        {/* Header Hero Section */}
+        
         <div className="relative bg-[#071530] text-white p-6 sm:p-10 rounded-3xl shadow-md mb-8 overflow-hidden">
           <div className="absolute right-6 bottom-0 top-0 my-auto h-40 w-40 text-white/5 pointer-events-none hidden md:flex items-center justify-center">
             <TrendingUp size={160} strokeWidth={1} />
@@ -100,17 +100,17 @@ export default function EarningsTestCalculator() {
 
         <WhyTrustCalculator />
 
-        {/* Calculator Grid */}
+        
         <div className="grid lg:grid-cols-12 gap-8 mb-12 items-start">
 
-          {/* User Input Section */}
+          
           <div className="bg-white border border-slate-200/70 p-6 sm:p-8 rounded-3xl shadow-sm lg:col-span-5 flex flex-col gap-6">
             <h2 className="text-xl font-bold text-[#071530] border-b border-slate-100 pb-4 flex items-center gap-2">
               <DollarSign size={20} className="text-amber-500 bg-amber-500/10 p-0.5 rounded-md" />
               1. Your Financial Input
             </h2>
 
-            {/* Year Selector */}
+            
             <fieldset>
               <legend className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                 Select SSA Limit Year
@@ -134,7 +134,7 @@ export default function EarningsTestCalculator() {
               </div>
             </fieldset>
 
-            {/* Annual Income Input */}
+            
             <div>
               <label htmlFor="wages-input" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
                 Estimated Annual Income ($)
@@ -163,7 +163,7 @@ export default function EarningsTestCalculator() {
               </div>
             </div>
 
-            {/* FRA Milestone Selection */}
+            
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
                 2. Full Retirement Age (FRA) Milestone
@@ -202,7 +202,7 @@ export default function EarningsTestCalculator() {
             </div>
           </div>
 
-          {/* Dynamic Results Card */}
+          
           <div className="lg:col-span-7 flex flex-col gap-6 h-full">
             <div className="bg-white border border-slate-200 p-6 sm:p-8 rounded-3xl shadow-sm flex flex-col justify-between h-full min-h-[420px]">
 
@@ -222,7 +222,7 @@ export default function EarningsTestCalculator() {
                     </div>
                   </div>
 
-                  {/* Visual Bar Breakdown */}
+                  
                   <div>
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Visualizing Income Breakdown</h3>
                     <div className="h-7 w-full rounded-full bg-slate-100 overflow-hidden flex border border-slate-200/50 p-0.5">
@@ -247,7 +247,7 @@ export default function EarningsTestCalculator() {
                     </div>
                   </div>
 
-                  {/* Detailed Numbers */}
+                  
                   <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-5">
                     <div className="bg-slate-50/70 p-4 rounded-xl border border-slate-100">
                       <span className="text-xs text-slate-400 block mb-1">Allowed {selectedYear} Limit:</span>

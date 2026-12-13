@@ -12,7 +12,7 @@ interface WhyTrustCalculatorProps {
   className?: string
 }
 
-// نقاط الثقة الافتراضية
+
 const defaultPoints: TrustPoint[] = [
   {
     icon: BadgeCheck,

@@ -158,7 +158,7 @@ const officialSources = [
 export default function RetirementGuidePage() {
   const baseUrl = "https://www.socialsecurityguidecalc.com"
 
-  // Article and breadcrumb structured data; FAQs remain visible in the article.
+  
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -210,13 +210,13 @@ export default function RetirementGuidePage() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Schema Markup Inserted Dynamic Injection */}
+      
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero Header Zone */}
+      
       <header className="bg-gradient-to-br from-[#071530] via-[#0b2045] to-[#102e60] py-14 text-white">
         <div className="container-site max-w-5xl mx-auto px-4">
           <Link href="/guides" className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors mb-6 group">
@@ -245,11 +245,11 @@ export default function RetirementGuidePage() {
         </div>
       </header>
 
-      {/* Main Content & Sidebar Container */}
+      
       <div className="container-site max-w-5xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           
-          {/* Main Article Body */}
+          
           <article className="lg:col-span-2 space-y-6">
             <div className="bg-white border border-slate-200/60 rounded-2xl p-6 sm:p-8 shadow-sm">
               <div className="space-y-8">
@@ -284,10 +284,10 @@ export default function RetirementGuidePage() {
             </div>
           </article>
 
-          {/* Sticky Sidebar */}
+          
           <aside className="space-y-6 lg:sticky lg:top-24">
             
-            {/* Related Calculators Box */}
+            
             <div className="bg-[#071530] text-white rounded-2xl p-5 shadow-sm border border-white/5">
               <h3 className="font-bold text-xs tracking-wider uppercase text-amber-400 flex items-center gap-2 mb-4 font-sans">
                 <Calculator size={15} /> Related Calculators
@@ -310,7 +310,7 @@ export default function RetirementGuidePage() {
               </div>
             </div>
 
-            {/* Recommended Guides Box */}
+            
             <div className="bg-white border border-slate-200/60 rounded-2xl p-5 shadow-sm">
               <h3 className="font-bold text-xs text-[#071530] uppercase tracking-wider flex items-center gap-2 mb-4 font-sans">
                 <BookOpen size={15} className="text-amber-500" /> More Guides
@@ -336,7 +336,7 @@ export default function RetirementGuidePage() {
               </div>
             </div>
 
-            {/* SSA Official Contact Box */}
+            
             <div className="bg-blue-50/50 border border-blue-100 rounded-2xl p-5 space-y-2">
               <h3 className="font-bold text-[#071530] text-xs uppercase tracking-wider flex items-center gap-1.5 font-sans">
                 <Phone size={14} className="text-blue-600" /> Official SSA

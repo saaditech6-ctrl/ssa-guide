@@ -46,7 +46,7 @@ export default function VideoPlayer({
           allowFullScreen
         ></iframe>
       </div>
-      {/* Schema تلقائي للسيو */}
+      
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}

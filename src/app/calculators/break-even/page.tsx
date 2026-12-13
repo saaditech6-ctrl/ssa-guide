@@ -12,18 +12,18 @@ interface ChartDataPoint {
 }
 
 export default function BreakEvenCalculator() {
-  // Inputs
+  
   const [earlyAge, setEarlyAge] = useState<number>(62)
   const [earlyAmount, setEarlyAmount] = useState<string>("1500")
   const [delayedAge, setDelayedAge] = useState<number>(67)
   const [delayedAmount, setDelayedAmount] = useState<string>("2100")
 
-  // Results
+  
   const [breakEvenAge, setBreakEvenAge] = useState<number | null>(null)
   const [months, setMonths] = useState<number>(0)
   const [totalAtBreakEven, setTotalAtBreakEven] = useState<number | null>(null)
 
-  // Dynamic chart array
+  
   const [chartData, setChartData] = useState<ChartDataPoint[] | null>(null)
 
   const handleCalculate = (e: React.FormEvent) => {
@@ -73,12 +73,12 @@ export default function BreakEvenCalculator() {
     <div className="bg-slate-50 min-h-screen py-12">
       <div className="container-site max-w-6xl mx-auto px-4">
 
-        {/* Back link */}
+        
         <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-amber-600 transition-colors mb-6">
           <ArrowLeft size={16} /> Back to Dashboard
         </Link>
 
-        {/* Header card */}
+        
         <div className="relative bg-[#071530] text-white p-6 sm:p-8 rounded-2xl shadow-sm mb-8 overflow-hidden">
           <div className="absolute right-4 bottom-0 top-0 my-auto h-32 w-32 text-white/5 pointer-events-none hidden md:flex items-center justify-center">
             <Scale size={128} strokeWidth={1} />
@@ -99,10 +99,10 @@ export default function BreakEvenCalculator() {
 
         <WhyTrustCalculator />
 
-        {/* Calculator and chart */}
+        
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-12">
 
-          {/* Input controls */}
+          
           <div className="lg:col-span-2 space-y-6">
             <form onSubmit={handleCalculate} className="bg-white border border-slate-200/60 p-6 rounded-2xl shadow-sm flex flex-col gap-5">
               <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
@@ -110,7 +110,7 @@ export default function BreakEvenCalculator() {
                 <h2 className="font-bold text-sm text-[#071530] uppercase tracking-wider">Adjustment Parameters</h2>
               </div>
 
-              {/* Option 1 */}
+              
               <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
                 <h2 className="text-xs font-bold text-rose-600 uppercase tracking-wider mb-3">
                   Option 1: Claim Early
@@ -127,7 +127,7 @@ export default function BreakEvenCalculator() {
                 </div>
               </div>
 
-              {/* Option 2 */}
+              
               <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100">
                 <h2 className="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-3">
                   Option 2: Delay Claiming
@@ -158,7 +158,7 @@ export default function BreakEvenCalculator() {
             </div>
           </div>
 
-          {/* Chart & results */}
+          
           <div className="lg:col-span-3 flex flex-col">
             {breakEvenAge !== null && chartData ? (
               <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm flex-1 flex flex-col justify-between gap-6">
@@ -243,7 +243,7 @@ export default function BreakEvenCalculator() {
 
         </div>
 
-        {/* Math Framework Article */}
+        
         <article className="prose prose-slate max-w-none bg-white border border-slate-200/60 p-6 sm:p-10 rounded-2xl shadow-sm text-left mt-12">
           <div className="flex items-center gap-2 mb-4">
             <BookOpen className="text-amber-500" size={24} />

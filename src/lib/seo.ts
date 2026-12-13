@@ -6,15 +6,15 @@ export const SITE_NAME = "Social Security Guide Calc"
 type BuildMetadataInput = {
   title: string
   description: string
-  /** Path starting with "/", e.g. "/calculators". Used for the canonical and og:url. */
+  
   path: string
-  /** Absolute title (skips the root "| Social Security Guide Calc" template). */
+  
   absoluteTitle?: boolean
   image?: string
   noindex?: boolean
 }
 
-/** One place that builds title, description, canonical, Open Graph and Twitter metadata. */
+
 export function buildMetadata({ title, description, path, absoluteTitle, image, noindex }: BuildMetadataInput): Metadata {
   const url = `${SITE_URL}${path === "/" ? "" : path}`
   const images = [{ url: image ?? "/og-image.png", width: 1200, height: 630, alt: SITE_NAME }]

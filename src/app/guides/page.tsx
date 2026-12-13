@@ -70,7 +70,7 @@ const guides = [
 export default function GuidesPage() {
   const baseUrl = "https://www.socialsecurityguidecalc.com"
 
-  // Structured Data (ItemList + BreadcrumbList)
+  
   const jsonLdSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -110,13 +110,13 @@ export default function GuidesPage() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Schema.org Structured Data */}
+      
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
       />
 
-      {/* Hero Header Zone */}
+      
       <header className="bg-gradient-to-br from-[#071530] via-[#0b2045] to-[#102e60] pt-28 pb-16 text-white border-b border-white/10">
         <div className="container-site max-w-4xl mx-auto px-4">
           <span className="text-amber-400 font-bold uppercase tracking-wider text-xs block mb-3">
@@ -131,7 +131,7 @@ export default function GuidesPage() {
         </div>
       </header>
 
-      {/* Main Guides List Section */}
+      
       <div className="container-site max-w-4xl mx-auto px-4 py-12">
         <section aria-label="Guides Collection" className="flex flex-col gap-4">
           {guides.map((guide) => {
@@ -154,12 +154,12 @@ export default function GuidesPage() {
                 href={guide.href}
                 className="group bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col sm:flex-row items-start sm:items-center gap-5"
               >
-                {/* Icon Container */}
+                
                 <div className="w-12 h-12 bg-slate-50 border border-slate-100 text-[#1e4f9c] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-amber-50 group-hover:text-amber-700 transition-colors">
                   <IconComponent size={24} strokeWidth={1.75} />
                 </div>
 
-                {/* Details Area */}
+                
                 <div className="flex-1 space-y-1.5 w-full">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <h2 className="font-playfair text-lg sm:text-xl font-bold text-[#071530] group-hover:text-amber-600 transition-colors m-0">
@@ -182,7 +182,7 @@ export default function GuidesPage() {
                   </div>
                 </div>
 
-                {/* Interactive Arrow Indicator */}
+                
                 <div className="hidden sm:flex text-slate-300 group-hover:text-amber-600 transition-all transform group-hover:translate-x-1 pl-2">
                   <ArrowRight size={20} />
                 </div>

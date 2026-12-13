@@ -1,6 +1,6 @@
 import { computePia } from "./ssa/aime"
 
-/** Full retirement age in months for the supported birth-year range. */
+
 export function fraMonthsForBirthYear(birthYear: number): number {
   if (!Number.isInteger(birthYear) || birthYear < 1943) {
     throw new RangeError("Full retirement age data is supported for birth years 1943 and later.")
@@ -17,12 +17,12 @@ export function formatFra(months: number): string {
   return rest === 0 ? `${years}` : `${years} and ${rest} months`
 }
 
-/** Compatibility helper for examples that still use the 2026 eligibility formula. */
+
 export function calcPia(aime: number, eligibilityYear = 2026): number {
   return computePia(aime, eligibilityYear)
 }
 
-/** Monthly benefit when claiming at claimMonths (age x 12) for a person with the given FRA (in months). */
+
 export function benefitAtAge(pia: number, claimMonths: number, fraMonths: number): number {
   const diff = claimMonths - fraMonths
   let adjustment = 1

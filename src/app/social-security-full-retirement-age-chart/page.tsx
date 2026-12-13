@@ -126,7 +126,7 @@ export default function SocialSecurityFullRetirementAgeChartPage() {
         <h2 className="text-xl font-bold text-slate-900">How to cite this page</h2>
         <p className="mt-3 leading-7 text-slate-700">
           “2027 Social Security Full Retirement Age Chart,” Social Security Guide
-          Calc, https://www.socialsecurityguidecalc.com/social-security-full-retirement-age-chart,
+          Calc, https://www.socialsecurityguidecalc.com/social-security-full-retirement-age-chart
           reviewed December 12, 2026.
         </p>
         <p className="mt-4">

@@ -1,5 +1,5 @@
-// Source: SSA Office of the Chief Actuary, https://www.ssa.gov/oact/cola/AWI.html
-// 2025 source: https://www.ssa.gov/oact/cola/familymax.html
+
+
 export const AWI: Readonly<Record<number, number>> = {
   1951: 2799.16, 1952: 2973.32, 1953: 3139.44, 1954: 3155.64, 1955: 3301.44,
   1956: 3532.36, 1957: 3641.72, 1958: 3673.8, 1959: 3855.8, 1960: 4007.12,
