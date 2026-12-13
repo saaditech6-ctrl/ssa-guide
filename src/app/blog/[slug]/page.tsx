@@ -171,7 +171,7 @@ export async function generateMetadata(
       modifiedTime: getArticleLastModified(article),
       authors: [article.author || "Social Security Guide Calc"],
       tags: [...new Set(keywordList)],
-      images: imageUrl ? [{ url: imageUrl, alt: article.title, width: 1200, height: 630 }] : undefined,
+      images: imageUrl ? [{ url: imageUrl, alt: article.imageAlt, width: 1200, height: 675 }] : undefined,
     },
     twitter: {
       card: imageUrl ? "summary_large_image" : "summary",

@@ -80,8 +80,8 @@ export const articles: Article[] = [
     secondaryKeywords: ["COLA increase 2027", "Social Security raise 2027", "3.6% COLA", "2027 benefit increase"],
     searchIntent: "Find the official 2027 COLA, learn when it starts, and work out how it changes a net Social Security check.",
     excerpt: "SSA announced a 3.6% cost-of-living adjustment for 2027. Here is when it starts, how CMS's $209.40 Part B premium affects your net raise, and the new 2027 SSA limits.",
-    image: "/images/cola-2027-estimate-cover.webp",
-    imageAlt: "2027 Social Security COLA guide cover image, Social Security Guide Calc",
+    image: "/images/articles/cola-updates.webp",
+    imageAlt: "An upward benefit chart and updated payment card illustrate the 2027 Social Security cost-of-living increase.",
     category: "COLA Updates",
     author: "Amine Saadi",
     date: "2026-05-05",
@@ -151,8 +151,8 @@ export const articles: Article[] = [
     secondaryKeywords: ["IRMAA surcharge 2027", "Medicare premiums 2027", "Part A deductible 2027", "Part D out of pocket cap 2027"],
     searchIntent: "Find official 2027 Medicare costs, Part B premiums, Part D caps, and IRMAA surcharges to plan retirement healthcare expenses.",
     excerpt: "CMS finalized 2027 Medicare costs: the Part B standard premium rises to $209.40/month, the Part B deductible is $292, and the Part D out-of-pocket cap is $2,400. See full 2027 IRMAA brackets.",
-    image: "/images/medicare-2027-costs-cover.webp",
-    imageAlt: "2027 Medicare Part B Premium & IRMAA Official Rates - Social Security Guide Calc",
+    image: "/images/articles/medicare-2027-costs-premiums-guide.webp",
+    imageAlt: "A Medicare card, medical cross, and cost summary illustrate 2027 premiums and deductibles.",
     category: "Medicare",
     author: "Amine Saadi",
     date: "2026-06-02",
@@ -316,8 +316,8 @@ export const articles: Article[] = [
     metaTitle: "Social Security COLA History: Every Year (1975–2027)",
     metaDescription: "Every Social Security COLA since 1975 in one table, from 14.3% in 1980 and the 8.7% recent high to 3.6% for 2027, with long-run and 10-year averages.",
     excerpt: "Analyze every Social Security COLA since 1975, from 0% lows and the 8.7% recent high (2023) to the 14.3% all-time peak (1980) and 3.6% in 2027.",
-    image: "/images/historical-cola-increases-cover.webp",
-    imageAlt: "Historical Social Security COLA Increases 1975-2027 Chart - Social Security Guide Calc",
+    image: "/images/articles/historical-social-security-cola-increases.webp",
+    imageAlt: "A timeline of varied annual benefit adjustments illustrates Social Security COLA history since 1975.",
     category: "COLA Updates",
     author: "Amine Saadi",
     date: "2026-07-14",
@@ -390,8 +390,8 @@ export const articles: Article[] = [
     metaTitle: "SSDI Asset Limit: 2026–2027 Rules for Savings & Homes",
     metaDescription: "Does SSDI have an asset limit? No. Learn why your savings, home, and 401(k) do not disqualify you from SSDI, plus 2026 and 2027 SGA earnings rules.",
     excerpt: "SSDI has NO asset limit. Discover why you can own a home, have savings, and still qualify if you meet the 2026–2027 SGA work-earnings rules.",
-    image: "/images/ssdi-asset-limit-cover.webp",
-    imageAlt: "SSDI Asset Limits and Resource Rules Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/does-ssdi-have-an-asset-limit.webp",
+    imageAlt: "A home and protected savings jar illustrate how SSDI eligibility differs from asset-tested programs.",
     category: "Disability",
     author: "Amine Saadi",
     date: "2026-07-15",
@@ -505,8 +505,8 @@ export const articles: Article[] = [
     secondaryKeywords: ["early claiming reduction percentage", "delayed retirement credit bonus", "monthly benefit amount by age", "full retirement age benefit percentage"],
     searchIntent: "Compare Social Security monthly benefits at different claiming ages to determine the best claiming strategy.",
     excerpt: "Compare how claiming at 62, FRA 67, or 70 changes a Social Security benefit, and see how COLA and discount-rate assumptions affect break-even timing.",
-    image: "/images/age-62-vs-67-vs-70-cover.webp",
-    imageAlt: "Social Security Age 62 vs 67 vs 70 Comparison Chart - Social Security Guide Calc",
+    image: "/images/articles/social-security-age-62-vs-67-vs-70.webp",
+    imageAlt: "Three age markers compare Social Security claiming at 62, full retirement age 67, and 70.",
     category: "Retirement Planning",
     author: "Amine Saadi",
     date: "2026-07-16",
@@ -655,8 +655,8 @@ export const articles: Article[] = [
     metaTitle: "SSDI Application Guide 2026–2027: Steps & Documents",
     metaDescription: "Learn how to apply for SSDI in 2026 and 2027, check work-credit and SGA income rules ($1,770 in 2027), gather medical records, and appeal denials.",
     excerpt: "Discover how to navigate 2026 and 2027 SGA rules, gather critical medical evidence, verify work credits, and apply online with streamlined SSA forms.",
-    image: "/images/apply-for-disability-cover.webp",
-    imageAlt: "How to Apply for Social Security Disability Step-by-Step Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/how-to-apply-for-disability.webp",
+    imageAlt: "A completed checklist and organized records illustrate the SSDI application process.",
     category: "Disability",
     author: "Amine Saadi",
     date: "2026-07-18",
@@ -749,8 +749,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "9 min read",
     featured: false,
-    image: "/images/social-security-early-retirement-penalty-62.webp",
-    imageAlt: "Social Security Early Retirement Penalty at Age 62 Analysis - Social Security Guide Calc",
+    image: "/images/articles/social-security-early-retirement-penalty-62.webp",
+    imageAlt: "An age-62 clock and a reduced benefit line illustrate the tradeoff of claiming early.",
     content: `<p>Filing for Social Security at 62 feels like a win — money in your pocket years before full retirement age. But that early start comes with a permanent trade-off that many retirees underestimate. Understanding the exact size of that trade-off before you file is the difference between a confident retirement and a costly surprise.</p>
 
 <h2>What Is the Social Security Early Retirement Penalty?</h2>
@@ -792,15 +792,7 @@ export const articles: Article[] = [
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/benefits/retirement/planner/1960.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Social Security Administration – Benefits Planner for Those Born in 1960 or Later</a></p>
 
 <figure class="my-6 p-4 bg-slate-50 border border-slate-200 rounded-lg">
-  <img 
-    src="/images/social-security-early-retirement-penalty-62-info.webp" 
-    alt="Chart showing Social Security benefit reduction and credit percentages by claiming age from 62 (70%) to 70 (124%)" 
-    width="644"
-    height="408"
-    sizes="(max-width: 768px) 100vw, 768px"
-    loading="lazy"
-    class="w-full h-auto rounded-lg mb-2"
-  />
+  <img src="/images/articles/social-security-early-retirement-claiming-ages.webp" alt="A comparison chart shows 70% of full benefits at 62, 100% at full retirement age 67, and 124% at age 70." width="1200" height="675" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" class="w-full h-auto rounded-lg mb-2" />
   <figcaption class="text-sm text-slate-600 font-medium">
     <strong>Infographic Breakdown:</strong> Monthly checks scale from 70% of full benefits at age 62 up to 100% at full retirement age 67, and up to 124% by delaying until age 70.
   </figcaption>
@@ -874,8 +866,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "6 min read",
     featured: false,
-    image: "/images/supplemental-security-income.webp",
-    imageAlt: "Supplemental Security Income 2026-2027 Eligibility and Resource Rules - Social Security Guide Calc",
+    image: "/images/articles/supplemental-security-income.webp",
+    imageAlt: "A resource jar and eligibility checklist illustrate SSI's income and asset rules.",
     content: `<p>Supplemental Security Income (SSI) is a federal benefit program administered by the Social Security Administration (SSA). It provides monthly financial assistance to eligible people with limited income and resources who are age 65 or older, blind, or have a qualifying disability. Understanding the income rules, resource limits, and 2026–2027 payment rates can help you determine whether you may qualify.</p>
 
 <h2>What Is Supplemental Security Income (SSI)?</h2>
@@ -937,7 +929,7 @@ export const articles: Article[] = [
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/ssi/text-resources-ussi.htm" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Social Security Administration</a></p>
 
 <h2>SSI Eligibility Process at a Glance</h2>
-<img src="/images/supplemental-security-income-infographic.webp" alt="Infographic illustrating the SSI eligibility process" width="2240" height="1260" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" class="my-6 mx-auto max-w-full h-auto">
+<img src="/images/articles/ssi-application-lifecycle.webp" alt="A six-step SSI process moves from eligibility and financial screening through application, review, and notice." width="1200" height="675" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" class="my-6 mx-auto max-w-full h-auto">
 
 <h2>How Much Does SSI Pay in 2026 and 2027?</h2>
 <p>The federal benefit rate is updated annually based on the Cost-of-Living Adjustment (COLA). For 2027, SSA increased SSI by 3.6% to <strong>$1,029/month</strong> for an individual and <strong>$1,544/month</strong> for an eligible couple (beginning December 31, 2026). See <a href="/blog/ssi-payment-amounts-2027">SSI payment amounts in 2027</a> for full calculation examples and payment dates.</p>
@@ -1022,8 +1014,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "6 min read",
     featured: false,
-    image: "/images/irs-tax-withholding-estimator-guide.webp",
-    imageAlt: "IRS Tax Withholding Estimator Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/irs-tax-withholding-estimator-guide.webp",
+    imageAlt: "A tax form, calculator, and withholding sliders illustrate retirement tax planning.",
     content: `<p class="text-lg text-slate-700 leading-relaxed mb-6">Ensuring the proper amount of federal income tax is withheld from your wages, pension payments, or Social Security benefits is critical to maintaining financial stability. Underwithholding can result in unexpected tax liabilities and underpayment penalties, while overwithholding reduces your regular monthly take-home income.</p>
 
 <h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4">What is the IRS Tax Withholding Estimator?</h2>
@@ -1115,8 +1107,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "6 min read",
     featured: false,
-    image: "/images/social-security-delayed-retirement-credits.webp",
-    imageAlt: "Social Security Delayed Retirement Credits 8 Percent Raise Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/social-security-delayed-retirement-credits.webp",
+    imageAlt: "A rising benefit line and age-70 marker illustrate Social Security delayed retirement credits.",
     content: `<p>Waiting to claim Social Security is one of the few guaranteed ways to raise a retirement check for life. For every month you hold off past full retirement age, the Social Security Administration adds a delayed retirement credit to your benefit — and those credits keep accumulating until age 70.</p>
 
 <h2>What Are Social Security Delayed Retirement Credits?</h2>
@@ -1219,8 +1211,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "6 min read",
     featured: false,
-    image: "/images/check-how-much-social-security-i-will-get.webp",
-    imageAlt: "Check Social Security Benefit Amount Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/check-how-much-social-security-i-will-get.webp",
+    imageAlt: "A benefit statement and monthly payment chart illustrate how to check an estimated Social Security amount.",
     content: `<p>Planning for retirement starts with knowing what income you can count on. The Social Security Administration (SSA) gives every worker free, direct access to a personalized benefit estimate — you don't need to guess or rely on generic averages.</p>
 
 <h2>How Can I Check How Much I Will Get From Social Security?</h2>
@@ -1327,8 +1319,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "8 min read",
     featured: false,
-    image: "/images/social-security-survivor-benefits-guide.webp",
-    imageAlt: "Social Security Survivor Benefits for Widows and Widowers Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/social-security-survivor-benefits-guide.webp",
+    imageAlt: "Two linked benefit paths and a protective arch illustrate Social Security survivor benefits.",
     content: `<p>Social Security survivor benefits provide monthly cash payments to the surviving spouse and dependents of a deceased worker who earned enough Social Security work credits. Depending on your age and situation, a surviving widow or widower can receive between 71.5% and 100% of the deceased worker's basic benefit amount. Eligible surviving spouses can claim these monthly benefits starting as early as age 60, or age 50 if disabled.</p>
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/pubs/EN-05-10084.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">SSA Publication No. 05-10084</a></p>
 
@@ -1456,8 +1448,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "7 min read",
     featured: false,
-    image: "/images/can-you-collect-survivor-benefits-and-your-own-social-security-at-the-same-time.webp",
-    imageAlt: "Dual Entitlement Rules for Survivor and Retirement Benefits Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/can-you-collect-survivor-benefits-and-your-own-social-security-at-the-same-time.webp",
+    imageAlt: "Two benefit cards feed into one payment path to illustrate survivor and retirement benefit coordination.",
     content: `<p class="text-lg text-slate-700 leading-relaxed mb-6">You cannot collect full payments from survivor benefits and your own Social Security retirement benefits simultaneously. Under federal dual entitlement rules, the Social Security Administration pays your earned retirement benefit first, then tops it off with a supplemental survivor payment up to the higher amount.</p>
 
 <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4 my-6">
@@ -1537,8 +1529,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "8 min read",
     featured: false,
-    image: "/images/social-security-benefits-for-children-after-parent-death.webp",
-    imageAlt: "Social Security Survivor Benefits for Children Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/social-security-benefits-for-children-after-parent-death.webp",
+    imageAlt: "A child figure beneath a protective arch illustrates survivor benefits for eligible children.",
     content: `<p>Eligible minor children can receive <strong>Social Security benefits for children after a parent's death</strong> equal to 75% of the deceased parent's primary insurance amount. To qualify, a child must be unmarried and under age 18, up to age 19 if enrolled full-time in elementary or secondary school, or any age if disabled before turning 22.</p>
 
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/pubs/EN-05-10085.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Social Security Administration (PDF)</a></p>
@@ -1644,8 +1636,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "7 min read",
     featured: false,
-    image: "/images/how-to-apply-for-supplemental-security-income.webp",
-    imageAlt: "How to Apply for Supplemental Security Income SSI Step-by-Step Guide 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/how-to-apply-for-supplemental-security-income.webp",
+    imageAlt: "A three-step application checklist illustrates how to prepare and apply for SSI.",
     content: `<p>You can apply for Supplemental Security Income (SSI) online, by phone, or in person at a Social Security office, depending on your age and situation. Most applicants complete a phone or in-person interview with an SSI specialist, provide documentation of income and resources, and then wait for a decision.</p>
 
 <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4 my-6">
@@ -1739,8 +1731,8 @@ export const articles: Article[] = [
     metaTitle: "WEP and GPO Repeal: Social Security Fairness Act",
     metaDescription: "The Social Security Fairness Act repealed WEP and GPO. See who qualifies, retroactive payment rules, and what to do if you never applied under GPO.",
     excerpt: "The Social Security Fairness Act eliminated WEP and GPO, restoring full benefits to millions of teachers, firefighters, and public servants. Here is what to know in 2026–2027.",
-    image: "/images/social-security-fairness-act-wep-gpo-repeal-explained.webp",
-    imageAlt: "Social Security Fairness Act: WEP and GPO Repeal Explained - Social Security Guide Calc",
+    image: "/images/articles/social-security-fairness-act-wep-gpo-repeal-explained.webp",
+    imageAlt: "Balanced pension records and benefit statements illustrate the WEP and GPO repeal.",
     category: "WEP / GPO",
     author: "Amine Saadi",
     date: "2026-07-28",
@@ -1848,8 +1840,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "8 min read",
     featured: false,
-    image: "/images/social-security-and-401k-how-they-work-together.webp",
-    imageAlt: "Social Security and Your 401(k): How They Work Together in Retirement - Social Security Guide Calc",
+    image: "/images/articles/social-security-and-401k-how-they-work-together.webp",
+    imageAlt: "A monthly benefit stream and invested retirement account converge in a retirement income plan.",
     content: `<p>Social Security and a 401(k) work together as two separate but connected pieces of retirement income: Social Security provides an inflation-adjusted monthly baseline, while your 401(k) is a personal savings account you control. How much you withdraw from a traditional 401(k) each year can directly increase how much of your Social Security benefit is taxable, making coordinated planning essential.</p>
 
 <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4 my-6">
@@ -1937,8 +1929,8 @@ export const articles: Article[] = [
     metaTitle: "Replace Your Social Security Card Free (2026–2027)",
     metaDescription: "Learn how to replace a Social Security card free online or in person in 2026–2027: required documents, 10-business-day delivery, and annual limits.",
     excerpt: "Getting a replacement Social Security card is always free and, in most states, can be requested online. Here is who qualifies, what documents are needed, and how long it takes.",
-    image: "/images/how-to-get-a-replacement-social-security-card.webp",
-    imageAlt: "How to Get a Replacement Social Security Card in 2026-2027 - Social Security Guide Calc",
+    image: "/images/articles/how-to-get-a-replacement-social-security-card.webp",
+    imageAlt: "A secure identity card with a verification shield illustrates replacing a Social Security card.",
     category: "Account & Applications",
     author: "Amine Saadi",
     date: "2026-07-31",
@@ -2017,8 +2009,8 @@ export const articles: Article[] = [
     metaTitle: "Medicare Only for Over 65? Under-65 & SSDI Rules",
     metaDescription: "No, Medicare is not only for people over 65. Learn how SSDI recipients, people with ESRD, and ALS patients qualify under 65 and what Part B costs.",
     excerpt: "While most beneficiaries qualify at age 65, Medicare covers millions of Americans under 65 who receive SSDI or have End-Stage Renal Disease (ESRD) or ALS.",
-    image: "/images/is-medicare-only-over-65.webp",
-    imageAlt: "Is Medicare Only for People Over 65? Under 65 Eligibility Rules - Social Security Guide Calc",
+    image: "/images/articles/is-medicare-only-over-65.webp",
+    imageAlt: "An age timeline with an earlier eligibility marker illustrates Medicare coverage before age 65.",
     category: "Medicare",
     author: "Amine Saadi",
     date: "2026-08-01",
@@ -2106,8 +2098,8 @@ export const articles: Article[] = [
     secondaryKeywords: ["maximum Social Security benefit", "maximum retirement benefit 2027", "Social Security payment by age", "5,358 Social Security benefit"],
     searchIntent: "Find the 2027 maximum Social Security retirement payment and understand the earnings and claiming-age requirements.",
     excerpt: "The 2027 maximum Social Security retirement benefit is $5,358 a month at age 70 and $4,188 at full retirement age, reserved for workers with 35 years of maximum taxable earnings.",
-    image: "/images/highest-social-security-benefit-per-month.webp",
-    imageAlt: "How Much Is the Highest Social Security Payment Per Month in 2027 - Social Security Guide Calc",
+    image: "/images/articles/highest-social-security-benefit-per-month.webp",
+    imageAlt: "A rising monthly benefit chart and highlighted maximum marker illustrate the highest Social Security payments.",
     category: "Retirement Planning",
     author: "Amine Saadi",
     date: "2026-08-02",
@@ -2203,8 +2195,8 @@ export const articles: Article[] = [
     updatedDate: "2026-12-12",
     readTime: "7 min read",
     featured: false,
-    image: "/images/social-security-earnings-test-limit.webp",
-    imageAlt: "Infographic demonstrating the Social Security Retirement Earnings Test thresholds and withholding rates, Social Security Guide Calc",
+    image: "/images/articles/social-security-earnings-test-limit.webp",
+    imageAlt: "Work income bars cross an earnings threshold beside a benefit statement to illustrate the retirement earnings test.",
     primaryKeyword: "social security earnings test limit",
     secondaryKeywords: [
       "social security earnings limit",
@@ -2352,8 +2344,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "6 min read",
     featured: false,
-    image: "/images/social-security-self-employment-tax-guide-2026.webp",
-    imageAlt: "Diagram illustrating self-employment tax breakdown into Social Security and Medicare portions",
+    image: "/images/articles/social-security-self-employment-tax-guide-2026.webp",
+    imageAlt: "A self-employment tax worksheet divides earnings into Social Security and Medicare contributions.",
     content: `<p>Self-employed individuals pay the full 15.3% Self-Employed Contributions Act (SECA) tax to fund Social Security and Medicare, according to the Internal Revenue Service (IRS) and the Social Security Administration (SSA). Understanding how Schedule SE calculates net taxable earnings and applies annual wage caps ensures accurate tax reporting while protecting your future retirement benefits.</p>
 
 <div class="bg-amber-50/50 border border-amber-200 rounded-xl p-4">
@@ -2459,8 +2451,8 @@ export const articles: Article[] = [
     lastUpdated: "2026-12-12",
     readTime: "6 min read",
     featured: false,
-    image: "/images/my-social-security-account-complete-guide.webp",
-    imageAlt: "Digital dashboard showing the my Social Security online account login and benefit statement overview",
+    image: "/images/articles/my-social-security-account-complete-guide.webp",
+    imageAlt: "A secure account dashboard shows benefit estimates, an earnings chart, and an identity shield.",
     primaryKeyword: "my social security",
     secondaryKeywords: [
       "my social security account login",
@@ -2482,7 +2474,7 @@ export const articles: Article[] = [
 
 <h2 id="what-is-my-social-security">What Is a my Social Security Account?</h2>
 
-<img src="/images/what-is-a-my-social-security-account.webp" alt="What is a my Social Security Account?" width="1200" height="675" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" class="mx-auto my-6 rounded-lg shadow-md" />
+<img src="/images/articles/my-social-security-account-dashboard.webp" alt="A my Social Security dashboard shows benefit estimates, earnings history, and Login.gov or ID.me sign-in options." width="1200" height="675" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" class="mx-auto my-6 rounded-lg shadow-md" />
 
 <p>A personal <strong>my Social Security account</strong> is a secure, official online portal provided by the Social Security Administration (SSA) that lets U.S. citizens and residents aged 18 and older access their Social Security Statement, track benefit claims, estimate future payouts, read digital COLA notices (when opted into paperless alerts prior to SSA's annual November cutoff), and complete self-service requests—including expanded online disability and benefit forms where SSA eliminated wet-signature requirements.</p>
 
@@ -2580,8 +2572,8 @@ export const articles: Article[] = [
     updatedDate: "2026-12-12",
     readTime: "10 min read",
     featured: false,
-    image: "/images/social-security-cola.webp",
-    imageAlt: "Social Security COLA and cost of living adjustment guide",
+    image: "/images/articles/social-security-cola.webp",
+    imageAlt: "An inflation trend and adjusted benefit line illustrate how the Social Security COLA works.",
     primaryKeyword: "social security cola",
     secondaryKeywords: [
       "social security cola 2026",
@@ -2620,7 +2612,7 @@ export const articles: Article[] = [
 
 <h2 id="what-is-social-security-cola">What is Social Security COLA?</h2>
 
-<img src="/images/what-is-social-security-cola_.webp" alt="What is Social Security COLA?" width="1200" height="800" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" />
+<img src="/images/articles/social-security-cola-household-costs.webp" alt="A household price trend and adjusted benefit line illustrate how Social Security adjustments respond to inflation." width="1200" height="675" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" />
 
 <p><strong>Direct answer:</strong> Social Security COLA, or cost-of-living adjustment, is the annual percentage increase applied to Social Security and Supplemental Security Income benefits to help protect purchasing power from inflation. Federal law ties the COLA to changes in the Consumer Price Index for Urban Wage Earners and Clerical Workers (CPI-W), published by the Bureau of Labor Statistics (BLS).</p>
 
@@ -2628,7 +2620,7 @@ export const articles: Article[] = [
 
 <h2 id="how-is-cola-calculated">How is Social Security COLA calculated?</h2>
 
-<img src="/images/how-is-social-security-cola-calculated.webp" alt="How is Social Security COLA calculated?" width="1200" height="800" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" />
+<img src="/images/articles/social-security-cola-calculation-process.webp" alt="A four-stage diagram shows July-to-September CPI-W readings averaged and compared with the prior COLA baseline." width="1200" height="675" sizes="(max-width: 768px) 100vw, 768px" loading="lazy" decoding="async" />
 
 <p>The calculation uses CPI-W data for July, August, and September and compares the third-quarter average with the applicable comparison-year third-quarter average:</p>
 
@@ -2791,8 +2783,8 @@ export const articles: Article[] = [
     updatedDate: "2026-12-12",
     readTime: "16 min read",
     featured: true,
-    image: "/images/social-security-2027.webp",
-    imageAlt: "social security 2027 calculations and financial planning documents",
+    image: "/images/articles/social-security-whats-really-changing-in-2027.webp",
+    imageAlt: "Four illustrated panels summarize retirement, health care, tax, and payment changes for 2027.",
     primaryKeyword: "social security 2027",
     secondaryKeywords: [
       "2027 social security cola",
@@ -2928,8 +2920,8 @@ export const articles: Article[] = [
     date: "2026-11-13",
     lastUpdated: "2026-12-12",
     readTime: "8 min read",
-    image: "/images/full-retirement-age-2027-chart.webp",
-    imageAlt: "Full retirement age chart by birth year for Social Security, Social Security Guide Calc",
+    image: "/images/articles/social-security-full-retirement-age-2027.webp",
+    imageAlt: "A birth-year timeline and retirement-age marker illustrate full retirement age in 2027.",
     primaryKeyword: "social security full retirement age 2027",
     secondaryKeywords: ["full retirement age chart", "what is my full retirement age", "full retirement age by birth year", "FRA 67 born 1960", "standard monthly benefit age"],
     searchIntent: "Find my full retirement age, learn whether it changes in 2027, and see how claiming before or after it changes my monthly benefit.",
@@ -3121,8 +3113,8 @@ export const articles: Article[] = [
     date: "2026-11-13",
     lastUpdated: "2026-12-12",
     readTime: "9 min read",
-    image: "/images/how-social-security-benefits-are-calculated.webp",
-    imageAlt: "Diagram of the Social Security benefit calculation from earnings to AIME to PIA, Social Security Guide Calc",
+    image: "/images/articles/how-social-security-benefits-are-calculated.webp",
+    imageAlt: "Three connected stages illustrate how indexed earnings become AIME and then a monthly benefit.",
     primaryKeyword: "how social security benefits are calculated",
     secondaryKeywords: ["social security benefit formula 2027", "AIME and PIA explained", "social security bend points 2027", "PIA formula", "how is social security calculated"],
     searchIntent: "Understand exactly how my earnings record becomes a monthly benefit and see a worked example with current numbers.",
@@ -3150,8 +3142,8 @@ export const articles: Article[] = [
     date: "2026-11-13",
     lastUpdated: "2026-12-12",
     readTime: "7 min read",
-    image: "/images/ssi-payment-amounts-2027.webp",
-    imageAlt: "SSI payment amounts 2027 compared with 2026, Social Security Guide Calc",
+    image: "/images/articles/ssi-payment-amounts-2027.webp",
+    imageAlt: "A payment card and dated calendar illustrate 2027 SSI payment amounts and timing.",
     primaryKeyword: "SSI payment amounts 2027",
     secondaryKeywords: ["SSI increase 2027", "SSI federal benefit rate 2027", "SSI payment schedule December 31 2026", "SSI resource limit 2027", "SSI couple amount 2027"],
     searchIntent: "Find the new 2027 SSI amounts and limits, learn when the increase is paid, and estimate my own payment.",
@@ -3244,8 +3236,8 @@ export const articles: Article[] = [
     date: "2026-11-18",
     lastUpdated: "2026-12-12",
     readTime: "9 min read",
-    image: "/images/how-to-calculate-taxable-social-security-provisional-income.webp",
-    imageAlt: "Guide to calculating Social Security taxes and provisional income",
+    image: "/images/articles/how-to-calculate-taxable-social-security-provisional-income.webp",
+    imageAlt: "Layered income bands and a tax worksheet illustrate provisional income and taxable benefits.",
     primaryKeyword: "how to calculate social security taxes",
     secondaryKeywords: ["provisional income calculator", "taxable social security benefits calculator", "how much of my social security is taxable", "2027 social security tax thresholds"],
     searchIntent: "Calculate which portion of Social Security benefits is taxable using provisional income.",
@@ -3334,8 +3326,8 @@ export const articles: Article[] = [
     date: "2026-11-18",
     lastUpdated: "2026-12-12",
     readTime: "8 min read",
-    image: "/images/social-security-spousal-benefits-complete-rules-chart.webp",
-    imageAlt: "Guide to Social Security spousal benefits rules and claiming ages",
+    image: "/images/articles/social-security-spousal-benefits-complete-rules-chart.webp",
+    imageAlt: "Two partner profiles and a shared benefit timeline illustrate Social Security spousal rules.",
     primaryKeyword: "what is social security spousal benefit",
     secondaryKeywords: [
       "spousal benefit percentage by age",
@@ -3454,8 +3446,8 @@ ${renderPaymentSchedule2027Table()}
     date: "2026-12-11",
     lastUpdated: "2026-12-12",
     readTime: "6 min read",
-    image: "/images/social-security-payment-schedule-2027.webp",
-    imageAlt: "2027 Social Security and SSI payment schedule by month",
+    image: "/images/articles/social-security-payment-schedule-2027.webp",
+    imageAlt: "A 2027 calendar highlights payment weeks to illustrate the Social Security deposit schedule.",
     primaryKeyword: "social security payment schedule 2027",
     secondaryKeywords: [
       "social security payment dates 2027",

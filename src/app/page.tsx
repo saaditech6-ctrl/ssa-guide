@@ -46,10 +46,10 @@ const calculators = [
 ]
 
 const guides = [
-  { title: "When to Claim Social Security: 62 vs 67 vs 70", text: "Compare your options and find the best age for your situation.", href: "/blog/social-security-age-62-vs-67-vs-70", image: "/images/age-62-vs-67-vs-70-cover.webp", alt: "Road sign pointing to claiming ages 62, 67 and 70" },
-  { title: "Full Retirement Age by Birth Year", text: "Find your exact full retirement age and how it affects your benefit.", href: "/calculators/retirement-age", image: "/images/retirement-age-strategies-cover.webp", alt: "Planning documents for choosing a Social Security retirement age" },
-  { title: "How COLA Affects Your Benefits", text: "Learn how cost-of-living adjustments work and what to expect in 2027.", href: "/blog/social-security-cola", image: "/images/social-security-cola.webp", alt: "Social Security cost-of-living adjustment guide" },
-  { title: "Delayed Retirement Credits Explained", text: "See how much more you can get by waiting past full retirement age.", href: "/blog/social-security-delayed-retirement-credits", image: "/images/social-security-delayed-retirement-credits.webp", alt: "Delayed retirement credits guide" },
+  { title: "When to Claim Social Security: 62 vs 67 vs 70", text: "Compare your options and find the best age for your situation.", href: "/blog/social-security-age-62-vs-67-vs-70", image: "/images/articles/social-security-age-62-vs-67-vs-70.webp", alt: "Three age markers compare Social Security claiming at 62, full retirement age 67, and 70." },
+  { title: "Full Retirement Age by Birth Year", text: "Find your exact full retirement age and how it affects your benefit.", href: "/calculators/retirement-age", image: "/images/articles/social-security-full-retirement-age-2027.webp", alt: "A birth-year timeline and retirement-age marker illustrate full retirement age in 2027." },
+  { title: "How COLA Affects Your Benefits", text: "Learn how cost-of-living adjustments work and what to expect in 2027.", href: "/blog/social-security-cola", image: "/images/articles/social-security-cola.webp", alt: "An inflation trend and adjusted benefit line illustrate how the Social Security COLA works." },
+  { title: "Delayed Retirement Credits Explained", text: "See how much more you can get by waiting past full retirement age.", href: "/blog/social-security-delayed-retirement-credits", image: "/images/articles/social-security-delayed-retirement-credits.webp", alt: "A rising benefit line and age-70 marker illustrate Social Security delayed retirement credits." },
 ]
 
 const comparisons = [
