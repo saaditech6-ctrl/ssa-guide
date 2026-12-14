@@ -53,6 +53,94 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: "social-security-state-cyberattack-update-2026",
+    relatedTools: [
+      {
+        href: "/blog/social-security-payment-schedule-2027",
+        label: "2027 Social Security Payment Schedule",
+        description: "Check the published dates for retirement, SSDI, and SSI payments.",
+      },
+      {
+        href: "/blog/my-social-security-account-complete-guide",
+        label: "My Social Security Account Guide",
+        description: "Learn how to check your benefit information through your official account.",
+      },
+      {
+        href: "/calculators/office-locator",
+        label: "Find a Social Security Office",
+        description: "Prepare for an in-person visit if you need help with an SSA matter.",
+      },
+    ],
+    title: "SSA Suspends Some State Connections After Cyberattacks: What It Means for Benefits",
+    metaTitle: "SSA Cyberattack Update: Will Benefits Be Delayed?",
+    metaDescription: "SSA paused some state unemployment links after cyberattacks. Get the Dec. 14, 2026 update, possible claim effects, and what it means for Social Security checks.",
+    excerpt: "SSA temporarily suspended some state unemployment-system connections as a precaution after cyberattacks hit state agencies. Here is what is known, what remains unclear, and what claimants should do.",
+    primaryKeyword: "Social Security cyberattack",
+    secondaryKeywords: [
+      "SSA cyberattack December 2026",
+      "Social Security checks delayed cyberattack",
+      "SSA state unemployment connections",
+      "state unemployment claims cyberattack",
+    ],
+    searchIntent: "Understand SSA's temporary disconnection of some state unemployment systems, the possible effect on claims, and whether Social Security benefit payments are affected.",
+    image: "/images/articles/social-security-state-cyberattack-update-2026.webp",
+    imageAlt: "A Social Security information card and a state unemployment claim portal are separated by a temporary connection pause and protected by a security shield.",
+    category: "News & Updates",
+    author: "Amine Saadi",
+    date: "2026-12-14",
+    lastUpdated: "2026-12-14",
+    readTime: "6 min read",
+    featured: false,
+    content: `<div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+<p class="m-0 text-sm leading-6 text-emerald-950"><strong>Quick answer:</strong> On December 12, 2026, the Social Security Administration (SSA) said it had temporarily suspended connections with state unemployment insurance systems as a precaution after cyberattacks affected state systems. News reports describe possible effects on some unemployment claims, especially identity checks for new applications. They do not report that SSA suspended retirement, Social Security Disability Insurance (SSDI), or Supplemental Security Income (SSI) payments.</p>
+</div>
+<p class="text-sm text-slate-600"><strong>Reporting updated December 14, 2026.</strong> The situation and state-by-state service status may change. Check your state agency and SSA for current notices.</p>
+
+<h2>What Happened Between SSA and State Systems?</h2>
+<p>SSA temporarily disconnected some digital links with state unemployment insurance (UI) systems after a series of cyberattacks affected state government systems. SSA described the move as a protective step to safeguard agency systems and personal information. The agency said it was working with federal partners to restore connections for systems that were not affected or had been confirmed secure.</p>
+<p>The Associated Press reported on December 12 that SSA had not provided a timetable for restoring all connections. In a separate report published December 14, Recorded Future News said 17 state unemployment systems had been affected during the preceding week and at least seven had shut down their systems entirely. Those figures refer to state unemployment systems, not to 17 SSA systems.</p>
+<p class="text-xs text-slate-400 mt-1">Sources: <a href="https://www.cnbc.com/2026/12/12/social-security-cuts-off-some-state-connections-amid-cyberattacks.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Associated Press reporting via CNBC, December 12</a>; <a href="https://therecord.media/social-security-cuts-links-to-state-systems-unemployment" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">The Record from Recorded Future News, December 14</a></p>
+
+<h2>Could the Connection Pause Affect Unemployment Claims?</h2>
+<p>Potentially, depending on the state and the systems it uses. State unemployment agencies may use information held by SSA to verify the identity of people filing claims. If a state cannot access that information, it may need another verification method or additional time to process some new claims. The effect on ongoing claims may be different, and each state controls its own unemployment program.</p>
+<p>The U.S. Department of Labor describes unemployment insurance as a joint federal-state program, with benefits administered by each state. For current filing instructions, deadlines, and outage notices, contact the unemployment agency in the state where you worked; do not assume that another state's process or deadline applies to you.</p>
+<p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.dol.gov/general/topic/unemployment-insurance" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">U.S. Department of Labor — Unemployment Insurance</a></p>
+
+<h2>Are Social Security Checks Being Delayed?</h2>
+<p>The reports available as of December 14 describe temporary connections between SSA and state unemployment insurance systems. They do <strong>not</strong> report a suspension or delay of regular Social Security retirement, SSDI, or SSI payments because of this action. That distinction matters: state unemployment benefits are separate from Social Security benefits, even though state agencies may use SSA information when checking a claim.</p>
+<p>The reporting also does not establish that SSA's own benefit systems were breached or that an individual's Social Security record was exposed. A precautionary disconnection is not, on its own, evidence that data was stolen. For your own deposit date or account information, use SSA's official channels and see our <a href="/blog/social-security-payment-schedule-2027" class="underline text-amber-700 font-bold">2027 Social Security payment schedule</a> and <a href="/blog/my-social-security-account-complete-guide" class="underline text-amber-700 font-bold">my Social Security account guide</a>.</p>
+
+<h2>What Should You Do if You Are Filing for Unemployment?</h2>
+<ol>
+  <li><strong>Use your state's official unemployment website or phone line.</strong> Check for current outage notices and instructions before submitting personal information.</li>
+  <li><strong>Keep meeting your state's filing and certification deadlines.</strong> If a portal is unavailable, follow the state agency's published alternative instructions rather than waiting for an assumed automatic extension.</li>
+  <li><strong>Save records of attempted submissions.</strong> Keep confirmation numbers, dates, screenshots of error messages, and notes about calls to the state agency.</li>
+  <li><strong>Ask the state agency how to proceed.</strong> It can tell you whether another identity-verification method is available and whether an outage changes any deadline.</li>
+</ol>
+<p>If you receive Social Security, continue to follow official SSA notices for your own benefit. Do not rely on social-media posts or unsolicited messages to determine whether your payment or personal record is affected.</p>
+
+<h2>What Is Still Unknown?</h2>
+<p>As of December 14, reporting had not established when every suspended state connection would be restored, which applicants in each state would need another verification route, or whether any delayed claims would be backlogged. SSA said it planned to restore access for state systems after they were confirmed secure, but did not announce a universal reconnection date. State agencies may issue different updates as their systems recover.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Did SSA shut down Social Security benefits because of a cyberattack?</h3>
+<p>No shutdown of retirement, SSDI, or SSI benefits was reported in the coverage reviewed through December 14, 2026. The reported action was a temporary suspension of some connections with state unemployment insurance systems.</p>
+
+<h3>Could a new unemployment claim take longer?</h3>
+<p>It could, if the state needs SSA information for identity verification and cannot use its usual connection. The effect depends on the state and any alternative process it adopts. Follow your state agency's instructions.</p>
+
+<h3>Does this mean my Social Security number was stolen?</h3>
+<p>Not based on the reporting cited here. The reports describe attacks on state systems and a precautionary SSA connection pause; they do not establish that SSA's own systems were breached or that a particular person's information was exposed.</p>
+
+<h2>Sources and Reporting</h2>
+<ol>
+  <li><strong>Associated Press, via CNBC</strong> — <a href="https://www.cnbc.com/2026/12/12/social-security-cuts-off-some-state-connections-amid-cyberattacks.html" target="_blank" rel="noopener noreferrer">Social Security Administration cuts off some computer connections from states amid cyberattacks</a>, December 12, 2026.</li>
+  <li><strong>The Record from Recorded Future News</strong> — <a href="https://therecord.media/social-security-cuts-links-to-state-systems-unemployment" target="_blank" rel="noopener noreferrer">Social Security Administration cuts links to state systems</a>, December 14, 2026.</li>
+  <li><strong>U.S. Department of Labor</strong> — <a href="https://www.dol.gov/general/topic/unemployment-insurance" target="_blank" rel="noopener noreferrer">Unemployment Insurance</a>, program overview and state filing guidance.</li>
+</ol>
+<p><em>This article summarizes publicly available reporting and is for general information only. It is not legal, financial, or benefits advice. Check SSA and your state unemployment agency for current, case-specific instructions.</em></p>`,
+  },
+  {
     slug: "cola-updates",
     relatedTools: [
       {

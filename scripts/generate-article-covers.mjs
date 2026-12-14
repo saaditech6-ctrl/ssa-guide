@@ -140,6 +140,10 @@ const designs = {
     scene: "payment-schedule",
     alt: "A 2027 calendar highlights payment weeks to illustrate the Social Security deposit schedule.",
   },
+  "social-security-state-cyberattack-update-2026": {
+    scene: "state-connection-pause",
+    alt: "A Social Security information card and a state unemployment claim portal are separated by a temporary connection pause and protected by a security shield.",
+  },
 }
 
 const supportingImages = [
@@ -417,6 +421,24 @@ function drawScene(scene) {
         ${line(495, 320, 570, 320, P.blue, 6)}${line(705, 320, 630, 320, P.gold, 6)}
         <circle cx="600" cy="320" r="36" fill="${P.navy}"/><path d="M600 300v40m-20-20h40" stroke="${P.paper}" stroke-width="6" stroke-linecap="round"/>
         ${text(600, 465, "A COORDINATED INCOME PLAN", 15, P.slate, 700, "middle")}`
+    case "state-connection-pause":
+      return `${card(165, 155, 870, 385)}
+        ${card(230, 230, 275, 190, P.paleBlue, 22)}
+        ${text(367, 270, "SOCIAL SECURITY", 15, P.navy, 700, "middle")}
+        ${card(280, 300, 175, 78, P.paper, 14)}
+        ${text(367, 331, "INFORMATION", 12, P.slate, 700, "middle")}
+        ${line(315, 353, 420, 353, "#b3c9e8", 5)}
+        ${card(695, 230, 275, 190, P.paleGold, 22)}
+        ${text(832, 270, "STATE CLAIMS", 15, P.navy, 700, "middle")}
+        ${card(745, 300, 175, 78, P.paper, 14)}
+        ${text(832, 331, "UNEMPLOYMENT", 11, P.slate, 700, "middle")}
+        ${line(780, 353, 885, 353, "#ead38b", 5)}
+        <path d="M505 325h58m74 0h58" stroke="${P.blue}" stroke-width="6" stroke-linecap="round" stroke-dasharray="8 12"/>
+        <path d="M592 288l-23 37 23 37 23-37z" fill="${P.paleGold}" stroke="${P.gold}" stroke-width="4"/>
+        <path d="M586 325h12" stroke="${P.navy}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M600 250l-37 23v42c0 31 16 53 37 68 21-15 37-37 37-68v-42z" fill="${P.paleGreen}" stroke="${P.green}" stroke-width="4"/>
+        <path d="M584 310l12 12 21-25" fill="none" stroke="${P.green}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        ${text(600, 475, "TEMPORARY CONNECTION PAUSE", 14, P.slate, 700, "middle")}`
     case "replacement-card":
       return `${card(175, 150, 850, 380)}${card(280, 225, 390, 230, P.paleBlue, 24)}
         <circle cx="345" cy="300" r="38" fill="${P.blue}"/><path d="M290 405c7-54 27-81 55-81s49 27 56 81" fill="${P.blue}"/>
