@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { ArrowLeft, Clock, User, Calendar, PlayCircle, Share2 } from "lucide-react"
 import { Article } from "@/lib/articles"
 import { formatArticleDate } from "@/lib/article-date"
+import { PlanningGuideCta } from "@/components/PlanningGuideCta"
 import Image from "next/image"
 
 function calculateReadTime(content: string) {
@@ -189,6 +190,8 @@ export default function ArticleContent({ article }: { article: Article }) {
           </span>
         </div>
       </header>
+
+      <PlanningGuideCta />
 
       
       {article.image && (
