@@ -7,10 +7,10 @@ export default function CalculatorsLayout({
 }) {
   return (
     <>
-      <div className="container-site mx-auto max-w-6xl px-4 pt-4">
+      {children}
+      <div className="container-site mx-auto max-w-6xl px-4 pb-4">
         <PlanningGuideCta />
       </div>
-      {children}
     </>
   )
 }

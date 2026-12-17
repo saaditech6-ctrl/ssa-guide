@@ -26,6 +26,11 @@ export default function AdsDisclosurePage() {
           our editorial content or recommendations. We do not accept payment for a positive recommendation
           about a product, filing strategy, or benefit outcome.
         </p>
+        <p>
+          Some pages link to an optional paid retirement-planning guide sold by the site owner/author
+          through Gumroad. The seller may earn revenue from purchases. The current price and terms are
+          shown on Gumroad; this is not an official government resource.
+        </p>
 
         <h2 className="text-2xl font-semibold text-slate-900">What we do not do</h2>
         <ul className="list-disc space-y-2 pl-6">

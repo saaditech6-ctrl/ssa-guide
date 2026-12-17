@@ -508,14 +508,10 @@ export const articles: Article[] = [
     category: "Retirement Planning",
     author: "Amine Saadi",
     date: "2026-07-16",
-    lastUpdated: "2026-12-12",
+    lastUpdated: "2026-12-17",
     readTime: "6 min read",
     featured: false,
     content: `<p>Choosing when to claim Social Security changes the monthly amount paid on the same earnings record. For a person whose full retirement age (FRA) is 67, claiming at 62 pays 70% of the primary insurance amount (PIA), claiming at 67 pays 100%, and claiming at 70 pays 124%. These percentages are set by birth year, not by calendar year; the dollar example below is illustrative, not an official benefit quote.</p>
-
-<div class="my-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-slate-800">
-<strong>Terminology update (Public Law 119-144):</strong> Signed on November 20, 2026, the Claiming Age Clarity Act requires SSA to replace its labels by November 20, 2027—calling age 62 the <em>minimum monthly benefit age</em>, FRA (67) the <em>standard monthly benefit age</em>, and age 70 the <em>maximum monthly benefit age</em>. The actual ages, percentages, and dollar rules do not change.
-</div>
 
 <h2>Your Full Retirement Age (FRA) Is the Baseline for Everything</h2>
 <p>Every benefit calculation starts from your <strong>Primary Insurance Amount (PIA)</strong> — the benefit you are entitled to at 100% if you claim exactly at your Full Retirement Age (FRA). For anyone born in 1960 or later, the FRA is fixed at <strong>age 67</strong>. Claiming before this age triggers a permanent reduction; claiming after it triggers a permanent increase. Neither adjustment is temporary — whichever percentage you lock in at your claiming age stays with you for life, aside from annual COLA increases.</p>
@@ -744,7 +740,7 @@ export const articles: Article[] = [
     category: "Retirement Planning",
     author: "Amine Saadi",
     date: "2026-07-21",
-    lastUpdated: "2026-12-12",
+    lastUpdated: "2026-12-17",
     readTime: "9 min read",
     featured: false,
     image: "/images/articles/social-security-early-retirement-penalty-62.webp",
@@ -752,7 +748,7 @@ export const articles: Article[] = [
     content: `<p>Filing for Social Security at 62 feels like a win — money in your pocket years before full retirement age. But that early start comes with a permanent trade-off that many retirees underestimate. Understanding the exact size of that trade-off before you file is the difference between a confident retirement and a costly surprise.</p>
 
 <h2>What Is the Social Security Early Retirement Penalty?</h2>
-<p class="bg-slate-50 p-4 border-l-4 border-amber-500 font-medium my-3">The Social Security early retirement penalty is a permanent reduction applied to your monthly check if you claim before your Full Retirement Age (FRA). Claiming at age 62 reduces your benefit by up to 30% for life if your FRA is 67. <em>(Note: Under the Claiming Age Clarity Act signed November 20, 2026, SSA will gradually refer to age 62 as the "minimum monthly benefit age" by November 2027, though the reduction rules remain unchanged.)</em></p>
+<p class="bg-slate-50 p-4 border-l-4 border-amber-500 font-medium my-3">The Social Security early retirement penalty is a permanent reduction applied to your monthly check if you claim before your Full Retirement Age (FRA). Claiming at age 62 reduces your benefit by up to 30% for life if your FRA is 67.</p>
 
 <p>For anyone born in 1960 or later, FRA is 67. This reduction isn't a temporary deduction; it resets your monthly benefit permanently to a lower baseline, which then grows only through annual Cost-of-Living Adjustments (COLA) — never returning to the full amount you would have received at FRA.</p>
 
@@ -1102,7 +1098,7 @@ export const articles: Article[] = [
     category: "Retirement Planning",
     author: "Amine Saadi",
     date: "2026-07-22",
-    lastUpdated: "2026-12-12",
+    lastUpdated: "2026-12-17",
     readTime: "6 min read",
     featured: false,
     image: "/images/articles/social-security-delayed-retirement-credits.webp",
@@ -1110,7 +1106,7 @@ export const articles: Article[] = [
     content: `<p>Waiting to claim Social Security is one of the few guaranteed ways to raise a retirement check for life. For every month you hold off past full retirement age, the Social Security Administration adds a delayed retirement credit to your benefit — and those credits keep accumulating until age 70.</p>
 
 <h2>What Are Social Security Delayed Retirement Credits?</h2>
-<p>Social Security delayed retirement credits are permanent increases the SSA adds to your monthly benefit for each month you delay claiming past full retirement age (FRA), up to age 70. The rate is 8% per year — two-thirds of 1% per month — for anyone born in 1943 or later. <em>(Note: Under Public Law 119-144, signed November 20, 2026, SSA will transition its terminology by November 2027 to call age 70 the "maximum monthly benefit age," though the 8% credit calculation remains unchanged.)</em></p>
+<p>Social Security delayed retirement credits are permanent increases the SSA adds to your monthly benefit for each month you delay claiming past full retirement age (FRA), up to age 70. The rate is 8% per year — two-thirds of 1% per month — for anyone born in 1943 or later.</p>
 <p class="text-xs text-slate-400 mt-1">Source: <a href="https://www.ssa.gov/benefits/retirement/planner/delayret.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Social Security Administration</a></p>
 
 <blockquote class="border-l-4 pl-4 italic my-4">"Your monthly benefit continues to increase" the longer you delay past full retirement age, according to the Social Security Administration.</blockquote>
@@ -2768,13 +2764,13 @@ export const articles: Article[] = [
     ],
     title: "Social Security 2027: Every Official Change to Benefits, COLA, Medicare & Taxes",
     metaTitle: "Social Security 2027: COLA, Medicare & Tax Changes",
-    metaDescription: "Complete 2027 Social Security guide: 3.6% COLA, $192,300 wage cap, $25,560/$67,920 earnings limits, $209.40 Medicare Part B, and Public Law 119-144.",
-    excerpt: "A complete breakdown of official 2027 Social Security changes: 3.6% COLA, FRA hitting 67 for 1960 births, $192,300 taxable max, $209.40 Medicare Part B, and Public Law 119-144.",
+    metaDescription: "Complete 2027 Social Security guide: 3.6% COLA, $192,300 wage cap, $25,560/$67,920 earnings limits, and $209.40 Medicare Part B.",
+    excerpt: "A complete breakdown of official 2027 Social Security changes: 3.6% COLA, FRA hitting 67 for 1960 births, $192,300 taxable max, and $209.40 Medicare Part B.",
     category: "Retirement Planning",
     author: "Amine Saadi",
     date: "2026-10-14",
-    lastUpdated: "2026-12-12",
-    updatedDate: "2026-12-12",
+    lastUpdated: "2026-12-17",
+    updatedDate: "2026-12-17",
     readTime: "16 min read",
     featured: true,
     image: "/images/articles/social-security-whats-really-changing-in-2027.webp",
@@ -2793,7 +2789,7 @@ export const articles: Article[] = [
   <h3>⚡ Key Takeaways / Executive Summary</h3>
   <ul>
     <li><strong>3.6% COLA Increase:</strong> Social Security benefits rise 3.6% in January 2027 (+$75/month average retirement increase; SSI increases start December 31, 2026).</li>
-    <li><strong>Full Retirement Age Reaches 67:</strong> Anyone born in 1960 reaches Full Retirement Age (67) in 2027, completing the 1983 schedule. Public Law 119-144 (signed Nov. 20, 2026) also directs SSA to rename FRA to "standard monthly benefit age" by November 2027.</li>
+    <li><strong>Full Retirement Age Reaches 67:</strong> Anyone born in 1960 reaches Full Retirement Age (67) in 2027, completing the schedule set by the 1983 amendments.</li>
     <li><strong>Taxable Maximum Rises to $192,300:</strong> Up from $184,500 in 2026; work credits rise to $1,970 per credit.</li>
     <li><strong>Medicare Part B Finalized at $209.40:</strong> CMS set the 2027 standard Part B premium at $209.40/month (+$6.50 over 2026) and the Part B deductible at $292.</li>
     <li><strong>Core Action Step:</strong> Use our <a href="/calculators/benefits-estimator">Social Security Benefits Estimator</a> and view all parameters on our <a href="/social-security-2027-numbers">2027 Social Security Numbers table</a>.</li>
@@ -2804,7 +2800,7 @@ export const articles: Article[] = [
 <ul>
   <li><a href="#section-1">1. What Is Changing for Social Security in 2027?</a></li>
   <li><a href="#section-2">2. Cost-of-Living Adjustment (3.6% COLA)</a></li>
-  <li><a href="#section-3">3. Full Retirement Age (67) &amp; Public Law 119-144</a></li>
+  <li><a href="#section-3">3. Full Retirement Age (67)</a></li>
   <li><a href="#section-4">4. Taxable Maximum ($192,300) &amp; Work Credits ($1,970)</a></li>
   <li><a href="#section-5">5. Claiming at 62 vs. 67 vs. 70</a></li>
   <li><a href="#section-6">6. 2027 Retirement Earnings Test Limits ($25,560 / $67,920)</a></li>
@@ -2817,14 +2813,13 @@ export const articles: Article[] = [
 </ul>
 <hr />
 <h2 id="section-1">1. What Is Changing for Social Security in 2027?</h2>
-<p>Every major Social Security index adjusts in 2027 to reflect national wage growth and inflation. Workers born in 1960 also turn 67 in 2027, marking the final step of the Full Retirement Age phase-in passed in 1983. Meanwhile, CMS finalized 2027 Medicare premiums on November 17, 2026, and Congress enacted the Claiming Age Clarity Act on November 20, 2026.</p>
+<p>Every major Social Security index adjusts in 2027 to reflect national wage growth and inflation. Workers born in 1960 also turn 67 in 2027, marking the final step of the Full Retirement Age phase-in passed in 1983. CMS also finalized 2027 Medicare premiums on November 17, 2026.</p>
 
 <h2 id="section-2">2. Cost-of-Living Adjustment (3.6% COLA)</h2>
 <p>Announced on October 14, 2026 using Q3 CPI-W data, the <strong>official 2027 COLA is 3.6%</strong>. Payments rise in January 2027 for nearly 72 million Social Security beneficiaries (and December 31, 2026 for SSI recipients). SSA estimates the average retired-worker check increases by about <strong>$75/month</strong> to roughly $2,170/month before Medicare deductions. Read more in our <a href="/blog/social-security-cola">Social Security COLA guide</a>.</p>
 
-<h2 id="section-3">3. Full Retirement Age (67) &amp; Public Law 119-144</h2>
+<h2 id="section-3">3. Full Retirement Age (67)</h2>
 <p>People born between January 2, 1960 and January 1, 1961 reach Full Retirement Age (<strong>67</strong>) in 2027. Claiming early at age 62 locks in a permanent 30% reduction; delaying until age 70 adds 8% per year up to 124% of PIA.</p>
-<p>Additionally, President Trump signed the <strong>Claiming Age Clarity Act (H.R. 5284 / Public Law 119-144)</strong> on November 20, 2026. SSA has until November 20, 2027 to update its publications and website—renaming "early eligibility age" (62) to <strong>minimum monthly benefit age</strong>, "full retirement age" (67) to <strong>standard monthly benefit age</strong>, and age 70 to <strong>maximum monthly benefit age</strong>. Ages and dollar payouts do not change. See our <a href="/blog/social-security-full-retirement-age-2027">2027 Full Retirement Age chart</a>.</p>
 
 <h2 id="section-4">4. Taxable Maximum ($192,300) &amp; Work Credits ($1,970)</h2>
 <p>In 2027, the Social Security taxable maximum (contribution and benefit base) rises to <strong>$192,300</strong>, up from $184,500 in 2026. Workers and employers each pay 6.2% OASDI tax up to that ceiling (12.4% for self-employed individuals). One Social Security work credit in 2027 requires <strong>$1,970</strong> in covered earnings ($7,880 for the maximum four credits).</p>
@@ -2907,17 +2902,17 @@ export const articles: Article[] = [
     ],
     title: "Social Security Full Retirement Age in 2027: Chart by Birth Year",
     metaTitle: "Social Security Full Retirement Age 2027 (Chart)",
-    metaDescription: "Full retirement age is 67 for anyone born in 1960 or later. See the FRA chart by birth year, 2027 earnings limits ($67,920), and Public Law 119-144.",
+    metaDescription: "Full retirement age is 67 for anyone born in 1960 or later. See the FRA chart by birth year and 2027 earnings limits ($67,920).",
     excerpt: "Full retirement age is 67 for anyone born in 1960 or later, and 2027 is the first year that group reaches it. Here is the chart by birth year and what it means for your benefit.",
     category: "Retirement Planning",
     author: "Amine Saadi",
     date: "2026-11-13",
-    lastUpdated: "2026-12-12",
+    lastUpdated: "2026-12-17",
     readTime: "8 min read",
     image: "/images/articles/social-security-full-retirement-age-2027.webp",
     imageAlt: "A birth-year timeline and retirement-age marker illustrate full retirement age in 2027.",
     primaryKeyword: "social security full retirement age 2027",
-    secondaryKeywords: ["full retirement age chart", "what is my full retirement age", "full retirement age by birth year", "FRA 67 born 1960", "standard monthly benefit age"],
+    secondaryKeywords: ["full retirement age chart", "what is my full retirement age", "full retirement age by birth year", "FRA 67 born 1960"],
     searchIntent: "Find my full retirement age, learn whether it changes in 2027, and see how claiming before or after it changes my monthly benefit.",
     content: `<h2>Your Full Retirement Age in One Paragraph</h2>
 <p>Your <strong>full retirement age (FRA)</strong> is <strong>67 if you were born in 1960 or later</strong>, and <strong>66 if you were born from 1943 through 1954</strong>. If you were born from 1955 through 1959, it falls in between: 66 and 2 months for 1955, rising by two months each birth year to 66 and 10 months for 1959. <strong>2027 does not raise the age.</strong> It is the first year that people born in 1960 reach 67, completing the schedule Congress set in 1983.</p>
@@ -2946,18 +2941,6 @@ export const articles: Article[] = [
 <li>From 2027 onward, every new cohort reaching FRA has an FRA of 67.</li>
 </ul>
 <p><strong>Will FRA go up again?</strong> Not under current law. If you were born in 1960 or later, plan around age 67.</p>
-
-<h2>New Official Name: "Standard Monthly Benefit Age" (Public Law 119-144)</h2>
-<p>On <strong>November 20, 2026</strong>, the <strong>Claiming Age Clarity Act (H.R. 5284)</strong> was signed into law as <strong>Public Law 119-144</strong>. The law requires SSA to update its terminology across rules, notices, and ssa.gov within one year of enactment (by November 20, 2027):</p>
-<table>
-<thead><tr><th>Traditional Term</th><th>New Law Term (Public Law 119-144)</th></tr></thead>
-<tbody>
-<tr><td>Early eligibility age (62)</td><td>Minimum monthly benefit age</td></tr>
-<tr><td>Full retirement age / normal retirement age</td><td>Standard monthly benefit age</td></tr>
-<tr><td>Delayed retirement credit age (70)</td><td>Maximum monthly benefit age</td></tr>
-</tbody>
-</table>
-<p>This is a <strong>terminology change only</strong>. Public Law 119-144 does not change any claiming ages, percentage reductions, delayed credits, or dollar amounts. View the legislation history on <a href="https://www.congress.gov/bill/119th-congress/house-bill/5284" target="_blank" rel="noopener noreferrer">Congress.gov</a>.</p>
 
 <h2>How to Find Your Exact Full Retirement Age</h2>
 <ol>
@@ -2999,8 +2982,6 @@ export const articles: Article[] = [
 <p>Yes, for anyone born in 1960 or later. 2027 is the year the 1960 cohort turns 67.</p>
 <h3>How much is the reduction at 62?</h3>
 <p>30% if your FRA is 67, leaving 70% of your full PIA for life (plus annual COLAs).</p>
-<h3>What is "standard monthly benefit age"?</h3>
-<p>Under the Claiming Age Clarity Act (Public Law 119-144, signed November 20, 2026), SSA is required to rename "full retirement age" to "standard monthly benefit age" in its notices and publications by November 20, 2027, without changing actual ages or benefit calculations.</p>
 <h3>Does my FRA change my Medicare start date?</h3>
 <p>No. Medicare eligibility generally begins at age 65.</p>
 
@@ -3008,7 +2989,6 @@ export const articles: Article[] = [
 <ul>
 <li>SSA, <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html" target="_blank" rel="noopener noreferrer">2027 Cost-of-Living Adjustment Fact Sheet</a></li>
 <li>SSA Office of the Chief Actuary, <a href="https://ssa.gov/OACT/quickcalc/earlyretire.html" target="_blank" rel="noopener noreferrer">Reduction for early retirement</a></li>
-<li>Congress.gov, <a href="https://www.congress.gov/bill/119th-congress/house-bill/5284" target="_blank" rel="noopener noreferrer">H.R. 5284 / Public Law 119-144, Claiming Age Clarity Act</a></li>
 <li>SSA, <a href="https://www.ssa.gov/pubs/EN-05-10084.pdf" target="_blank" rel="noopener noreferrer">Survivors Benefits (Publication 05-10084)</a></li>
 </ul>
 <p><em>This guide is educational and is not financial or legal advice. SSA determines your actual benefit.</em></p>`,
@@ -3030,7 +3010,7 @@ export const articles: Article[] = [
 <p>SSA calculates a retirement benefit in three steps:</p>
 <ol>
 <li><strong>AIME:</strong> It adjusts your past earnings for wage growth, picks your <strong>highest 35 years</strong>, adds them up, and divides by 420 months. The result is your <em>average indexed monthly earnings</em>.</li>
-<li><strong>PIA:</strong> It runs your AIME through a three-tier formula (90%, 32%, and 15%) split at two dollar amounts called <strong>bend points</strong>. The result is your <em>primary insurance amount</em>, the benefit payable at full retirement age (renamed "standard monthly benefit age" under Public Law 119-144 by Nov. 2027).</li>
+<li><strong>PIA:</strong> It runs your AIME through a three-tier formula (90%, 32%, and 15%) split at two dollar amounts called <strong>bend points</strong>. The result is your <em>primary insurance amount</em>, the benefit payable at full retirement age.</li>
 <li><strong>Claiming age:</strong> It reduces your PIA if you claim before full retirement age or increases it if you wait (up to age 70).</li>
 </ol>
 <p>For people who turn 62 in <strong>2027</strong>, the bend points are <strong>$1,340 and $8,077</strong>. For workers retiring in January 2027 with career maximum earnings, the top monthly benefits are $3,094 at 62, <strong>$4,188 at FRA (67)</strong>, and $5,358 at age 70.</p>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, Suspense } from "react"
+import { Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
@@ -61,20 +61,6 @@ function BlogContent({ articles, categories }: BlogData) {
     const query = params.toString()
     router.replace(query ? `?${query}` : "/blog", { scroll: false })
   }
-
-  useEffect(() => {
-    const script = document.createElement("script")
-    script.src = "//assets.pinterest.com/js/pinit.js"
-    script.async = true
-    script.defer = true
-    document.body.appendChild(script)
-
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script)
-      }
-    }
-  }, [])
 
   const indexableArticles = articles.filter(a => !a.noindex)
   const filtered = activeCategory === "All" ? indexableArticles : indexableArticles.filter(a => a.category === activeCategory)

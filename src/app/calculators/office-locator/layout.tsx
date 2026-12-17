@@ -4,9 +4,9 @@ import { faqs } from "./faq"
 const BASE_URL = "https://www.socialsecurityguidecalc.com"
 const PATH = "/calculators/office-locator"
 
-const TITLE = "Social Security Office Near Me: ZIP Locator & Checklist"
+const TITLE = "Social Security Office Locator: Official SSA Tool & Visit Guide"
 const DESCRIPTION =
-  "Find your local Social Security office by ZIP code with SSA's official locator, book an appointment, and print your document checklist."
+  "Use SSA's official office locator by ZIP code, then follow this guide to arrange an appointment and prepare for your visit."
 
 export const metadata: Metadata = {
   

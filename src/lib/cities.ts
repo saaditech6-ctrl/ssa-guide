@@ -109,7 +109,7 @@ export const cities: CitySEO[] = [
     state: "massachusetts",
     stateName: "Massachusetts",
     metro: "Boston",
-    description: "BostonSocial Security guidance for retirement age decisions, benefit taxes, and Medicare planning.",
+    description: "Boston Social Security guidance for retirement age decisions, benefit taxes, and Medicare planning.",
     focusTopics: ["Social Security in Boston", "Boston Medicare", "Massachusetts retirement benefits", "Boston SSA office"],
   },
   {

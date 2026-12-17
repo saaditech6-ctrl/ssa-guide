@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
           </Link>
           <span className="block text-xs font-bold text-[#e4b325] uppercase tracking-wider mb-2">Legal &amp; Security</span>
           <h1 className="text-3xl sm:text-4xl font-bold font-playfair text-white mb-3">Privacy Policy</h1>
-          <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">Last updated: August 25, 2026</p>
+          <p className="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">Last updated: December 17, 2026</p>
         </div>
       </header>
 
@@ -125,7 +125,8 @@ export default function PrivacyPolicyPage() {
               <li><strong>Google AdSense</strong> may provide advertising if enabled; it is loaded only after you accept the consent banner.</li>
               <li><strong>Brevo</strong> processes email addresses you submit to our newsletter form and sends our emails. You can unsubscribe from any email.</li>
               <li><strong>Formspree</strong> receives the name, email address, subject and message you submit through our contact form so we can reply.</li>
-              <li><strong>YouTube and Pinterest</strong> may set cookies when you play an embedded video or use a Pinterest save button.</li>
+              <li><strong>YouTube</strong> may set cookies when you play an embedded video. Pinterest save links open Pinterest only when clicked; Pinterest handles any resulting data under its own privacy policy.</li>
+              <li><strong>Gumroad</strong> hosts the optional paid guide sold by the site owner/author. Visits and purchases are handled on Gumroad under its privacy policy and terms; this website does not process those purchases.</li>
             </ul>
             
 

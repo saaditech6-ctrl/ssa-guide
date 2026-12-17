@@ -1,10 +1,9 @@
 "use client"
 
-import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, Clock, User, Calendar, PlayCircle, Share2 } from "lucide-react"
 import { Article } from "@/lib/articles"
-import { formatArticleDate } from "@/lib/article-date"
+import { formatArticleDate, getArticleLastModified } from "@/lib/article-date"
 import { PlanningGuideCta } from "@/components/PlanningGuideCta"
 import Image from "next/image"
 
@@ -74,23 +73,8 @@ function ShareBar({ title, slug, image }: { title: string; slug: string; image?:
 
 export default function ArticleContent({ article }: { article: Article }) {
   const router = useRouter()
+  const lastModifiedDate = getArticleLastModified(article)
 
-  
-  useEffect(() => {
-    const script = document.createElement("script")
-    script.src = "//assets.pinterest.com/js/pinit.js"
-    script.async = true
-    script.defer = true
-    document.body.appendChild(script)
-
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script)
-      }
-    }
-  }, [])
-
-  
   const renderStructuredContent = () => {
     const content = article.content
 
@@ -182,8 +166,14 @@ export default function ArticleContent({ article }: { article: Article }) {
           </span>
           <span className="text-slate-300">·</span>
           <span className="flex items-center gap-1.5">
-            <Calendar size={14} className="text-slate-500" /> {formatArticleDate(article.date)}
+            <Calendar size={14} className="text-slate-500" /> Published {formatArticleDate(article.date)}
           </span>
+          {lastModifiedDate > article.date && (
+            <>
+              <span className="text-slate-300">·</span>
+              <span>Updated {formatArticleDate(lastModifiedDate)}</span>
+            </>
+          )}
           <span className="text-slate-300">·</span>
           <span className="flex items-center gap-1.5">
             <Clock size={14} className="text-slate-500" /> {calculateReadTime(article.content)}
@@ -191,9 +181,6 @@ export default function ArticleContent({ article }: { article: Article }) {
         </div>
       </header>
 
-      <PlanningGuideCta />
-
-      
       {article.image && (
         <div className="relative w-full aspect-video mb-6 overflow-hidden rounded-2xl border border-slate-200/80 shadow-xs bg-slate-100 group">
           <Image
@@ -235,6 +222,7 @@ export default function ArticleContent({ article }: { article: Article }) {
         <ShareBar title={article.title} slug={article.slug} image={article.image} />
       </div>
 
+      <PlanningGuideCta />
     </article>
   )
 }

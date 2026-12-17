@@ -1,23 +1,4 @@
-'use client'
-
-import { useEffect } from 'react'
-
 export function PinterestSaveButton({ url, media, description }) {
-  useEffect(() => {
-    
-    const script = document.createElement('script')
-    script.src = '//assets.pinterest.com/js/pinit.js'
-    script.async = true
-    script.defer = true
-    document.body.appendChild(script)
-
-    return () => {
-      
-      document.body.removeChild(script)
-    }
-  }, [])
-
-  
   const encodedUrl = encodeURIComponent(url)
   const encodedMedia = encodeURIComponent(media)
   const encodedDesc = encodeURIComponent(description)

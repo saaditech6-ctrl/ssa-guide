@@ -5,7 +5,7 @@ import { states } from "@/lib/states";
 export const metadata: Metadata = {
   title: "Social Security by State | U.S. Benefits & Medicare Guides",
   description:
-    "Explore Social Security, disability, Medicare, and retirement guidance for every U.S. state with local SEO-focused benefits information.",
+    "Browse state and regional pages covering Social Security, disability, Medicare, and retirement topics.",
   robots: { index: false, follow: true },
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/states",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Social Security by State | U.S. Benefits & Medicare Guides",
     description:
-      "Browse state-specific Social Security, SSDI, SSI, and Medicare guidance across the United States.",
+      "Browse state and regional pages covering Social Security, disability, Medicare, and retirement topics.",
     url: "https://www.socialsecurityguidecalc.com/states",
     type: "website",
   },
@@ -65,7 +65,7 @@ export default function StatesPage() {
       <header className="bg-gradient-to-br from-[#071530] via-[#0b2045] to-[#102e60] text-white border-b border-white/10 py-16">
         <div className="container-site mx-auto max-w-6xl px-4">
           <span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-3">
-            Local SEO Hub
+            State guide index
           </span>
           <h1 className="font-playfair text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
             Social Security by State
