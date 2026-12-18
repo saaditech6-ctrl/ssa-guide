@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react"
 
-const GUIDE_URL = "https://aminergy.gumroad.com/l/pnudlz"
+const GUIDE_URL = "https://ssgc.gumroad.com/"
 
 export function PlanningGuideCta() {
   return (
