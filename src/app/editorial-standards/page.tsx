@@ -28,9 +28,7 @@ const jsonLd = {
     author: {
       "@type": "Person",
       name: "Amine Saadi",
-      url: "https://www.amazon.com/author/aminesaadi",
       sameAs: [
-        "https://www.amazon.com/author/aminesaadi",
         "https://www.facebook.com/amine.saadi.773/",
       ],
     },

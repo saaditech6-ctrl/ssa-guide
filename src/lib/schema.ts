@@ -56,9 +56,7 @@ export function generateArticleSchema(article: Article, url: string) {
       "@type": "Person",
       "@id": `${BASE_URL}/#amine-saadi`,
       name: "Amine Saadi",
-      url: "https://www.amazon.com/author/aminesaadi",
       sameAs: [
-        "https://www.amazon.com/author/aminesaadi",
         "https://www.facebook.com/amine.saadi.773/",
       ],
     },
