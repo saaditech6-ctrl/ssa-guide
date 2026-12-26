@@ -67,7 +67,7 @@ export function HeroEstimator() {
 
   const field =
     "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 shadow-xs focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-  const label = "mb-1.5 block text-xs font-semibold text-slate-700"
+  const label = "mb-1.5 block text-base font-bold text-slate-800"
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xl shadow-blue-900/10 sm:p-6">
@@ -127,7 +127,7 @@ export function HeroEstimator() {
 
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#071530] px-4 py-4 text-lg font-semibold text-white transition-colors hover:bg-[#163d7d] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
         >
           Calculate my benefit <ArrowRight size={16} aria-hidden="true" />
         </button>
@@ -155,7 +155,7 @@ export function HeroEstimator() {
         )}
       </div>
 
-      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-500">
+      <p className="mt-4 flex items-center gap-1.5 text-sm text-slate-600">
         <Lock size={12} aria-hidden="true" /> Calculated in your browser. What you enter is not sent or stored.
       </p>
     </div>

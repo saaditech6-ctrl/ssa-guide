@@ -527,7 +527,7 @@ export function Header() {
 
             <Link
               href="/calculators/benefits-estimator"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1a73e8] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1558b0]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#071530] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#163d7d]"
             >
               <Calculator size={16} />
               Free Calculator

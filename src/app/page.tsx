@@ -1,5 +1,7 @@
 import Link from "next/link"
 import { buildMetadata } from "@/lib/seo"
+import { articles } from "@/lib/articles"
+import { formatArticleDate, getArticleLastModified } from "@/lib/article-date"
 import { HeroEstimator } from "@/components/home/HeroEstimator"
 
 export const metadata = buildMetadata({
@@ -27,6 +29,18 @@ const topics = [
   ["Visiting an office", "/calculators/office-locator", "Find your office and know what to bring."],
 ]
 
+const figures = [
+  ["3.6%", "Cost-of-living raise"],
+  ["$209.40", "Standard Medicare Part B, per month"],
+  ["$25,560", "Yearly work limit before full retirement age"],
+  ["$192,300", "Most earnings taxed for Social Security"],
+]
+
+const latest = articles
+  .filter((a) => !a.noindex)
+  .sort((a, b) => getArticleLastModified(b).localeCompare(getArticleLastModified(a)))
+  .slice(0, 3)
+
 export default function HomePage() {
   return (
     <>
@@ -36,11 +50,25 @@ export default function HomePage() {
             <h1 className="text-4xl font-bold leading-tight text-[#071530] sm:text-5xl">Social Security, explained in plain English</h1>
             <p className="mt-5 max-w-xl text-xl leading-8 text-[#24364f]">Straight answers and free calculators to help you decide with confidence. This is an independent website, not a government agency.</p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/calculators/benefits-estimator" className="rounded-lg bg-[#071530] px-6 py-4 text-lg font-bold text-white hover:bg-[#163d7d]">Estimate my benefit</Link>
               <Link href="/guides/getting-started" className="rounded-lg border-2 border-[#071530] px-6 py-4 text-lg font-bold text-[#071530] hover:bg-white">Start with the basics</Link>
             </div>
           </div>
           <HeroEstimator />
+        </div>
+      </section>
+
+      <section aria-labelledby="figures" className="bg-[#071530] text-white">
+        <div className="mx-auto max-w-6xl px-4 py-8">
+          <h2 id="figures" className="text-xl font-bold">2027 at a glance</h2>
+          <dl className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {figures.map(([value, label]) => (
+              <div key={label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-slate-200">{label}</dt>
+                <dd className="text-3xl font-bold text-[#e4b325]">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5"><Link href="/social-security-2027-numbers" className="underline underline-offset-4">See all 2027 numbers and their sources</Link></p>
         </div>
       </section>
 
@@ -65,7 +93,16 @@ export default function HomePage() {
             </div>
           ))}
         </dl>
-        <p className="mt-10 text-lg text-slate-700">Read <Link href="/about" className="font-bold underline">who writes this site</Link> and <Link href="/sources" className="font-bold underline">where the figures come from</Link>.</p>
+        <h2 className="mt-14 text-3xl font-bold text-[#071530]">Recently updated articles</h2>
+        <ul className="mt-6 grid gap-8 md:grid-cols-3">
+          {latest.map((a) => (
+            <li key={a.slug} className="border-t border-slate-300 pt-4">
+              <Link href={`/blog/${a.slug}`} className="text-xl font-bold text-[#163d7d] hover:underline">{a.title}</Link>
+              <p className="mt-2 text-slate-600">Updated {formatArticleDate(getArticleLastModified(a))}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-lg text-slate-700">Read <Link href="/about" className="font-bold underline">who writes this site</Link> (Amine Saadi) and <Link href="/sources" className="font-bold underline">where the figures come from</Link>.</p>
       </section>
     </>
   )
