@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Social Security Guides 2026",
-  description: "In-depth, expert-reviewed guides on Social Security retirement, disability, Medicare, spousal benefits, and tax strategies by Amine Saadi.",
+  description: "Plain-English guides on Social Security retirement, disability, Medicare, spousal benefits, and tax strategies by Amine Saadi.",
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/guides",
   },
@@ -78,7 +78,7 @@ export default function GuidesPage() {
         "@type": "ItemList",
         "@id": `${baseUrl}/guides#itemlist`,
         "name": "Social Security Resource Guides",
-        "description": "Comprehensive library of expert-written guides on US Social Security, Medicare, and retirement planning.",
+        "description": "Plain-English guides on US Social Security, Medicare, and retirement planning.",
         "itemListElement": guides.map((guide, index) => ({
           "@type": "ListItem",
           "position": index + 1,
@@ -120,7 +120,7 @@ export default function GuidesPage() {
       <header className="bg-gradient-to-br from-[#071530] via-[#0b2045] to-[#102e60] pt-28 pb-16 text-white border-b border-white/10">
         <div className="container-site max-w-4xl mx-auto px-4">
           <span className="text-amber-400 font-bold uppercase tracking-wider text-xs block mb-3">
-            Expert Resources
+            Plain-English guides
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight font-playfair">
             Social Security Guides & Educational Hub

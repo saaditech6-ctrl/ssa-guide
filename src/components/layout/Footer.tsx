@@ -45,7 +45,7 @@ const footerLinks: Record<string, FooterLink[]> = {
     },
     {
       label: "2027 Full Retirement Age Chart",
-      href: "/social-security-full-retirement-age-chart",
+      href: "/blog/social-security-full-retirement-age-2027",
     },
     {
       label: "Getting Started",

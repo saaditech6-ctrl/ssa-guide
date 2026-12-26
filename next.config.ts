@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
         destination: "https://www.socialsecurityguidecalc.com/:path*",
         permanent: true,
       },
+      { source: "/social-security-full-retirement-age-chart", destination: "/blog/social-security-full-retirement-age-2027", permanent: true },
+      { source: "/states/:path*", destination: "/calculators/office-locator", permanent: true },
       { source: "/guides/retirement-benefits", destination: "/guides/retirement", permanent: true },
       { source: "/guides/medicare-guide", destination: "/guides/medicare", permanent: true },
       { source: "/guides/medicareMedicare", destination: "/guides/medicare", permanent: true },

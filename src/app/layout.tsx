@@ -4,18 +4,12 @@ import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import Script from "next/script"
 import { ConsentManager } from "@/components/consent/ConsentManager"
-import { Inter, Playfair_Display } from "next/font/google"
+import { Atkinson_Hyperlegible } from "next/font/google"
 
-const inter = Inter({
+const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-})
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-playfair",
+  weight: ["400", "700"],
+  variable: "--font-atkinson",
   display: "swap",
 })
 
@@ -42,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Social Security Guide Calc",
     title: "Social Security Guide Calc | 2026 Benefits, Medicare & Retirement Tools",
     description:
-      "Free calculators and expert guides covering Social Security, retirement, Medicare, SSDI, SSI, survivor benefits, and tax planning.",
+      "Free calculators and plain-English guides covering Social Security, retirement, Medicare, SSDI, SSI, survivor benefits, and tax planning.",
     images: [
       {
         url: "https://www.socialsecurityguidecalc.com/og-image.png",
@@ -56,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Social Security Guide Calc | 2026 Benefits, Medicare & Retirement Tools",
     description:
-      "Learn how Social Security benefits, Medicare, and retirement planning work with our expert guides and calculators.",
+      "Learn how Social Security benefits, Medicare, and retirement planning work in plain English, with free calculators.",
     images: ["https://www.socialsecurityguidecalc.com/og-image.png"],
   },
   robots: {
@@ -117,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <html lang="en" className={`${inter.variable} ${playfairDisplay.variable} scroll-smooth`} suppressHydrationWarning>
+    <html lang="en" className={`${atkinson.variable} scroll-smooth`} suppressHydrationWarning>
       <head>
         <Script id="google-consent-mode-default" strategy="beforeInteractive">
           {`

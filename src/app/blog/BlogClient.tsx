@@ -71,7 +71,7 @@ function BlogContent({ articles, categories }: BlogData) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": "https://www.socialsecurityguidecalc.com/blog/#webpage",
-    "name": "Social Security Guide Calc Blog — Expert Insights",
+    "name": "Social Security Guide Calc Blog",
     "url": "https://www.socialsecurityguidecalc.com/blog",
     "description": "In-depth articles on Social Security benefits, Medicare, retirement planning, and the latest SSA updates by Amine Saadi.",
     "author": {

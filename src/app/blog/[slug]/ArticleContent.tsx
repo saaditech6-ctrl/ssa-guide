@@ -207,6 +207,12 @@ export default function ArticleContent({ article }: { article: Article }) {
 
       
       <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-10 shadow-xs">
+        {article.shortAnswer && (
+          <aside className="mb-8 rounded-xl border-2 border-[#071530] bg-[#f0f4fa] p-5">
+            <p className="mb-2 text-lg font-bold text-[#071530]">The short answer</p>
+            <p className="text-lg leading-8 text-[#071530]">{article.shortAnswer}</p>
+          </aside>
+        )}
         {renderStructuredContent()}
       </div>
 

@@ -53,7 +53,7 @@ export default function ContactPage() {
                 <dd className="mt-0.5 text-sm font-medium text-[#202124]">
                   Amine Saadi
                 </dd>
-                <dd className="text-sm text-[#5f6368]">Financial Content Creator</dd>
+                <dd className="text-sm text-[#5f6368]">Independent writer</dd>
               </div>
             </div>
             <div className="flex items-start gap-3">
