@@ -32,6 +32,7 @@ export interface Article {
   metaTitle: string;
   metaDescription: string;
   excerpt: string;
+  shortAnswer?: string;
   content: string;
   category: string;
   author: string;
@@ -484,6 +485,7 @@ export const articles: Article[] = [
   },
   {
     slug: "social-security-age-62-vs-67-vs-70",
+    shortAnswer: "If your full retirement age is 67, claiming at 62 pays 70% of your full benefit, claiming at 67 pays 100%, and waiting until 70 pays 124%. The best choice depends on your health, savings, work plans and family.",
     relatedTools: [
       {
         href: "/calculators/break-even",
@@ -1079,6 +1081,7 @@ export const articles: Article[] = [
   },
   {
     slug: "social-security-delayed-retirement-credits",
+    shortAnswer: "If you were born in 1943 or later, your retirement benefit grows by 8% for each full year you wait past full retirement age. The growth stops at age 70.",
     relatedTools: [
       {
         href: "/calculators/break-even",
@@ -2995,6 +2998,7 @@ export const articles: Article[] = [
   },
   {
     slug: "how-social-security-benefits-are-calculated",
+    shortAnswer: "Social Security takes your 35 highest-earning years, adjusts them for wage growth, and turns them into a monthly average. A formula converts that average into your full benefit, which goes down if you claim early and up if you wait.",
     relatedTools: [
       {
         href: "/calculators/benefits-estimator",
@@ -3095,6 +3099,7 @@ export const articles: Article[] = [
   },
   {
     slug: "ssi-payment-amounts-2027",
+    shortAnswer: "The maximum federal SSI payment for one person is $1,029 a month in 2027. Your own payment can be lower if you have other income, and some states add money on top.",
     relatedTools: [
       {
         href: "/blog/how-to-apply-for-supplemental-security-income",
@@ -3370,6 +3375,7 @@ export const articles: Article[] = [
   },
   {
     slug: "social-security-payment-schedule-2027",
+    shortAnswer: "Your payment day usually depends on your birthday: days 1–10 are paid on the second Wednesday of the month, 11–20 on the third, and 21–31 on the fourth. People who started benefits before May 1997, or who get both Social Security and SSI, follow a different schedule.",
     title: "Social Security Payment Schedule 2027: Dates by Birthday",
     metaTitle: "Social Security Payment Schedule 2027: Dates by Birthday",
     metaDescription: "When Social Security and SSI are paid in 2027 by birthday, with every month's dates, holiday exceptions, and the early payment on December 31, 2026.",
