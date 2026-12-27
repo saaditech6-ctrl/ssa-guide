@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 
 const BASE_URL = "https://www.socialsecurityguidecalc.com"
 const PAGE_URL = `${BASE_URL}/calculators/break-even`
-const TITLE = "Social Security Break-Even Calculator (62 vs 67 vs 70)"
+const TITLE = "Social Security Break-Even Calculator"
 const DESCRIPTION =
-  "Calculate your exact Social Security break-even age. Compare claiming at 62, 67, or 70 in real dollars and find your crossover point. Free & private."
+  "Compare estimated cumulative Social Security benefits at different claiming ages and see the approximate age when totals cross."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

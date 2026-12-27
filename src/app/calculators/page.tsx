@@ -13,7 +13,7 @@ import {
 export const metadata = buildMetadata({
   title: "Free Social Security Calculators",
   description:
-    "Educational tools for Social Security benefits, retirement age, break-even comparisons, Medicare costs, benefit taxes, earnings limits, and office visits.",
+    "Compare Social Security benefit estimates, full retirement age, claiming-age break-even points, Medicare costs, benefit taxes, and earnings limits with free tools.",
   path: "/calculators",
 })
 
@@ -43,7 +43,7 @@ const calculators = [
   {
     icon: TrendingUp,
     title: "Break-Even Calculator",
-    desc: "Discover the exact age at which delaying Social Security benefits becomes more profitable than claiming early at age 62.",
+    desc: "Compare estimated cumulative benefits at different claiming ages and see the approximate age when totals cross.",
     href: "/calculators/break-even",
     bgColor: "bg-emerald-50",
     borderColor: "border-emerald-200/60",
@@ -54,7 +54,7 @@ const calculators = [
   {
     icon: Heart,
     title: "Medicare Cost Estimator",
-    desc: "Estimate your Medicare Part A, Part B, Part D premiums, and IRMAA income surcharges for 2026.",
+    desc: "Estimate Medicare Part A, Part B, and Part D premiums and IRMAA income surcharges for 2026 and 2027.",
     href: "/calculators/medicare-cost",
     bgColor: "bg-rose-50",
     borderColor: "border-rose-200/60",

@@ -1,29 +1,25 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  
-  title: { absolute: "2026 Full Retirement Age Calculator" },
+  title: { absolute: "Social Security Full Retirement Age Calculator" },
   description:
-    "Find your Social Security full retirement age by birth year and compare early or delayed claiming.",
-  
-  
+    "Find your Social Security full retirement age from your birth year and see how claiming before or after it can change your monthly benefit.",
   alternates: {
     canonical: "https://www.socialsecurityguidecalc.com/calculators/retirement-age",
   },
 
   keywords: [
-    "Full Retirement Age calculator 2026",
+    "Social Security full retirement age calculator",
     "Social Security FRA by birth year",
     "early retirement penalty calculator",
-    "delayed retirement credits 2026",
+    "delayed retirement credits",
     "SSA retirement age chart",
   ],
 
-  
   openGraph: {
-    title: "2026 Full Retirement Age Calculator | Find Your FRA Instantly",
+    title: "Social Security Full Retirement Age Calculator",
     description:
-      "Use official SSA math to find your Full Retirement Age. See how claiming at 62 vs. 70 impacts your permanent monthly benefit.",
+      "Find your Full Retirement Age by birth year and understand how claiming earlier or later may affect your monthly benefit.",
     url: "https://www.socialsecurityguidecalc.com/calculators/retirement-age",
     siteName: "Social Security Guide Calc",
     locale: "en_US",
@@ -32,12 +28,11 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Find Your Social Security Full Retirement Age (2026)",
+    title: "Social Security Full Retirement Age Calculator",
     description:
-      "Don't lose 30% of your benefits. Calculate your exact FRA and optimize your filing strategy with our free 2026 toolkit.",
+      "Find your Full Retirement Age by birth year and see how claiming earlier or later may affect your monthly benefit.",
   },
 
-  
   robots: {
     index: true,
     follow: true,
@@ -54,27 +49,40 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "@id": "https://www.socialsecurityguidecalc.com/calculators/retirement-age/#app",
-    "name": "Social Security Full Retirement Age (FRA) Calculator",
-    "url": "https://www.socialsecurityguidecalc.com/calculators/retirement-age",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "@id": "https://www.socialsecurityguidecalc.com/#amine-saadi",
-      "name": "Amine Saadi"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Social Security Guide Calc",
-      "url": "https://www.socialsecurityguidecalc.com/"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.socialsecurityguidecalc.com/calculators/retirement-age/#app",
+        "name": "Social Security Full Retirement Age (FRA) Calculator",
+        "url": "https://www.socialsecurityguidecalc.com/calculators/retirement-age",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.socialsecurityguidecalc.com/#amine-saadi",
+          "name": "Amine Saadi"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Social Security Guide Calc",
+          "url": "https://www.socialsecurityguidecalc.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.socialsecurityguidecalc.com/calculators/retirement-age/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.socialsecurityguidecalc.com" },
+          { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://www.socialsecurityguidecalc.com/calculators" },
+          { "@type": "ListItem", "position": 3, "name": "Full Retirement Age Calculator", "item": "https://www.socialsecurityguidecalc.com/calculators/retirement-age" }
+        ]
+      }
+    ]
   }
 
   return (

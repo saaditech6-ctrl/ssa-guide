@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: { absolute: "Social Security Tax Calculator 2026–2027" },
   description:
-    "Estimate how much of your Social Security benefits may be taxable in 2026 or 2027. Enter your benefits, income, and filing status.",
+    "Estimate the taxable share of Social Security benefits for 2026 and provisional 2027 figures. Enter annual benefits, other income, and filing status.",
   
   
   alternates: {
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 
   
   openGraph: {
-    title: "2026 Social Security Tax Calculator | Free & Private Tool",
+    title: "Social Security Tax Calculator 2026–2027",
     description:
-      "Stop guessing! Calculate your federal tax exposure on Social Security benefits instantly using official 2026 IRS rules. No registration required.",
+      "Estimate the taxable share of benefits using 2026 IRS guidance and provisional 2027 figures. Select your filing status and enter annual benefits and other income.",
     url: "https://www.socialsecurityguidecalc.com/calculators/tax-calculator",
     siteName: "Social Security Guide Calc",
     locale: "en_US",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Is Your Social Security Taxable in 2026? Calculate Now",
+    title: "Social Security Tax Calculator 2026–2027",
     description:
-      "Protect your retirement income. Use our free 2026 calculator to see if your benefits are subject to federal income tax.",
+      "Estimate the taxable share of benefits using 2026 IRS guidance and provisional 2027 figures.",
   },
 
   
