@@ -3377,7 +3377,7 @@ export const articles: Article[] = [
     slug: "social-security-payment-schedule-2027",
     shortAnswer: "Your payment day usually depends on your birthday: days 1–10 are paid on the second Wednesday of the month, 11–20 on the third, and 21–31 on the fourth. People who started benefits before May 1997, or who get both Social Security and SSI, follow a different schedule.",
     title: "Social Security Payment Schedule 2027: Dates by Birthday",
-    metaTitle: "Social Security Payment Schedule 2027: Dates by Birthday",
+    metaTitle: "2027 Social Security Payment Dates: Calendar by Birthday",
     metaDescription: "When Social Security and SSI are paid in 2027 by birthday, with every month's dates, holiday exceptions, and the early payment on December 31, 2026.",
     excerpt: "Find 2027 Social Security payment dates by birthday, plus payment dates for those paid on the 3rd and SSI recipients, adjusted for weekends and federal holidays.",
     content: `<div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
